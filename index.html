@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Арабский: Мединский курс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, warm
+   IDEA a madrasa workbook in faience-tile colours: one topic per lesson, every word coloured by its role
+   PICTURE the lesson's model sentence drawn large, mubtada and khabar bracketed and labelled
+   COLOUR white ground, turquoise tile dominant, pale tile wash, saffron accent for khabar
+   TYPE Scheherazade New for Arabic, Golos Text for Russian
+   LAYOUT turquoise band with lesson switch, title and model card; sticky section links; one wide column; phone stacks */
+:root{color-scheme:light;--bg:#fbf7ef;--ink:#22203a;--mute:#5f5a70;--tile:#e6dff5;--tile2:#5a45b0;--wash:#f4eee2;--card:#ffffff;--line:#e4dccb;--acc:#b26a00;--accw:#fbeedd;--ok:#1b7a3a;--bad:#c62828;--hd:#2e2366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"Scheherazade New","Amiri","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.5}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--tile);color:var(--hd);padding-top:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:0 auto 22px}
+.tabs button{background:transparent;color:var(--hd);border-color:rgba(46,35,102,.35)}
+.tabs button[aria-pressed=true]{background:var(--tile2);color:#fff;border-color:var(--tile2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{margin:.4em 0 0;color:#4a3f7a;max-width:34em}
+.kicker{font-size:14px;color:var(--tile2);font-weight:600;margin:0 0 6px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:19px;margin:0 0 .4em}
+.model{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 0 -6px rgba(46,35,102,.18)}
+.sent{display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
+.seg{text-align:center}
+.seg .ar{font-size:clamp(52px,8vw,84px);display:block;line-height:1.3}
+.seg .br{border-top:4px solid;margin-top:4px;padding-top:6px;font-size:15px;font-weight:600}
+.m{color:var(--tile2)}.k{color:var(--acc)}
+.model .tr{text-align:center;margin:14px 0 0;font-size:18px}
+.model .row{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1200px;margin:0 auto}
+nav button{flex:none;border:0;background:transparent;padding:10px 14px;font-size:15px}
+section.band{border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--wash)}
+.lead{font-size:17px;max-width:44em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel .ar{font-size:28px}
+.note{color:var(--mute);font-size:14px}
+h3.sec{font-size:22px;margin:28px 0 12px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--tile2);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--wash)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--tile2);color:#fff;border-color:var(--tile2)}
+.model button{border-color:var(--tile)}
+button.ab{font-family:"Scheherazade New",serif;font-size:26px;font-weight:700;padding:2px 16px;direction:rtl}
+button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.play{min-width:44px;padding:0 12px}
+.err{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:8px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.err:last-child{border-bottom:0}
+.err .ar{font-size:26px}
+.x{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2.5px;text-decoration-color:var(--bad)}
+.v{font-weight:700}
+.prog{margin-top:12px;font-size:14px;color:var(--hd);background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;display:inline-block}
+.qi.done{border-color:var(--tile2)}
+.v{color:var(--ok)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.w .ar{font-size:34px;text-align:right}
+.w .ru{grid-column:1/-1;font-weight:600}
+.w .meta{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--wash);color:var(--tile2);font-weight:600;margin-inline-end:6px}
+.tag.p{background:var(--accw);color:var(--acc)}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qi .n{font-size:14px;color:var(--mute);font-weight:600}
+.qi .q{font-size:34px;margin:2px 0}
+.ayah{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.ayah .full{font-size:clamp(30px,4.6vw,42px);text-align:center;margin:0}
+.ayah .ref{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.ayah .ref a{color:var(--tile2);font-weight:600}
+.wbw{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 8px}
+.wbw div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;max-width:170px}
+.wbw .ar{font-size:26px;display:block}
+.wbw small{font-size:13px;display:block;line-height:1.3}
+.wbw .m{border-color:var(--tile2)}.wbw .k{border-color:var(--acc)}
+.mean{margin:8px 0 0;font-size:17px}
+.ir{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:14px;justify-content:center;margin:12px 0}
+.irw{text-align:center;border:1px dashed var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
+.irw .ar{font-size:36px;display:block}
+.irw .opts{display:flex;flex-direction:column;gap:6px}
+.irw button{font-size:14px;min-height:40px;padding:4px 10px}
+.irw button.sel{background:var(--wash);border-width:2.5px}
+.tapw{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.tapw button{font-size:34px}
+.exp{background:var(--card);border-inline-start:4px solid var(--tile2);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:15px}
+.exp.badx{border-color:var(--bad)}
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{font-size:clamp(32px,5vw,44px);text-align:center;margin:6px 0}
+.sub{text-align:center;margin:0 0 10px}
+.choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.score{font-weight:700;color:var(--tile2);white-space:nowrap}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px;margin-bottom:10px}
+.slot:empty::before{content:"нажимайте слова по порядку";color:var(--mute);font-size:14px;direction:ltr}
+textarea{width:100%;font:16px/1.5 "Golos Text",sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:84px}
+textarea:focus-visible{outline:3px solid var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips button{font-size:14px;font-weight:400;min-height:40px}
+.answer{white-space:pre-wrap;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero,.grid2,.exgrid,.quiz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.err{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.err .why{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header class="band">
+ <div class="tabs" id="tabs" role="group" aria-label="Уроки"></div>
+ <div class="wrap hero">
+  <div><p class="kicker" id="kicker"></p><h1 id="title"></h1><p id="intro"></p><div class="prog" id="prog"></div></div>
+  <div class="model" aria-label="Образец предложения">
+   <div class="sent" id="modelSent"></div>
+   <p class="tr" id="modelTr"></p>
+   <div class="row"><button class="pri" id="modelPlay">▶ Слушать</button></div>
+  </div>
+ </div>
+</header>
+<nav aria-label="Разделы урока"><div class="scroll" id="secnav"></div></nav>
+<main>
+<section class="band" id="rule"><div class="wrap">
+ <h2 id="ruleTitle"></h2>
+ <div class="grid2" id="rules"></div>
+ <h3 class="sec">Проверьте себя</h3>
+ <div class="quiz" id="ruleQuiz"></div>
+ <h3 class="sec">Частые ошибки</h3>
+ <div class="panel" id="errors"></div>
+</div></section>
+<section class="band" id="words"><div class="wrap">
+ <h2>Слова урока</h2>
+ <p class="lead">Нажмите ▶, чтобы послушать (озвучка пока черновая, робот может ошибаться в огласовках). У каждого слова указан корень и, если слово есть в Коране, аят, где оно встречается.</p>
+ <div class="words" id="wordList"></div>
+ <p class="note" id="wordNote"></p>
+</div></section>
+<section class="band" id="sarf"><div class="wrap">
+ <h2 id="sarfTitle"></h2>
+ <div class="panel" id="sarfRule"></div>
+ <h3 class="sec">Упражнения</h3>
+ <div class="quiz" id="sarfQuiz"></div>
+</div></section>
+<section class="band" id="quran"><div class="wrap">
+ <h2>Это правило в Коране</h2>
+ <p class="lead">Ссылка под аятом ведёт к чтецу: аяты читают по правилам таджвида, поэтому синтезатор речи для них не используется.</p>
+ <div id="ayat"></div>
+ <p class="note">Смысловые переводы сделаны для урока и упрощены. Аяты сверяйте по мусхафу и с учителем.</p>
+</div></section>
+<section class="band" id="irab"><div class="wrap">
+ <h2>Тренажёр иъраба</h2>
+ <div class="panel">
+  <div class="bar"><h3 style="margin:0">1. Роль каждого слова</h3><span class="score" id="irScore"></span></div>
+  <p class="note" style="text-align:center" id="irRu"></p><div class="ir" id="irSent"></div>
+  <div class="choices"><button class="pri" id="irCheck">Проверить</button><button id="irNext">Следующее предложение</button></div>
+  <div id="irExp"></div></div>
+ <div class="panel" style="margin-top:16px">
+  <div class="bar"><h3 style="margin:0">2. Найдите хабар</h3><span class="score" id="kbScore"></span></div>
+  <p class="sub">Нажмите на слово, которое сообщает новое о мубтада.</p>
+  <div class="tapw" id="kbSent"></div><div id="kbExp"></div></div>
+</div></section>
+<section class="band" id="practice"><div class="wrap">
+ <h2>Упражнения</h2>
+ <p class="lead">Каждое упражнение бесконечное: после ответа нажмите «Дальше». Прогресс сохраняется в Telegram.</p>
+ <div class="exgrid" id="exList"></div>
+</div></section>
+
+</main>
+<footer>Озвучка черновая (синтезатор). Позже её заменит запись живого голоса. Уроки идут по порядку тем Мединского курса (т. 1).</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=s=>`<span class="ar">${esc(s)}</span>`;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+const CS=TG&&TG.CloudStorage&&TG.isVersionAtLeast&&TG.isVersionAtLeast('6.9')?TG.CloudStorage:null;
+const cache={};
+const store={get(k,d){if(k in cache)return cache[k];try{const v=localStorage.getItem('arm-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){cache[k]=v;const s=JSON.stringify(v);try{localStorage.setItem('arm-'+k,s)}catch(e){}if(CS){try{CS.setItem('arm-'+k,s,()=>{})}catch(e){}}if(typeof progress==='function')progress()}};
+const loadCloud=()=>new Promise(res=>{if(!CS)return res();let done=false;const fin=()=>{if(!done){done=true;res()}};setTimeout(fin,2500);
+ try{CS.getKeys((err,keys)=>{if(err||!keys||!keys.length)return fin();keys=keys.filter(k=>k.startsWith('arm-'));if(!keys.length)return fin();
+  CS.getItems(keys,(e2,vals)=>{if(!e2&&vals)for(const k in vals){try{cache[k.slice(4)]=JSON.parse(vals[k])}catch(x){}}fin()})})}catch(e){fin()}});
+const H='هَٰذَا',D='ذَٰلِكَ';
+
+const L1={id:1,kicker:'Мединский курс, том 1 · урок 1',title:'«Это»: هَٰذَا',
+intro:'Как сказать «это книга», спросить «что это?» и «кто это?», ответить «да» и «нет».',
+dem:H,demRu:'Это',far:false,model:[H,'كِتَابٌ','«Это — книга». Связки «есть» в арабском нет.'],
+ruleTitle:'Правило: هَٰذَا — «это»',
+rules:[
+['هَٰذَا — «это»',`Указывает на близкий предмет или человека мужского рода. Пишется ${A('هذا')}, без алифа после ${A('هـ')}, но читается «хааза». Слово «есть» не нужно: ${A('هَٰذَا بَيْتٌ')} — «это дом». ${A('هَٰذَا')} — <b class="m">мубтада</b> (о чём речь), слово после него — <b class="k">хабар</b> (что сообщаем).`],
+['Окончание -ун',`${A('كِتَابٌ')} читается «китаабун». Двойная дамма в конце (танвин) значит, что слово неопределённое: «книга», а не «эта книга». После ${A('هَٰذَا')} слово всегда с ${A('ـٌ')}.`],
+['Вопросы مَا и مَنْ',`${A('مَا هَٰذَا؟')} — «Что это?» о предметах <b>и животных</b>.<br>${A('مَنْ هَٰذَا؟')} — «Кто это?» только о людях.`],
+['Вопрос «да или нет»',`${A('أَهَٰذَا بَيْتٌ؟')} — «Это дом?» Частица ${A('أَ')} пишется слитно с ${A('هَٰذَا')}.<br>${A('نَعَمْ، هَٰذَا بَيْتٌ')} — «Да, это дом».<br>${A('لَا، هَٰذَا مَسْجِدٌ')} — «Нет, это мечеть».`]],
+quiz:[{q:'«Это книга»',ru:true,o:['هَٰذَا كِتَابٌ','هَٰذَا كِتَابًا','أَهَٰذَا كِتَابٌ؟'],r:'هَٰذَا كِتَابٌ',w:'Утверждение без أَ, после هَٰذَا окончание ـٌ.'},
+{q:'…… هَٰذَا؟ هَٰذَا طَالِبٌ',o:['مَا','مَنْ'],r:'مَنْ',w:'Ученик — человек, спрашиваем مَنْ.'},
+{q:'…… هَٰذَا؟ هَٰذَا بَابٌ',o:['مَا','مَنْ'],r:'مَا',w:'Дверь — предмет, спрашиваем مَا.'},
+{q:'أَهَٰذَا قَلَمٌ؟',sub:'(перед вами ключ)',o:['نَعَمْ، هَٰذَا قَلَمٌ','لَا، هَٰذَا مِفْتَاحٌ','لَا، هَٰذَا قَلَمٌ'],r:'لَا، هَٰذَا مِفْتَاحٌ',w:'Это не ручка: отвечаем لَا и называем верный предмет.'}],
+errors:[['مَنْ هَٰذَا؟ هَٰذَا قَلَمٌ','مَا هَٰذَا؟ هَٰذَا قَلَمٌ','О предмете спрашивают مَا.'],['مَنْ هَٰذَا؟ هَٰذَا جَمَلٌ','مَا هَٰذَا؟ هَٰذَا جَمَلٌ','Животное — тоже مَا.'],['هَٰذَا كِتَابًا','هَٰذَا كِتَابٌ','После هَٰذَا окончание ـٌ, а не ـًا.'],['أَهَٰذَا بَيْتٌ؟ لَا، هَٰذَا بَيْتٌ','لَا، هَٰذَا مَسْجِدٌ','После لَا называют другой предмет.']],
+words:[['بَيْتٌ','дом','ب ي ت','t',''],['مَسْجِدٌ','мечеть','س ج د','t','17:1 مِنَ الْمَسْجِدِ الْحَرَامِ'],['بَابٌ','дверь','ب و ب','t','2:58 وَادْخُلُوا الْبَابَ'],['كِتَابٌ','книга','ك ت ب','t','6:155 وَهَٰذَا كِتَابٌ'],['قَلَمٌ','ручка, калам','ق ل م','t','96:4 عَلَّمَ بِالْقَلَمِ'],['مِفْتَاحٌ','ключ','ف ت ح','t',''],['مَكْتَبٌ','письменный стол','ك ت ب','t',''],['سَرِيرٌ','кровать','س ر ر','t',''],['كُرْسِيٌّ','стул','ك ر س','t','2:255 وَسِعَ كُرْسِيُّهُ'],['قَمِيصٌ','рубашка','ق م ص','t','12:18 عَلَىٰ قَمِيصِهِ'],['نَجْمٌ','звезда','ن ج م','t','53:1 وَالنَّجْمِ'],['جَمَلٌ','верблюд','ج م ل','t','7:40 الْجَمَلُ'],['كَلْبٌ','собака','ك ل ب','t','18:18 وَكَلْبُهُم'],['حِصَانٌ','конь','ح ص ن','t',''],['دِيكٌ','петух','د ي ك','t',''],['طَالِبٌ','ученик, студент','ط ل ب','p',''],['مُدَرِّسٌ','учитель','د ر س','p',''],['رَجُلٌ','мужчина','ر ج ل','p','36:20 رَجُلٌ يَسْعَىٰ'],['وَلَدٌ','мальчик, ребёнок','و ل د','p',''],['طَبِيبٌ','врач','ط ب ب','p',''],['تَاجِرٌ','торговец','ت ج ر','p','']],
+wordNote:'',
+sarfTitle:'Сарф: корень слова',
+sarf:`<h3>Корень — три буквы, которые несут смысл</h3><p style="margin:0">Почти каждое арабское слово строится из трёх коренных букв. У слов с одним корнем общий смысл: ${A('كَتَبَ')} «написал», ${A('كِتَابٌ')} «книга», ${A('مَكْتَبٌ')} «стол, где пишут» — всё про письмо, корень ${A('ك ت ب')}.</p><p>Буквы ${A('م')} и ${A('ا')} часто добавляются к корню, но сами корнем не являются. Чтобы найти корень, убираем их: ${A('مَسْجِدٌ')} → ${A('س ج د')}.</p>`,
+sarfQuiz:[['كِتَابٌ',['ك ت ب','ك ت ا','ت ا ب']],['مَسْجِدٌ',['س ج د','م س ج','م ج د']],['مُدَرِّسٌ',['د ر س','م د ر','م ر س']],['مِفْتَاحٌ',['ف ت ح','م ف ت','ف ت ا']],['طَالِبٌ',['ط ل ب','ط ا ل','ا ل ب']],['مَكْتَبٌ',['ك ت ب','م ك ت','م ت ب']]],
+ayat:[{full:'وَهَٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ',sura:'«Аль-Ан‘ам», 6:155',url:'https://quran.com/6/155',w:[['وَ','и',''],['هَٰذَا','это · мубтада','m'],['كِتَابٌ','Писание · хабар','k'],['أَنزَلْنَاهُ','Мы ниспослали его',''],['مُبَارَكٌ','благословенное','']],mean:'«И это — Писание, которое Мы ниспослали, благословенное». Слово из нашего урока: هَٰذَا كِتَابٌ.'},
+{full:'هَٰذَا رَبِّي',sura:'«Аль-Ан‘ам», 6:76',url:'https://quran.com/6/76',w:[['هَٰذَا','это · мубтада','m'],['رَبِّي','мой Господь · хабар','k']],mean:'Слова Ибрахима, когда он увидел звезду. Дальше в аятах он показывает своему народу, что заходящее светило не может быть Господом.'},
+{full:'أَهَٰذَا الَّذِي بَعَثَ اللَّهُ رَسُولًا',sura:'«Аль-Фуркан», 25:41',url:'https://quran.com/25/41',w:[['أَ','разве? · частица',''],['هَٰذَا','это · мубтада','m'],['الَّذِي','тот, кого · хабар','k'],['بَعَثَ','послал',''],['اللَّهُ','Аллах',''],['رَسُولًا','посланником','']],mean:'«Неужели это тот, кого Аллах послал посланником?» Так насмехались неверующие. Та же частица أَ, что в вопросе أَهَٰذَا بَيْتٌ؟'}],
+ir:[[['هَٰذَا','m'],['بَيْتٌ','k']],[['أَ','p'],['هَٰذَا','m'],['مَسْجِدٌ','k']],[['مَا','m'],['هَٰذَا','k']],[['مَنْ','m'],['هَٰذَا','k']],[['نَعَمْ','p'],['هَٰذَا','m'],['قَلَمٌ','k']]],
+kb:[[['هَٰذَا','كَلْبٌ'],1],[['أَ','هَٰذَا','طَبِيبٌ'],2],[['لَا','هَٰذَا','مُدَرِّسٌ'],2],[['هَٰذَا','جَمَلٌ'],1],[['مَا','هَٰذَا'],1]],
+chips:['Почему в هَٰذَا не пишется алиф?','Почему о верблюде спрашивают مَا?','Почему после هَٰذَا танвин?','Чем مَا отличается от مَنْ?']};
+
+const L2={id:2,kicker:'Мединский курс, том 1 · урок 2',title:'«То»: ذَٰلِكَ',
+intro:'Как показать на то, что далеко: «то — гора», «что это там?», «кто тот?».',
+dem:D,demRu:'То',far:true,model:[D,'جَبَلٌ','«То — гора». Мы показываем на далёкий предмет.'],
+ruleTitle:'Правило: ذَٰلِكَ — «то»',
+rules:[
+['ذَٰلِكَ — «то»',`Указывает на далёкий предмет или человека мужского рода. Пишется ${A('ذلك')}, без алифа после ${A('ذ')}, как и ${A('هذا')}, но читается «заалика». После него слово тоже с ${A('ـٌ')}: ${A('ذَٰلِكَ جَبَلٌ')} — «то гора».`],
+['Близко или далеко',`${A('هَٰذَا قَلَمٌ')} — «Это ручка» (у меня в руке).<br>${A('ذَٰلِكَ نَجْمٌ')} — «То звезда» (далеко в небе).<br>Выбор зависит только от расстояния.`],
+['Те же вопросы',`${A('مَا ذَٰلِكَ؟')} — «Что то?» ${A('مَنْ ذَٰلِكَ؟')} — «Кто тот?»<br>${A('أَذَٰلِكَ جَبَلٌ؟')} — «То гора?» — ${A('نَعَمْ، ذَٰلِكَ جَبَلٌ')} или ${A('لَا، ذَٰلِكَ بَحْرٌ')}.`],
+['Близкое и далёкое вместе',`${A('هَٰذَا قِطٌّ وَذَٰلِكَ حِمَارٌ')} — «Это кот, а то осёл». Союз ${A('وَ')} «и, а» пишется слитно со следующим словом.`]],
+quiz:[{q:'…… نَجْمٌ',sub:'(звезда далеко в небе)',o:[H,D],r:D,w:'Далёкий предмет: ذَٰلِكَ.'},
+{q:'…… قَلَمٌ',sub:'(ручка у вас в руке)',o:[H,D],r:H,w:'Близкий предмет: هَٰذَا.'},
+{q:'…… ذَٰلِكَ؟ ذَٰلِكَ إِمَامٌ',o:['مَا','مَنْ'],r:'مَنْ',w:'Имам — человек, спрашиваем مَنْ.'},
+{q:'أَذَٰلِكَ جَبَلٌ؟',sub:'(вдали море)',o:['نَعَمْ، ذَٰلِكَ جَبَلٌ','لَا، ذَٰلِكَ بَحْرٌ','لَا، هَٰذَا بَحْرٌ'],r:'لَا، ذَٰلِكَ بَحْرٌ',w:'Это не гора, а море вдали: لَا и ذَٰلِكَ.'}],
+errors:[['هَٰذَا قَمَرٌ (о луне в небе)','ذَٰلِكَ قَمَرٌ','Луна далеко, нужно ذَٰلِكَ.'],['مَنْ ذَٰلِكَ؟ ذَٰلِكَ حِمَارٌ','مَا ذَٰلِكَ؟','Животное — مَا.'],['ذَٰلِكَ جَبَلًا','ذَٰلِكَ جَبَلٌ','После ذَٰلِكَ окончание ـٌ.'],['هَٰذَا قِطٌّ ذَٰلِكَ حِمَارٌ','هَٰذَا قِطٌّ وَذَٰلِكَ حِمَارٌ','Два предложения соединяет وَ.']],
+words:[['حَجَرٌ','камень','ح ج ر','t','2:60 الْحَجَرَ'],['جَبَلٌ','гора','ج ب ل','t','7:143 إِلَى الْجَبَلِ'],['بَحْرٌ','море','ب ح ر','t','2:50 الْبَحْرَ'],['قَمَرٌ','луна','ق م ر','t','91:2 وَالْقَمَرِ'],['مَاءٌ','вода','م و ه','t','2:22 مَاءً'],['لَبَنٌ','молоко','ل ب ن','t','16:66 لَبَنًا خَالِصًا'],['عَسَلٌ','мёд','ع س ل','t','47:15 مِنْ عَسَلٍ'],['سُكَّرٌ','сахар','س ك ر','t',''],['حِمَارٌ','осёл','ح م ر','t','62:5 الْحِمَارِ'],['قِطٌّ','кот','ق ط ط','t',''],['غُرَابٌ','ворон','غ ر ب','t','5:31 غُرَابًا'],['إِمَامٌ','имам','أ م م','p','2:124 إِمَامًا'],['شَيْخٌ','старец, шейх','ش ي خ','p','11:72 شَيْخًا'],['صَدِيقٌ','друг','ص د ق','p','26:101 صَدِيقٍ'],['فَلَّاحٌ','земледелец','ف ل ح','p',''],['مُهَنْدِسٌ','инженер','ه ن د س','p','']],
+wordNote:'Набор слов собран по теме урока. Когда пришлёте словарь из книги, слова будут поставлены точно по ней.',
+sarfTitle:'Сарф: «тот, кто делает»',
+sarf:`<h3>Шаблон فَاعِلٌ — «тот, кто делает»</h3><p style="margin:0">Берём три буквы корня и после первой ставим ${A('ا')}: получается «тот, кто делает это». ${A('كَتَبَ')} «написал» → ${A('كَاتِبٌ')} «пишущий, писарь». ${A('طَلَبَ')} «искал» → ${A('طَالِبٌ')} «ищущий (знания), ученик».</p><p>Узнать это слово легко: после первой буквы корня стоит длинное «аа».</p>`,
+sarfQuiz:[['Тот, кто пишет (ك ت ب)',['كَاتِبٌ','كِتَابٌ','مَكْتَبٌ']],['Тот, кто ищет знания (ط ل ب)',['طَالِبٌ','طَلَبٌ','مَطْلُوبٌ']],['Тот, кто торгует (ت ج ر)',['تَاجِرٌ','تِجَارَةٌ','مَتْجَرٌ']],['Тот, кто совершает поклон (س ج د)',['سَاجِدٌ','مَسْجِدٌ','سُجُودٌ']],['Тот, кто говорит правду (ص د ق)',['صَادِقٌ','صِدْقٌ','صَدِيقٌ']],['Тот, кто открывает (ف ت ح)',['فَاتِحٌ','مِفْتَاحٌ','فَتْحٌ']]],
+ayat:[{full:'ذَٰلِكَ فَضْلُ اللَّهِ يُؤْتِيهِ مَن يَشَاءُ',sura:'«Аль-Джуму‘а», 62:4',url:'https://quran.com/62/4',w:[['ذَٰلِكَ','то · мубтада','m'],['فَضْلُ','милость · хабар','k'],['اللَّهِ','Аллаха',''],['يُؤْتِيهِ','Он даёт её',''],['مَن يَشَاءُ','кому пожелает','']],mean:'«Это — милость Аллаха, Он дарует её, кому пожелает». По-русски ذَٰلِكَ часто переводят словом «это».'},
+{full:'ذَٰلِكَ يَوْمُ الْخُرُوجِ',sura:'«Каф», 50:42',url:'https://quran.com/50/42',w:[['ذَٰلِكَ','то · мубтада','m'],['يَوْمُ','день · хабар','k'],['الْخُرُوجِ','выхода','']],mean:'«Это — День выхода», то есть выхода людей из могил в Судный день.'},
+{full:'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ',sura:'«Аль-Бакара», 2:2',url:'https://quran.com/2/2',w:[['ذَٰلِكَ','то',''],['الْكِتَابُ','Писание',''],['لَا رَيْبَ','нет сомнения',''],['فِيهِ','в нём','']],mean:'«Это Писание — нет сомнения в нём». Почему «то», а не «это»? Многие толкователи объясняют это величием Писания.'}],
+ir:[[['ذَٰلِكَ','m'],['حَجَرٌ','k']],[['أَ','p'],['ذَٰلِكَ','m'],['جَبَلٌ','k']],[['مَا','m'],['ذَٰلِكَ','k']],[['مَنْ','m'],['ذَٰلِكَ','k']],[['لَا','p'],['ذَٰلِكَ','m'],['بَحْرٌ','k']]],
+kb:[[['ذَٰلِكَ','قَمَرٌ'],1],[['أَ','ذَٰلِكَ','إِمَامٌ'],2],[['نَعَمْ','ذَٰلِكَ','غُرَابٌ'],2],[['هَٰذَا','عَسَلٌ'],1],[['مَنْ','ذَٰلِكَ'],1]],
+chips:['Как понять, когда нужно ذَٰلِكَ, а когда هَٰذَا?','Почему в Коране ذَٰلِكَ переводят как «это»?','Как узнать слово на шаблоне فَاعِلٌ?','Почему о коте спрашивают مَا?']};
+const LESSONS=[L1,L2];
+const ROLE={m:'мубтада',k:'хабар',p:'частица'};
+const SECS=[['rule','Правило'],['words','Слова'],['sarf','Сарф'],['quran','Коран'],['irab','Иъраб'],['practice','Упражнения']];
+
+/* озвучка */
+let tts=null,ask=null,arVoice=null;
+const use=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+const pickVoice=()=>{try{arVoice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const AUD={"بَيْتٌ": "audio/d4c49c94.mp3", "مَسْجِدٌ": "audio/7c9fb301.mp3", "بَابٌ": "audio/31419549.mp3", "كِتَابٌ": "audio/e07c3c41.mp3", "قَلَمٌ": "audio/891a85ce.mp3", "مِفْتَاحٌ": "audio/5ac28e10.mp3", "مَكْتَبٌ": "audio/53462f1d.mp3", "سَرِيرٌ": "audio/7529da76.mp3", "كُرْسِيٌّ": "audio/9014b54f.mp3", "قَمِيصٌ": "audio/a67961ff.mp3", "نَجْمٌ": "audio/eef6015c.mp3", "جَمَلٌ": "audio/31756427.mp3", "كَلْبٌ": "audio/867c5c28.mp3", "حِصَانٌ": "audio/24a5f2fb.mp3", "دِيكٌ": "audio/ae038db1.mp3", "طَالِبٌ": "audio/94a80283.mp3", "مُدَرِّسٌ": "audio/ea0972bc.mp3", "رَجُلٌ": "audio/497b5431.mp3", "وَلَدٌ": "audio/71f17ec1.mp3", "طَبِيبٌ": "audio/b11d0ecc.mp3", "تَاجِرٌ": "audio/ca0adf5c.mp3", "كَتَبَ": "audio/43ad29c6.mp3", "كَاتِبٌ": "audio/f8bb6f47.mp3", "مَكْتُوبٌ": "audio/85f4ab30.mp3", "سَجَدَ": "audio/3d2ca507.mp3", "سَاجِدٌ": "audio/cf550f54.mp3", "دَرَسَ": "audio/c53288e3.mp3", "دَرْسٌ": "audio/6bda0cc0.mp3", "مَدْرَسَةٌ": "audio/44d7a851.mp3", "فَتَحَ": "audio/51fd39ac.mp3", "حَجَرٌ": "audio/2f41481a.mp3", "جَبَلٌ": "audio/a522b621.mp3", "بَحْرٌ": "audio/fb07f226.mp3", "قَمَرٌ": "audio/46eb320c.mp3", "مَاءٌ": "audio/8dcd5309.mp3", "لَبَنٌ": "audio/af3e58e5.mp3", "عَسَلٌ": "audio/393412d4.mp3", "سُكَّرٌ": "audio/c98219ba.mp3", "حِمَارٌ": "audio/b94e3e1a.mp3", "قِطٌّ": "audio/2020fecb.mp3", "غُرَابٌ": "audio/508030d0.mp3", "إِمَامٌ": "audio/f01f5b03.mp3", "شَيْخٌ": "audio/d081aad3.mp3", "صَدِيقٌ": "audio/8d323870.mp3", "فَلَّاحٌ": "audio/a0707a14.mp3", "مُهَنْدِسٌ": "audio/0b273d5a.mp3", "صَدَقَ": "audio/58ab31cc.mp3", "صَادِقٌ": "audio/38bef449.mp3", "صِدْقٌ": "audio/610ebcc2.mp3", "فَلَحَ": "audio/37939b18.mp3", "فَلَاحٌ": "audio/100af44d.mp3", "أَفْلَحَ": "audio/024b399d.mp3", "أَحْمَرُ": "audio/a18fa2c6.mp3", "هَٰذَا كِتَابٌ": "audio/38487077.mp3", "ذَٰلِكَ جَبَلٌ": "audio/17b3ed4b.mp3"};
+const blobs={};const getB=f=>blobs[f]||(blobs[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)));
+setTimeout(()=>Object.values(AUD).forEach(f=>getB(f).catch(()=>{})),800);
+let player=null;
+const say=t=>{if(AUD[t]){getB(AUD[t]).then(u=>{if(player)player.pause();player=new Audio(u);return player.play()}).catch(()=>sayTts(t));return}sayTts(t)};
+const sayTts=t=>{if(tts){tts.speak(t,{language:'ar',rate:.85}).catch(()=>{});return}
+ if(arVoice){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=arVoice;u.lang=arVoice.lang;u.rate=.8;speechSynthesis.speak(u);return}catch(e){}}
+ toast('Для этого слова озвучки пока нет.')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+$('#secnav').innerHTML=SECS.map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('');
+$('#secnav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('#tabs').innerHTML=LESSONS.map(l=>`<button data-l="${l.id}">Урок ${l.id}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){show(+b.dataset.l);window.scrollTo(0,0)}});
+
+let L=L1;
+/* короткие тесты с ответом и пояснением */
+const quiz=(box,items,key)=>{box.innerHTML=items.map((it,i)=>`<div class="qi" data-i="${i}"><div class="n">${i+1}</div>${it.ru?`<p class="sub" style="font-size:20px;font-weight:600;margin:6px 0">${esc(it.q)}</p>`:`<div class="q ar" style="text-align:center">${esc(it.q)}</div>`}${it.sub?`<p class="sub note">${esc(it.sub)}</p>`:''}<div class="choices">${it.o.map(o=>`<button class="ab" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+ const mark=(card,v)=>{const it=items[+card.dataset.i],ok=v===it.r;card.dataset.done=1;card.classList.add('done');
+  card.querySelectorAll('button').forEach(x=>{if(x.dataset.v===it.r)x.classList.add('ok');else if(x.dataset.v===v)x.classList.add('bad')});
+  card.querySelector('.fb').innerHTML=`<div class="exp ${ok?'':'badx'}"><b>${ok?'Верно!':'Не совсем.'}</b> ${esc(it.w)}</div>`};
+ const saved=store.get(key,{});box.querySelectorAll('.qi').forEach(c=>{if(saved[c.dataset.i]!=null)mark(c,saved[c.dataset.i])});
+ box.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const card=b.closest('.qi');if(card.dataset.done)return;mark(card,b.dataset.v);const s=store.get(key,{});s[card.dataset.i]=b.dataset.v;store.set(key,s)}};
+
+/* иъраб */
+const irDefault=(w,r)=>{const b=`<b>${esc(w)}</b> — `;
+ if(r==='p')return b+(w==='أَ'?'вопросительная частица, места в иърабе не имеет.':w==='وَ'?'союз «и», места в иърабе не имеет.':'частица ответа, места в иърабе не имеет.');
+ if(w==='مَا'||w==='مَنْ')return b+'вопросительное слово, несклоняемое, в позиции раф\': мубтада.';
+ if(w===H||w===D)return b+`указательное местоимение, несклоняемое, в позиции раф\': ${r==='m'?'мубтада':'хабар'}.`;
+ return b+'хабар, в раф\'. Признак — дамма с танвином (ـٌ).'};
+let irI=0,irPick={};
+const irScore=()=>{const s=store.get('ir'+L.id,[0,0]);$('#irScore').textContent=s[1]?`верно ${s[0]} из ${s[1]}`:''};
+const irRender=()=>{irPick={};$('#irExp').innerHTML='';const s=L.ir[irI];$('#irRu').textContent=`Предложение ${irI+1} из ${L.ir.length}`;
+ $('#irSent').innerHTML=s.map((w,i)=>`<div class="irw">${A(w[0])}<div class="opts">${Object.keys(ROLE).map(r=>`<button data-i="${i}" data-r="${r}">${ROLE[r]}</button>`).join('')}</div></div>`).join('')};
+$('#irSent').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;irPick[b.dataset.i]=b.dataset.r;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))});
+$('#irCheck').addEventListener('click',()=>{const s=L.ir[irI];if(Object.keys(irPick).length<s.length){toast('Выберите роль для каждого слова');return}
+ let all=true;$('#irSent').querySelectorAll('.irw').forEach((el,i)=>{if(irPick[i]!==s[i][1])all=false;el.querySelectorAll('button').forEach(b=>{b.classList.remove('ok','bad');if(b.dataset.r===s[i][1])b.classList.add('ok');else if(b.dataset.r===irPick[i])b.classList.add('bad')})});
+ const sc=store.get('ir'+L.id,[0,0]);store.set('ir'+L.id,[sc[0]+(all?1:0),sc[1]+1]);irScore();
+ $('#irExp').innerHTML=`<div class="exp ${all?'':'badx'}"><b>${all?'Верно!':'Есть ошибка. Разбор:'}</b><br>${s.map(w=>irDefault(w[0],w[1])).join('<br>')}</div>`});
+$('#irNext').addEventListener('click',()=>{irI=(irI+1)%L.ir.length;irRender()});
+/* найдите хабар */
+let kbI=0;
+const kbScore=()=>{const s=store.get('kb'+L.id,[0,0]);$('#kbScore').textContent=s[1]?`верно ${s[0]} из ${s[1]}`:''};
+const kbRender=()=>{const [ws,r]=L.kb[kbI];$('#kbExp').innerHTML='';let done=false;
+ $('#kbSent').innerHTML=ws.map((w,i)=>`<button class="ab" data-i="${i}">${esc(w)}</button>`).join('');
+ $('#kbSent').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const ok=+b.dataset.i===r;
+  $('#kbSent').querySelectorAll('button').forEach((x,i)=>{if(i===r)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+  const s=store.get('kb'+L.id,[0,0]);store.set('kb'+L.id,[s[0]+(ok?1:0),s[1]+1]);kbScore();
+  $('#kbExp').innerHTML=`<div class="exp ${ok?'':'badx'}"><b>${ok?'Верно!':'Не совсем.'}</b> Хабар здесь — ${esc(ws[r])}.${ws[0]==='مَا'||ws[0]==='مَنْ'?' В вопросе мубтада — само вопросительное слово.':''}</div><div class="choices" style="margin-top:10px"><button class="nx">Дальше →</button></div>`;
+  $('#kbExp').querySelector('.nx').onclick=()=>{kbI=(kbI+1)%L.kb.length;kbRender()}}};
+
+/* упражнения */
+const caseForms=w=>{const b=w.slice(0,-1);return [w,b+'ٍ',b+(b.endsWith('ء')?'ً':'ًا')]};
+const caseable=()=>L.words.filter(w=>w[0].endsWith('ٌ')&&!/ّ/.test(w[0].slice(-2)));
+const nouns=()=>shuf(L.words);
+const EX=[
+{id:'mamn',t:'مَا или مَنْ?',g(){const w=pick(L.words),r=(w[3]==='p'?'مَنْ ':'مَا ')+L.dem+'؟';return{q:w[0],sub:`Как спросить об этом? (${w[1]})`,opts:['مَا '+L.dem+'؟','مَنْ '+L.dem+'؟'],r,why:w[3]==='p'?'О человеке спрашивают مَنْ.':'О предмете или животном спрашивают مَا.'}}},
+{id:'case',t:'Окончание слова',g(){const w=pick(caseable()),f=caseForms(w[0]);return{q:L.dem+' ……',sub:`«${L.demRu} — ${w[1]}». Выберите правильную форму.`,opts:shuf(f),r:f[0],why:`После ${L.dem} слово с окончанием ـٌ (танвин дамма).`}}},
+{id:'yesno',t:'Ответьте на вопрос',g(){const o=nouns(),a=o[0],real=Math.random()<.5?a:o[1],yes=`نَعَمْ، ${L.dem} ${a[0]}`,no=`لَا، ${L.dem} ${real[0]}`,wr=`لَا، ${L.dem} ${a[0]}`,sub=`(${L.far?'там вдали':'перед вами'}: ${real[1]})`;
+ return real===a?{q:`أَ${L.dem} ${a[0]}؟`,sub,opts:shuf([yes,`لَا، ${L.dem} ${o[2][0]}`]),r:yes,why:'Это и правда он: отвечаем نَعَمْ и повторяем предложение.'}
+ :{q:`أَ${L.dem} ${a[0]}؟`,sub,opts:shuf([no,yes,wr]),r:no,why:`Перед вами ${real[1]}: отвечаем لَا и называем верный предмет.`}}},
+{id:'tr',t:'Переведите на арабский',g(){const w=pick(L.words),k=Math.random();
+ if(k<.4)return{q:'',sub:`«${L.demRu} — ${w[1]}.»`,opts:shuf([`${L.dem} ${w[0]}`,`أَ${L.dem} ${w[0]}؟`,`${L.far?H:D} ${w[0]}`]),r:`${L.dem} ${w[0]}`,why:'Утверждение без أَ; «это» — هَٰذَا, «то» — ذَٰلِكَ.'};
+ if(k<.75)return{q:'',sub:`«${L.demRu} ${w[1]}?»`,opts:shuf([`أَ${L.dem} ${w[0]}؟`,`${L.dem} ${w[0]}`,`مَا ${L.dem}؟`]),r:`أَ${L.dem} ${w[0]}؟`,why:'Вопрос «да или нет» начинается с أَ.'};
+ const p=w[3]==='p';return{q:'',sub:p?`«Кто ${L.far?'тот':'это'}?» (о человеке)`:`«Что ${L.far?'то':'это'}?» (о предмете)`,opts:shuf([`مَا ${L.dem}؟`,`مَنْ ${L.dem}؟`,`أَ${L.dem} ${w[0]}؟`]),r:`${p?'مَنْ':'مَا'} ${L.dem}؟`,why:p?'О человеке — مَنْ.':'О предмете — مَا.'}}},
+{id:'build',t:'Соберите предложение',build:true,g(){const o=nouns(),k=Math.random();
+ if(k<.4)return{sub:`«${L.demRu} — ${o[0][1]}.»`,tiles:[L.dem,o[0][0]]};
+ if(k<.75||!L.far)return{sub:`«${L.demRu} ${o[0][1]}?» — «Нет, ${L.demRu.toLowerCase()} ${o[1][1]}.»`,tiles:[`أَ${L.dem}`,o[0][0]+'؟','لَا،',L.dem,o[1][0]]};
+ return{sub:`«Это ${o[0][1]}, а то ${o[1][1]}.»`,tiles:[H,o[0][0],'وَ'+D,o[1][0]]}}},
+{id:'root',t:'Найдите корень',g(){const w=pick(L.words),others=shuf([...new Set(LESSONS.flatMap(l=>l.words.map(x=>x[2])))].filter(r=>r!==w[2])).slice(0,2);return{q:w[0],sub:`(${w[1]}) Какой у слова корень?`,opts:shuf([w[2],...others]),r:w[2],why:`Корень ${w[2]}.`}}},
+{id:'dem',t:'هَٰذَا или ذَٰلِكَ?',only:2,g(){const w=pick(L.words),far=Math.random()<.5;return{q:'…… '+w[0],sub:`${w[1]}: ${far?'далеко от вас':'рядом, в руке'}`,opts:[H,D],r:far?D:H,why:far?'Далёкий предмет: ذَٰلِكَ.':'Близкий предмет: هَٰذَا.'}}},
+{id:'listen',t:'Послушайте и выберите слово',listen:true,g(){const o=nouns().slice(0,4);return{q:'',sub:'Нажмите ▶ и выберите услышанное слово.',opts:shuf(o.map(x=>x[0])),r:o[0][0],say:o[0][0],why:`Звучало ${o[0][0]} — «${o[0][1]}».`}}}];
+const scKey=id=>'ex'+L.id+id;
+const runEx=(ex,card)=>{const d=ex.g(),body=card.querySelector('.body'),sc=store.get(scKey(ex.id),[0,0]);card.querySelector('.score').textContent=sc[1]?`${sc[0]} из ${sc[1]}`:'';
+ const finish=(ok,why)=>{const s=store.get(scKey(ex.id),[0,0]);store.set(scKey(ex.id),[s[0]+(ok?1:0),s[1]+1]);card.querySelector('.score').textContent=`${s[0]+(ok?1:0)} из ${s[1]+1}`;
+  body.insertAdjacentHTML('beforeend',`<div class="exp ${ok?'':'badx'}"><b>${ok?'Верно!':'Не совсем.'}</b> ${esc(why)}</div><div class="choices" style="margin-top:10px"><button class="nx">Дальше →</button></div>`);body.querySelector('.nx').onclick=()=>runEx(ex,card)};
+ if(ex.build){const right=d.tiles.join(' ');let got=[],done=false;
+  body.innerHTML=`<p class="sub">${esc(d.sub)}</p><div class="slot ar"></div><div class="choices tl">${shuf(d.tiles.map((t,i)=>[t,i])).map(([t,i])=>`<button class="ab" data-i="${i}">${esc(t)}</button>`).join('')}</div><div class="choices" style="margin-top:10px"><button class="clr">Сначала</button><button class="pri chk">Проверить</button></div>`;
+  const slot=body.querySelector('.slot');
+  body.querySelector('.tl').onclick=e=>{const b=e.target.closest('button');if(!b||done||b.disabled)return;b.disabled=true;b.style.opacity=.35;got.push(b.textContent);slot.insertAdjacentHTML('beforeend',`<span style="font-size:30px">${esc(b.textContent)}</span>`)};
+  body.querySelector('.clr').onclick=()=>{if(done)return;got=[];slot.innerHTML='';body.querySelectorAll('.tl button').forEach(b=>{b.disabled=false;b.style.opacity=1})};
+  body.querySelector('.chk').onclick=()=>{if(done)return;if(got.length<d.tiles.length){toast('Используйте все слова');return}done=true;const ok=got.join(' ')===right;finish(ok,ok?'Порядок верный.':'Верный порядок: '+right)};return}
+ body.innerHTML=`${d.q?`<div class="q ar">${esc(d.q)}</div>`:''}<p class="sub">${esc(d.sub)}</p>${ex.listen?'<div class="choices" style="margin-bottom:10px"><button class="pri ply">▶ Прослушать</button></div>':''}<div class="choices op">${d.opts.map(o=>`<button class="ab" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ if(ex.listen)body.querySelector('.ply').onclick=()=>say(d.say);
+ let done=false;body.querySelector('.op').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const ok=b.dataset.v===d.r;
+  body.querySelectorAll('.op button').forEach(x=>{if(x.dataset.v===d.r)x.classList.add('ok');else if(x===b)x.classList.add('bad')});finish(ok,d.why)}};
+const renderEx=()=>{const list=EX.filter(x=>!x.only||x.only===L.id);$('#exList').innerHTML=list.map((x,i)=>`<div class="panel" data-ex="${x.id}"><div class="bar"><h3 style="margin:0">${i+1}. ${esc(x.t)}</h3><span class="score"></span></div><div class="body"></div></div>`).join('');
+ list.forEach(x=>runEx(x,$(`[data-ex="${x.id}"]`)))};
+
+/* урок целиком */
+const arSpan=s=>esc(s).replace(/([؀-ۿ][؀-ۿًٰ-ٟ ]*[؀-ۿً-ٟ])/g,'<span class="ar">$1</span>');
+const show=id=>{L=LESSONS.find(l=>l.id===id)||L1;store.set('lesson',L.id);
+ $('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===L.id));
+ $('#kicker').textContent=L.kicker;$('#title').innerHTML=arSpan(L.title);$('#intro').textContent=L.intro;
+ $('#modelSent').innerHTML=`<div class="seg"><span class="ar m">${esc(L.model[0])}</span><div class="br m">мубтада (о чём речь)</div></div><div class="seg"><span class="ar k">${esc(L.model[1])}</span><div class="br k">хабар (что сообщаем)</div></div>`;
+ $('#modelTr').textContent=L.model[2];$('#modelPlay').onclick=()=>say(L.model[0]+' '+L.model[1]);
+ $('#ruleTitle').innerHTML=arSpan(L.ruleTitle);
+ $('#rules').innerHTML=L.rules.map(r=>`<div class="panel"><h3>${arSpan(r[0])}</h3><p style="margin:0">${r[1]}</p></div>`).join('');
+ quiz($('#ruleQuiz'),L.quiz,'rq'+L.id);
+ $('#errors').innerHTML=L.errors.map(e=>`<div class="err"><span class="ar x">${esc(e[0])}</span><span class="ar v">${esc(e[1])}</span><span class="why">${esc(e[2])}</span></div>`).join('');
+ $('#wordList').innerHTML=L.words.map(w=>`<div class="w"><button class="play" data-say="${esc(w[0])}" aria-label="Слушать: ${esc(w[1])}">▶</button><span class="ar">${esc(w[0])}</span><span class="ru">${esc(w[1])}</span><span class="meta"><span class="tag ${w[3]}">${w[3]==='p'?'مَنْ — человек':'مَا — предмет'}</span>корень ${A(w[2])}${w[4]?`<br>в Коране: ${A(w[4].replace(/^[\d:]+ /,''))} (${esc(w[4].split(' ')[0])})`:''}</span></div>`).join('');
+ $('#wordNote').textContent=L.wordNote;
+ $('#sarfTitle').innerHTML=arSpan(L.sarfTitle);$('#sarfRule').innerHTML=L.sarf;
+ quiz($('#sarfQuiz'),L.sarfQuiz.map(([q,o])=>{const isRu=/[а-я]/i.test(q);return{q,ru:isRu,sub:isRu?'Выберите слово':'Какой у слова корень?',o:shuf(o),r:o[0],w:isRu?`Верно: ${o[0]} — шаблон فَاعِلٌ.`:`Корень ${o[0]}. Лишние буквы убрали.`}}),'sq'+L.id);
+ $('#ayat').innerHTML=L.ayat.map(a=>`<div class="ayah"><p class="full ar">${esc(a.full)}</p><div class="wbw">${a.w.map(x=>`<div class="${x[2]}">${A(x[0])}<small>${esc(x[1])}</small></div>`).join('')}</div><p class="mean">${esc(a.mean)}</p><div class="ref"><span>${esc(a.sura)}</span><a href="${a.url}" target="_blank" rel="noopener">Слушать чтеца на quran.com ↗</a></div></div>`).join('');
+ irI=0;irRender();irScore();kbI=0;kbRender();kbScore();renderEx();
+ progress()};
+const progress=()=>{const el=$('#prog');if(!el||!L)return;
+ const rq=Object.keys(store.get('rq'+L.id,{})).length,sq=Object.keys(store.get('sq'+L.id,{})).length;
+ let ok=0,all=0;['ir','kb'].forEach(k=>{const s=store.get(k+L.id,[0,0]);ok+=s[0];all+=s[1]});
+ EX.forEach(x=>{const s=store.get('ex'+L.id+x.id,[0,0]);ok+=s[0];all+=s[1]});
+ el.textContent=`Ваш прогресс: проверка ${rq} из ${L.quiz.length} · сарф ${sq} из ${L.sarfQuiz.length} · упражнения: верно ${ok} из ${all}`};
+const boot=async()=>{if(TG){try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#e6dff5');TG.setBackgroundColor&&TG.setBackgroundColor('#fbf7ef')}catch(e){}}
+ await loadCloud();show(store.get('lesson',1))};
+document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(a&&TG&&TG.openLink){e.preventDefault();TG.openLink(a.href)}});
+boot();
+use('tts').then(t=>{if(t)tts=t});
+
+}
+</script>
+</body>
+</html>
