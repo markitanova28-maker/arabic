@@ -9,29 +9,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study: calm, clear, warm
-   IDEA a madrasa workbook in faience-tile colours: one topic per lesson, every word coloured by its role
+   IDEA a madrasa workbook on cream paper with a lavender cover band: one topic per lesson, every word coloured by its role
    PICTURE the lesson's model sentence drawn large, mubtada and khabar bracketed and labelled
-   COLOUR white ground, turquoise tile dominant, pale tile wash, saffron accent for khabar
+   COLOUR cream ground, lavender band with deep violet text, violet for mubtada, amber for khabar
    TYPE Scheherazade New for Arabic, Golos Text for Russian
    LAYOUT turquoise band with lesson switch, title and model card; sticky section links; one wide column; phone stacks */
-:root{color-scheme:light;--bg:#fbf7ef;--ink:#22203a;--mute:#5f5a70;--tile:#e6dff5;--tile2:#5a45b0;--wash:#f4eee2;--card:#ffffff;--line:#e4dccb;--acc:#b26a00;--accw:#fbeedd;--ok:#1b7a3a;--bad:#c62828;--hd:#2e2366}
+:root{color-scheme:light;--bg:light-dark(#fbf7ef,#16131f);--ink:light-dark(#22203a,#ece8f7);--mute:light-dark(#5e5a70,#a9a3bf);--band:light-dark(#e6dff5,#2a2342);--bt:light-dark(#2e2366,#ece8f7);--bs:light-dark(#5a45b0,#b9adf2);--tile:light-dark(#5a45b0,#2a2342);--tile2:light-dark(#5a45b0,#a99af0);--wash:light-dark(#efe9f7,#221d33);--card:light-dark(#ffffff,#1d1929);--line:light-dark(#e4dccb,#383050);--acc:light-dark(#b26a00,#f0a54a);--accw:light-dark(#fbeedd,#2e2213);--ok:light-dark(#1b7a3a,#6fd394);--bad:light-dark(#c62828,#ff8a80)}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 .ar{font-family:"Scheherazade New","Amiri","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.5}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
-header.band{background:var(--tile);color:var(--hd);padding-top:18px}
+header.band{background:var(--band);color:var(--bt);padding-top:18px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:0 auto 22px}
-.tabs button{background:transparent;color:var(--hd);border-color:rgba(46,35,102,.35)}
-.tabs button[aria-pressed=true]{background:var(--tile2);color:#fff;border-color:var(--tile2)}
+.tabs button{background:transparent;color:var(--bt);border-color:var(--bs)}
+.tabs button[aria-pressed=true]{background:var(--bs);color:var(--card);border-color:var(--bs)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
-.hero p{margin:.4em 0 0;color:#4a3f7a;max-width:34em}
-.kicker{font-size:14px;color:var(--tile2);font-weight:600;margin:0 0 6px}
+.hero p{margin:.4em 0 0;color:var(--bt);max-width:34em}
+.kicker{font-size:14px;color:var(--bs);margin:0 0 6px}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
 h3{font-size:19px;margin:0 0 .4em}
-.model{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 0 -6px rgba(46,35,102,.18)}
+.model{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
 .sent{display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
 .seg{text-align:center}
 .seg .ar{font-size:clamp(52px,8vw,84px);display:block;line-height:1.3}
@@ -53,8 +54,8 @@ h3.sec{font-size:22px;margin:28px 0 12px}
 button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--tile2);background:var(--card);color:var(--ink);cursor:pointer}
 button:hover{background:var(--wash)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--tile2);color:#fff;border-color:var(--tile2)}
-.model button{border-color:var(--tile)}
+button.pri{background:var(--tile2);color:var(--bg);border-color:var(--tile2)}
+
 button.ab{font-family:"Scheherazade New",serif;font-size:26px;font-weight:700;padding:2px 16px;direction:rtl}
 button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
 button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
@@ -64,7 +65,7 @@ button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,v
 .err .ar{font-size:26px}
 .x{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2.5px;text-decoration-color:var(--bad)}
 .v{font-weight:700}
-.prog{margin-top:12px;font-size:14px;color:var(--hd);background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;display:inline-block}
+.prog{margin-top:12px;font-size:14px;color:var(--bt);background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;display:inline-block}
 .qi.done{border-color:var(--tile2)}
 .v{color:var(--ok)}
 .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
@@ -156,9 +157,9 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
 </div></section>
 <section class="band" id="quran"><div class="wrap">
  <h2>Это правило в Коране</h2>
- <p class="lead">Ссылка под аятом ведёт к чтецу: аяты читают по правилам таджвида, поэтому синтезатор речи для них не используется.</p>
+ <p class="lead">Под каждым аятом есть ссылка: там аят целиком, полный перевод и запись чтеца. Синтезатор речи аяты не читает.</p>
  <div id="ayat"></div>
- <p class="note">Смысловые переводы сделаны для урока и упрощены. Аяты сверяйте по мусхафу и с учителем.</p>
+ <p class="note">Переводы смыслов — Эльмир Кулиев, фрагменты приводятся в учебных целях. Арабский текст сверяйте по мусхафу.</p>
 </div></section>
 <section class="band" id="irab"><div class="wrap">
  <h2>Тренажёр иъраба</h2>
@@ -179,7 +180,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
 </div></section>
 
 </main>
-<footer>Озвучка черновая (синтезатор). Позже её заменит запись живого голоса. Уроки идут по порядку тем Мединского курса (т. 1).</footer>
+<footer>Озвучка черновая (синтезатор). Позже её заменит запись живого голоса. Уроки идут по порядку тем Мединского курса (т. 1). Переводы смыслов аятов — Э. Кулиев.</footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -205,10 +206,11 @@ intro:'Как сказать «это книга», спросить «что э
 dem:H,demRu:'Это',far:false,model:[H,'كِتَابٌ','«Это — книга». Связки «есть» в арабском нет.'],
 ruleTitle:'Правило: هَٰذَا — «это»',
 rules:[
-['هَٰذَا — «это»',`Указывает на близкий предмет или человека мужского рода. Пишется ${A('هذا')}, без алифа после ${A('هـ')}, но читается «хааза». Слово «есть» не нужно: ${A('هَٰذَا بَيْتٌ')} — «это дом». ${A('هَٰذَا')} — <b class="m">мубтада</b> (о чём речь), слово после него — <b class="k">хабар</b> (что сообщаем).`],
-['Окончание -ун',`${A('كِتَابٌ')} читается «китаабун». Двойная дамма в конце (танвин) значит, что слово неопределённое: «книга», а не «эта книга». После ${A('هَٰذَا')} слово всегда с ${A('ـٌ')}.`],
-['Вопросы مَا и مَنْ',`${A('مَا هَٰذَا؟')} — «Что это?» о предметах <b>и животных</b>.<br>${A('مَنْ هَٰذَا؟')} — «Кто это?» только о людях.`],
-['Вопрос «да или нет»',`${A('أَهَٰذَا بَيْتٌ؟')} — «Это дом?» Частица ${A('أَ')} пишется слитно с ${A('هَٰذَا')}.<br>${A('نَعَمْ، هَٰذَا بَيْتٌ')} — «Да, это дом».<br>${A('لَا، هَٰذَا مَسْجِدٌ')} — «Нет, это мечеть».`]],
+['Что значит هَٰذَا',`${A('هَٰذَا')} значит «это». Так говорят, когда показывают на что-то <b>рядом</b>: предмет или человека мужского рода.<br>${A('هَٰذَا بَيْتٌ')} — Это дом.<br>${A('هَٰذَا وَلَدٌ')} — Это мальчик.<br>Слов «есть» или «является» в арабском нет: говорят просто «это дом».`],
+['Танвин',`Слово после ${A('هَٰذَا')} стоит с танвином ${A('ـٌ')}: ${A('كِتَابٌ')}, ${A('قَلَمٌ')}, ${A('بَيْتٌ')}. Танвин показывает, что предмет ещё не знаком: «книга», «какая-то книга».`],
+['Две части предложения',`В ${A('هَٰذَا كِتَابٌ')} две части. ${A('هَٰذَا')} — то, о чём говорим. Учителя называют его <b class="m">мубтада</b>. ${A('كِتَابٌ')} — что мы об этом сообщаем. Это <b class="k">хабар</b>. Эти два слова понадобятся в тренажёре иъраба.`],
+['Вопросы «что?» и «кто?»',`${A('مَا هَٰذَا؟')} — Что это? Ответ: ${A('هَٰذَا كِتَابٌ')} — Это книга.<br>${A('مَنْ هَٰذَا؟')} — Кто это? Ответ: ${A('هَٰذَا طَبِيبٌ')} — Это врач.<br>${A('مَا')} — о предметах <b>и животных</b>, ${A('مَنْ')} — только о людях.`],
+['Вопрос «да или нет»',`1) Берём предложение: ${A('هَٰذَا بَيْتٌ')} — Это дом.<br>2) Ставим впереди ${A('أَ')} и пишем слитно: ${A('أَهَٰذَا بَيْتٌ؟')} — Это дом?<br>3) Отвечаем: ${A('نَعَمْ، هَٰذَا بَيْتٌ')} — Да, это дом. Или ${A('لَا، هَٰذَا مَسْجِدٌ')} — Нет, это мечеть. После ${A('لَا')} называем, что это на самом деле.`]],
 quiz:[{q:'«Это книга»',ru:true,o:['هَٰذَا كِتَابٌ','هَٰذَا كِتَابًا','أَهَٰذَا كِتَابٌ؟'],r:'هَٰذَا كِتَابٌ',w:'Утверждение без أَ, после هَٰذَا окончание ـٌ.'},
 {q:'…… هَٰذَا؟ هَٰذَا طَالِبٌ',o:['مَا','مَنْ'],r:'مَنْ',w:'Ученик — человек, спрашиваем مَنْ.'},
 {q:'…… هَٰذَا؟ هَٰذَا بَابٌ',o:['مَا','مَنْ'],r:'مَا',w:'Дверь — предмет, спрашиваем مَا.'},
@@ -219,9 +221,9 @@ wordNote:'',
 sarfTitle:'Сарф: корень слова',
 sarf:`<h3>Корень — три буквы, которые несут смысл</h3><p style="margin:0">Почти каждое арабское слово строится из трёх коренных букв. У слов с одним корнем общий смысл: ${A('كَتَبَ')} «написал», ${A('كِتَابٌ')} «книга», ${A('مَكْتَبٌ')} «стол, где пишут» — всё про письмо, корень ${A('ك ت ب')}.</p><p>Буквы ${A('م')} и ${A('ا')} часто добавляются к корню, но сами корнем не являются. Чтобы найти корень, убираем их: ${A('مَسْجِدٌ')} → ${A('س ج د')}.</p>`,
 sarfQuiz:[['كِتَابٌ',['ك ت ب','ك ت ا','ت ا ب']],['مَسْجِدٌ',['س ج د','م س ج','م ج د']],['مُدَرِّسٌ',['د ر س','م د ر','م ر س']],['مِفْتَاحٌ',['ف ت ح','م ف ت','ف ت ا']],['طَالِبٌ',['ط ل ب','ط ا ل','ا ل ب']],['مَكْتَبٌ',['ك ت ب','م ك ت','م ت ب']]],
-ayat:[{full:'وَهَٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ',sura:'«Аль-Ан‘ам», 6:155',url:'https://quran.com/6/155',w:[['وَ','и',''],['هَٰذَا','это · мубтада','m'],['كِتَابٌ','Писание · хабар','k'],['أَنزَلْنَاهُ','Мы ниспослали его',''],['مُبَارَكٌ','благословенное','']],mean:'«И это — Писание, которое Мы ниспослали, благословенное». Слово из нашего урока: هَٰذَا كِتَابٌ.'},
-{full:'هَٰذَا رَبِّي',sura:'«Аль-Ан‘ам», 6:76',url:'https://quran.com/6/76',w:[['هَٰذَا','это · мубтада','m'],['رَبِّي','мой Господь · хабар','k']],mean:'Слова Ибрахима, когда он увидел звезду. Дальше в аятах он показывает своему народу, что заходящее светило не может быть Господом.'},
-{full:'أَهَٰذَا الَّذِي بَعَثَ اللَّهُ رَسُولًا',sura:'«Аль-Фуркан», 25:41',url:'https://quran.com/25/41',w:[['أَ','разве? · частица',''],['هَٰذَا','это · мубтада','m'],['الَّذِي','тот, кого · хабар','k'],['بَعَثَ','послал',''],['اللَّهُ','Аллах',''],['رَسُولًا','посланником','']],mean:'«Неужели это тот, кого Аллах послал посланником?» Так насмехались неверующие. Та же частица أَ, что в вопросе أَهَٰذَا بَيْتٌ؟'}],
+ayat:[{full:'وَهَٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ',sura:'«Аль-Ан‘ам», 6:155',ref:'6:155',w:[['وَ','и',''],['هَٰذَا','это · мубтада','m'],['كِتَابٌ','Писание · хабар','k'],['أَنزَلْنَاهُ','Мы ниспослали его',''],['مُبَارَكٌ','благословенное','']],tr:'«Это — благословенное Писание, которое Мы ниспослали».',note:'Слово из нашего урока: هَٰذَا كِتَابٌ.'},
+{full:'هَٰذَا رَبِّي',sura:'«Аль-Ан‘ам», 6:76',ref:'6:76',w:[['هَٰذَا','это · мубтада','m'],['رَبِّي','мой Господь · хабар','k']],tr:'…он увидел звезду и сказал: «Вот мой Господь!»',note:'Слова пророка Ибрахима. Кулиев передаёт هَٰذَا здесь словом «вот».'},
+{full:'أَهَٰذَا الَّذِي بَعَثَ اللَّهُ رَسُولًا',sura:'«Аль-Фуркан», 25:41',ref:'25:41',w:[['أَ','неужели · частица',''],['هَٰذَا','это · мубтада','m'],['الَّذِي','тот, кого · хабар','k'],['بَعَثَ','отправил',''],['اللَّهُ','Аллах',''],['رَسُولًا','посланником','']],tr:'«Неужели это — тот, кого Аллах отправил посланником?»',note:'Та же частица أَ, что в вопросе أَهَٰذَا بَيْتٌ؟'}],
 ir:[[['هَٰذَا','m'],['بَيْتٌ','k']],[['أَ','p'],['هَٰذَا','m'],['مَسْجِدٌ','k']],[['مَا','m'],['هَٰذَا','k']],[['مَنْ','m'],['هَٰذَا','k']],[['نَعَمْ','p'],['هَٰذَا','m'],['قَلَمٌ','k']]],
 kb:[[['هَٰذَا','كَلْبٌ'],1],[['أَ','هَٰذَا','طَبِيبٌ'],2],[['لَا','هَٰذَا','مُدَرِّسٌ'],2],[['هَٰذَا','جَمَلٌ'],1],[['مَا','هَٰذَا'],1]],
 chips:['Почему в هَٰذَا не пишется алиф?','Почему о верблюде спрашивают مَا?','Почему после هَٰذَا танвин?','Чем مَا отличается от مَنْ?']};
@@ -231,10 +233,11 @@ intro:'Как показать на то, что далеко: «то — гор
 dem:D,demRu:'То',far:true,model:[D,'جَبَلٌ','«То — гора». Мы показываем на далёкий предмет.'],
 ruleTitle:'Правило: ذَٰلِكَ — «то»',
 rules:[
-['ذَٰلِكَ — «то»',`Указывает на далёкий предмет или человека мужского рода. Пишется ${A('ذلك')}, без алифа после ${A('ذ')}, как и ${A('هذا')}, но читается «заалика». После него слово тоже с ${A('ـٌ')}: ${A('ذَٰلِكَ جَبَلٌ')} — «то гора».`],
-['Близко или далеко',`${A('هَٰذَا قَلَمٌ')} — «Это ручка» (у меня в руке).<br>${A('ذَٰلِكَ نَجْمٌ')} — «То звезда» (далеко в небе).<br>Выбор зависит только от расстояния.`],
-['Те же вопросы',`${A('مَا ذَٰلِكَ؟')} — «Что то?» ${A('مَنْ ذَٰلِكَ؟')} — «Кто тот?»<br>${A('أَذَٰلِكَ جَبَلٌ؟')} — «То гора?» — ${A('نَعَمْ، ذَٰلِكَ جَبَلٌ')} или ${A('لَا، ذَٰلِكَ بَحْرٌ')}.`],
-['Близкое и далёкое вместе',`${A('هَٰذَا قِطٌّ وَذَٰلِكَ حِمَارٌ')} — «Это кот, а то осёл». Союз ${A('وَ')} «и, а» пишется слитно со следующим словом.`]],
+['Что значит ذَٰلِكَ',`${A('ذَٰلِكَ')} значит «то, вон то». Так говорят, когда показывают на что-то <b>далёкое</b>, мужского рода.<br>${A('ذَٰلِكَ جَبَلٌ')} — То гора.<br>${A('ذَٰلِكَ قَمَرٌ')} — То луна.<br>Слово после ${A('ذَٰلِكَ')} тоже стоит с танвином ${A('ـٌ')}.`],
+['Близко или далеко',`Выбор зависит только от расстояния.<br>Ручка у вас в руке: ${A('هَٰذَا قَلَمٌ')} — Это ручка.<br>Звезда в небе: ${A('ذَٰلِكَ نَجْمٌ')} — То звезда.`],
+['Вопросы с ذَٰلِكَ',`Те же вопросы, что в уроке 1:<br>${A('مَا ذَٰلِكَ؟')} — Что то? ${A('مَنْ ذَٰلِكَ؟')} — Кто тот?<br>${A('أَذَٰلِكَ جَبَلٌ؟')} — То гора? — ${A('نَعَمْ، ذَٰلِكَ جَبَلٌ')} или ${A('لَا، ذَٰلِكَ بَحْرٌ')}.`],
+['Близкое и далёкое вместе',`${A('هَٰذَا قِطٌّ وَذَٰلِكَ حِمَارٌ')} — Это кот, а то осёл.<br>${A('وَ')} значит «и» или «а» и пишется слитно со следующим словом: ${A('وَذَٰلِكَ')}.`],
+['Как в Коране переводят ذَٰلِكَ',`В Коране ${A('ذَٰلِكَ')} часто стоит перед важными, великими вещами. Переводчики передают его по-русски словами «это» или «таков», а не «то», потому что так звучит естественно. В аятах ниже вы это увидите.`]],
 quiz:[{q:'…… نَجْمٌ',sub:'(звезда далеко в небе)',o:[H,D],r:D,w:'Далёкий предмет: ذَٰلِكَ.'},
 {q:'…… قَلَمٌ',sub:'(ручка у вас в руке)',o:[H,D],r:H,w:'Близкий предмет: هَٰذَا.'},
 {q:'…… ذَٰلِكَ؟ ذَٰلِكَ إِمَامٌ',o:['مَا','مَنْ'],r:'مَنْ',w:'Имам — человек, спрашиваем مَنْ.'},
@@ -245,9 +248,9 @@ wordNote:'Набор слов собран по теме урока. Когда 
 sarfTitle:'Сарф: «тот, кто делает»',
 sarf:`<h3>Шаблон فَاعِلٌ — «тот, кто делает»</h3><p style="margin:0">Берём три буквы корня и после первой ставим ${A('ا')}: получается «тот, кто делает это». ${A('كَتَبَ')} «написал» → ${A('كَاتِبٌ')} «пишущий, писарь». ${A('طَلَبَ')} «искал» → ${A('طَالِبٌ')} «ищущий (знания), ученик».</p><p>Узнать это слово легко: после первой буквы корня стоит длинное «аа».</p>`,
 sarfQuiz:[['Тот, кто пишет (ك ت ب)',['كَاتِبٌ','كِتَابٌ','مَكْتَبٌ']],['Тот, кто ищет знания (ط ل ب)',['طَالِبٌ','طَلَبٌ','مَطْلُوبٌ']],['Тот, кто торгует (ت ج ر)',['تَاجِرٌ','تِجَارَةٌ','مَتْجَرٌ']],['Тот, кто совершает поклон (س ج د)',['سَاجِدٌ','مَسْجِدٌ','سُجُودٌ']],['Тот, кто говорит правду (ص د ق)',['صَادِقٌ','صِدْقٌ','صَدِيقٌ']],['Тот, кто открывает (ف ت ح)',['فَاتِحٌ','مِفْتَاحٌ','فَتْحٌ']]],
-ayat:[{full:'ذَٰلِكَ فَضْلُ اللَّهِ يُؤْتِيهِ مَن يَشَاءُ',sura:'«Аль-Джуму‘а», 62:4',url:'https://quran.com/62/4',w:[['ذَٰلِكَ','то · мубтада','m'],['فَضْلُ','милость · хабар','k'],['اللَّهِ','Аллаха',''],['يُؤْتِيهِ','Он даёт её',''],['مَن يَشَاءُ','кому пожелает','']],mean:'«Это — милость Аллаха, Он дарует её, кому пожелает». По-русски ذَٰلِكَ часто переводят словом «это».'},
-{full:'ذَٰلِكَ يَوْمُ الْخُرُوجِ',sura:'«Каф», 50:42',url:'https://quran.com/50/42',w:[['ذَٰلِكَ','то · мубтада','m'],['يَوْمُ','день · хабар','k'],['الْخُرُوجِ','выхода','']],mean:'«Это — День выхода», то есть выхода людей из могил в Судный день.'},
-{full:'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ',sura:'«Аль-Бакара», 2:2',url:'https://quran.com/2/2',w:[['ذَٰلِكَ','то',''],['الْكِتَابُ','Писание',''],['لَا رَيْبَ','нет сомнения',''],['فِيهِ','в нём','']],mean:'«Это Писание — нет сомнения в нём». Почему «то», а не «это»? Многие толкователи объясняют это величием Писания.'}],
+ayat:[{full:'ذَٰلِكَ فَضْلُ اللَّهِ يُؤْتِيهِ مَن يَشَاءُ',sura:'«Аль-Джуму‘а», 62:4',ref:'62:4',w:[['ذَٰلِكَ','то · мубтада','m'],['فَضْلُ','милость · хабар','k'],['اللَّهِ','Аллаха',''],['يُؤْتِيهِ','Он дарует её',''],['مَن يَشَاءُ','кому пожелает','']],tr:'«Такова милость Аллаха. Он дарует ее, кому пожелает».',note:'Здесь ذَٰلِكَ переведено словом «такова».'},
+{full:'ذَٰلِكَ يَوْمُ الْخُرُوجِ',sura:'«Каф», 50:42',ref:'50:42',w:[['ذَٰلِكَ','то · мубтада','m'],['يَوْمُ','день · хабар','k'],['الْخُرُوجِ','выхода','']],tr:'«Это — День выхода из могил».',note:'Здесь ذَٰلِكَ переведено словом «это».'},
+{full:'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ',sura:'«Аль-Бакара», 2:2',ref:'2:2',w:[['ذَٰلِكَ','то',''],['الْكِتَابُ','Писание',''],['لَا رَيْبَ','нет сомнения',''],['فِيهِ','в нём','']],tr:'«Это Писание, в котором нет сомнения…»',note:'Иъраб этого аята сложнее, к нему вернёмся позже.'}],
 ir:[[['ذَٰلِكَ','m'],['حَجَرٌ','k']],[['أَ','p'],['ذَٰلِكَ','m'],['جَبَلٌ','k']],[['مَا','m'],['ذَٰلِكَ','k']],[['مَنْ','m'],['ذَٰلِكَ','k']],[['لَا','p'],['ذَٰلِكَ','m'],['بَحْرٌ','k']]],
 kb:[[['ذَٰلِكَ','قَمَرٌ'],1],[['أَ','ذَٰلِكَ','إِمَامٌ'],2],[['نَعَمْ','ذَٰلِكَ','غُرَابٌ'],2],[['هَٰذَا','عَسَلٌ'],1],[['مَنْ','ذَٰلِكَ'],1]],
 chips:['Как понять, когда нужно ذَٰلِكَ, а когда هَٰذَا?','Почему в Коране ذَٰلِكَ переводят как «это»?','Как узнать слово на шаблоне فَاعِلٌ?','Почему о коте спрашивают مَا?']};
@@ -364,9 +367,8 @@ const show=id=>{L=LESSONS.find(l=>l.id===id)||L1;store.set('lesson',L.id);
  $('#wordNote').textContent=L.wordNote;
  $('#sarfTitle').innerHTML=arSpan(L.sarfTitle);$('#sarfRule').innerHTML=L.sarf;
  quiz($('#sarfQuiz'),L.sarfQuiz.map(([q,o])=>{const isRu=/[а-я]/i.test(q);return{q,ru:isRu,sub:isRu?'Выберите слово':'Какой у слова корень?',o:shuf(o),r:o[0],w:isRu?`Верно: ${o[0]} — шаблон فَاعِلٌ.`:`Корень ${o[0]}. Лишние буквы убрали.`}}),'sq'+L.id);
- $('#ayat').innerHTML=L.ayat.map(a=>`<div class="ayah"><p class="full ar">${esc(a.full)}</p><div class="wbw">${a.w.map(x=>`<div class="${x[2]}">${A(x[0])}<small>${esc(x[1])}</small></div>`).join('')}</div><p class="mean">${esc(a.mean)}</p><div class="ref"><span>${esc(a.sura)}</span><a href="${a.url}" target="_blank" rel="noopener">Слушать чтеца на quran.com ↗</a></div></div>`).join('');
- irI=0;irRender();irScore();kbI=0;kbRender();kbScore();renderEx();
- progress()};
+ $('#ayat').innerHTML=L.ayat.map(a=>`<div class="ayah"><p class="full ar">${esc(a.full)}</p><div class="wbw">${a.w.map(x=>`<div class="${x[2]}">${A(x[0])}<small>${esc(x[1])}</small></div>`).join('')}</div><p class="mean">${esc(a.tr)} <span class="note">— перевод смыслов Э. Кулиева</span></p><p class="note">${esc(a.note)}</p><div class="ref"><span>${esc(a.sura)}</span><a href="https://quran-online.ru/${a.ref}" target="_blank" rel="noopener">Аят целиком и чтец на quran-online.ru ↗</a></div></div>`).join('');
+ irI=0;irRender();irScore();kbI=0;kbRender();kbScore();renderEx();progress()};
 const progress=()=>{const el=$('#prog');if(!el||!L)return;
  const rq=Object.keys(store.get('rq'+L.id,{})).length,sq=Object.keys(store.get('sq'+L.id,{})).length;
  let ok=0,all=0;['ir','kb'].forEach(k=>{const s=store.get(k+L.id,[0,0]);ok+=s[0];all+=s[1]});
@@ -377,7 +379,6 @@ const boot=async()=>{if(TG){try{TG.ready();TG.expand();TG.setHeaderColor&&TG.set
 document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(a&&TG&&TG.openLink){e.preventDefault();TG.openLink(a.href)}});
 boot();
 use('tts').then(t=>{if(t)tts=t});
-
 }
 </script>
 </body>
