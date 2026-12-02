@@ -3,382 +3,633 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Арабский: Мединский курс</title>
+<title>Мединский курс — уроки 1–3 (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday study: calm, clear, warm
-   IDEA a madrasa workbook on cream paper with a lavender cover band: one topic per lesson, every word coloured by its role
-   PICTURE the lesson's model sentence drawn large, mubtada and khabar bracketed and labelled
-   COLOUR cream ground, lavender band with deep violet text, violet for mubtada, amber for khabar
-   TYPE Scheherazade New for Arabic, Golos Text for Russian
-   LAYOUT turquoise band with lesson switch, title and model card; sticky section links; one wide column; phone stacks */
-:root{color-scheme:light;--bg:light-dark(#fbf7ef,#16131f);--ink:light-dark(#22203a,#ece8f7);--mute:light-dark(#5e5a70,#a9a3bf);--band:light-dark(#e6dff5,#2a2342);--bt:light-dark(#2e2366,#ece8f7);--bs:light-dark(#5a45b0,#b9adf2);--tile:light-dark(#5a45b0,#2a2342);--tile2:light-dark(#5a45b0,#a99af0);--wash:light-dark(#efe9f7,#221d33);--card:light-dark(#ffffff,#1d1929);--line:light-dark(#e4dccb,#383050);--acc:light-dark(#b26a00,#f0a54a);--accw:light-dark(#fbeedd,#2e2213);--ok:light-dark(#1b7a3a,#6fd394);--bad:light-dark(#c62828,#ff8a80)}
-
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-.ar{font-family:"Scheherazade New","Amiri","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.5}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
-header.band{background:var(--band);color:var(--bt);padding-top:18px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:0 auto 22px}
-.tabs button{background:transparent;color:var(--bt);border-color:var(--bs)}
-.tabs button[aria-pressed=true]{background:var(--bs);color:var(--card);border-color:var(--bs)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
-.hero p{margin:.4em 0 0;color:var(--bt);max-width:34em}
-.kicker{font-size:14px;color:var(--bs);margin:0 0 6px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
-h3{font-size:19px;margin:0 0 .4em}
-.model{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
-.sent{display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
-.seg{text-align:center}
-.seg .ar{font-size:clamp(52px,8vw,84px);display:block;line-height:1.3}
-.seg .br{border-top:4px solid;margin-top:4px;padding-top:6px;font-size:15px;font-weight:600}
-.m{color:var(--tile2)}.k{color:var(--acc)}
-.model .tr{text-align:center;margin:14px 0 0;font-size:18px}
-.model .row{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1200px;margin:0 auto}
-nav button{flex:none;border:0;background:transparent;padding:10px 14px;font-size:15px}
-section.band{border-bottom:1px solid var(--line)}
-section:nth-of-type(even){background:var(--wash)}
-.lead{font-size:17px;max-width:44em}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.panel .ar{font-size:28px}
-.note{color:var(--mute);font-size:14px}
-h3.sec{font-size:22px;margin:28px 0 12px}
-button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--tile2);background:var(--card);color:var(--ink);cursor:pointer}
-button:hover{background:var(--wash)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--tile2);color:var(--bg);border-color:var(--tile2)}
-
-button.ab{font-family:"Scheherazade New",serif;font-size:26px;font-weight:700;padding:2px 16px;direction:rtl}
-button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
-button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
-.play{min-width:44px;padding:0 12px}
-.err{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:8px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.err:last-child{border-bottom:0}
-.err .ar{font-size:26px}
-.x{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2.5px;text-decoration-color:var(--bad)}
-.v{font-weight:700}
-.prog{margin-top:12px;font-size:14px;color:var(--bt);background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;display:inline-block}
-.qi.done{border-color:var(--tile2)}
-.v{color:var(--ok)}
-.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.w{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
-.w .ar{font-size:34px;text-align:right}
-.w .ru{grid-column:1/-1;font-weight:600}
-.w .meta{grid-column:1/-1;font-size:14px;color:var(--mute)}
-.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--wash);color:var(--tile2);font-weight:600;margin-inline-end:6px}
-.tag.p{background:var(--accw);color:var(--acc)}
-.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.qi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.qi .n{font-size:14px;color:var(--mute);font-weight:600}
-.qi .q{font-size:34px;margin:2px 0}
-.ayah{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
-.ayah .full{font-size:clamp(30px,4.6vw,42px);text-align:center;margin:0}
-.ayah .ref{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
-.ayah .ref a{color:var(--tile2);font-weight:600}
-.wbw{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 8px}
-.wbw div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;max-width:170px}
-.wbw .ar{font-size:26px;display:block}
-.wbw small{font-size:13px;display:block;line-height:1.3}
-.wbw .m{border-color:var(--tile2)}.wbw .k{border-color:var(--acc)}
-.mean{margin:8px 0 0;font-size:17px}
-.ir{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:14px;justify-content:center;margin:12px 0}
-.irw{text-align:center;border:1px dashed var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
-.irw .ar{font-size:36px;display:block}
-.irw .opts{display:flex;flex-direction:column;gap:6px}
-.irw button{font-size:14px;min-height:40px;padding:4px 10px}
-.irw button.sel{background:var(--wash);border-width:2.5px}
-.tapw{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
-.tapw button{font-size:34px}
-.exp{background:var(--card);border-inline-start:4px solid var(--tile2);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:15px}
-.exp.badx{border-color:var(--bad)}
-.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.q{font-size:clamp(32px,5vw,44px);text-align:center;margin:6px 0}
-.sub{text-align:center;margin:0 0 10px}
-.choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.score{font-weight:700;color:var(--tile2);white-space:nowrap}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px;margin-bottom:10px}
-.slot:empty::before{content:"нажимайте слова по порядку";color:var(--mute);font-size:14px;direction:ltr}
-textarea{width:100%;font:16px/1.5 "Golos Text",sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:84px}
-textarea:focus-visible{outline:3px solid var(--acc)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.chips button{font-size:14px;font-weight:400;min-height:40px}
-.answer{white-space:pre-wrap;margin-top:12px}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
-#toast.on{opacity:1}
-footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
-@media(max-width:820px){.hero,.grid2,.exgrid,.quiz{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.err{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.err .why{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
-</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* Прототип уроков по формуле из 10 шагов: цвета мини-приложения */
+:root{color-scheme:light;--bg:#fbf7ef;--ink:#22203a;--mute:#5f5a70;--band:#e6dff5;--hd:#2e2366;--m:#5a45b0;--k:#b26a00;--card:#fff;--line:#e4dccb;--wash:#f3effa;--ok:#1b7a3a;--okw:#e8f5ec;--bad:#c62828;--badw:#fdeaea;--fs:1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fs))/1.5 "Golos Text",system-ui,sans-serif}
+.ar{font-family:"Scheherazade New","Amiri","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.5}
+header{background:var(--band);color:var(--hd);padding:14px 16px 12px;position:sticky;top:0;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:640px;margin:0 auto}
+.kick{font-size:calc(13px*var(--fs));color:var(--m);font-weight:600}
+h1{font-size:calc(20px*var(--fs));margin:2px 0 0;line-height:1.2}
+.fs{background:#fff;border:1.5px solid var(--m);color:var(--hd);border-radius:10px;font:inherit;font-weight:700;padding:4px 10px;min-height:36px;cursor:pointer}
+.steps{display:flex;gap:4px;max-width:640px;margin:12px auto 0}
+.steps i{flex:1;height:6px;border-radius:3px;background:rgba(90,69,176,.18)}
+.steps i.done{background:var(--m)}.steps i.cur{background:var(--k)}
+.stepname{max-width:640px;margin:6px auto 0;font-size:calc(13px*var(--fs));font-weight:600}
+main{max-width:640px;margin:0 auto;padding:16px 16px 110px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.lead{font-size:calc(15px*var(--fs));color:var(--mute);margin:0 0 12px}
+.big{font-size:calc(54px*var(--fs));text-align:center;margin:4px 0}
+.mid{font-size:calc(34px*var(--fs))}
+.pic{font-size:calc(56px*var(--fs));text-align:center;line-height:1.1}
+.m{color:var(--m)}.k{color:var(--k)}.diff{background:#fbeedd;border-radius:6px;padding:0 4px}
+.lab{display:flex;justify-content:center;gap:28px;font-size:calc(13px*var(--fs));font-weight:600;margin-top:-4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--m);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--m);color:#fff}
+button.ab{font-family:"Scheherazade New",serif;font-size:calc(26px*var(--fs));padding:2px 16px;direction:rtl}
+button.emo{font-size:calc(34px*var(--fs));padding:2px 14px}
+button.ok{border-color:var(--ok);background:var(--okw);color:#14532a}
+button.bad{border-color:var(--bad);background:var(--badw);color:#8a1c1c}
+button:disabled{opacity:.45;cursor:default}
+.reveal{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--wash);text-align:center}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;border-left:4px solid var(--ok);background:var(--okw)}
+.exp.badx{border-left-color:var(--bad);background:var(--badw)}
+.x{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair>div{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px}
+.slot:empty::before{content:"нажимайте слова по порядку";color:var(--mute);font-size:14px}
+.wbw{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.wbw div{border:1px solid var(--line);border-radius:10px;padding:4px 8px;text-align:center}
+.wbw .ar{font-size:calc(24px*var(--fs));display:block}.wbw small{display:block;font-size:calc(12px*var(--fs))}
+.wbw .bm{border-color:var(--m)}.wbw .bk{border-color:var(--k)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.list>div{border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;background:#fff}
+.wl button{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center}
+.note{font-size:calc(13px*var(--fs));color:var(--mute)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px}
+nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+nav button{flex:1}
+a{color:var(--m);font-weight:600}
+.arr{color:var(--mute);font-size:24px;margin:0 6px}
+.hint{text-align:center;margin:4px 0 0}
+.sec{margin:16px 4px 8px}
+.rl{font-size:calc(17px*var(--fs));margin:0 0 10px}
+.c{text-align:center;margin:6px 0;line-height:1.9}
+.hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.fam{justify-content:flex-start;align-items:center;margin:6px 0;flex-wrap:nowrap}
+.fam .sb{width:52px;flex:none}.fam .sb button{padding:6px 12px}
+.fam .fr{flex:1;text-align:left}
+.dl{display:flex;gap:8px;align-items:center;margin:8px 0}.dl.b{justify-content:flex-end}
+.dp{font-size:calc(24px*var(--fs))}
+.bub{background:#fff;border:1px solid #e3dcef;border-radius:14px;padding:4px 12px}.dl.b .bub{background:#efe9fb}
+.nf{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:end;text-align:center}
+.lsn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.lsn .n{font-weight:700;color:var(--m);min-width:34px}.lsn .t{flex:1}.lsn small{display:block;color:var(--mute);font-weight:400;font-size:calc(13px*var(--fs))}
+.lsn .st{font-size:20px;color:var(--ok);font-weight:700}
+.hb{background:none;border:0;color:var(--m);padding:0;min-height:0;font-size:calc(13px*var(--fs));text-decoration:underline}
+body.home nav,body.home .steps,body.home #home{display:none}
+</style>
 </head>
-<body>
-<header class="band">
- <div class="tabs" id="tabs" role="group" aria-label="Уроки"></div>
- <div class="wrap hero">
-  <div><p class="kicker" id="kicker"></p><h1 id="title"></h1><p id="intro"></p><div class="prog" id="prog"></div></div>
-  <div class="model" aria-label="Образец предложения">
-   <div class="sent" id="modelSent"></div>
-   <p class="tr" id="modelTr"></p>
-   <div class="row"><button class="pri" id="modelPlay">▶ Слушать</button></div>
-  </div>
- </div>
+<body class="home">
+<header>
+ <div class="top"><div><div class="kick"><button class="hb" id="home">← Уроки</button> <span id="kick"></span></div><h1 id="title"></h1></div><button class="fs" id="fsBtn" aria-label="Размер шрифта">A+</button></div>
+ <div class="steps" id="bar"></div>
+ <div class="stepname" id="stepName"></div>
 </header>
-<nav aria-label="Разделы урока"><div class="scroll" id="secnav"></div></nav>
-<main>
-<section class="band" id="rule"><div class="wrap">
- <h2 id="ruleTitle"></h2>
- <div class="grid2" id="rules"></div>
- <h3 class="sec">Проверьте себя</h3>
- <div class="quiz" id="ruleQuiz"></div>
- <h3 class="sec">Частые ошибки</h3>
- <div class="panel" id="errors"></div>
-</div></section>
-<section class="band" id="words"><div class="wrap">
- <h2>Слова урока</h2>
- <p class="lead">Нажмите ▶, чтобы послушать (озвучка пока черновая, робот может ошибаться в огласовках). У каждого слова указан корень и, если слово есть в Коране, аят, где оно встречается.</p>
- <div class="words" id="wordList"></div>
- <p class="note" id="wordNote"></p>
-</div></section>
-<section class="band" id="sarf"><div class="wrap">
- <h2 id="sarfTitle"></h2>
- <div class="panel" id="sarfRule"></div>
- <h3 class="sec">Упражнения</h3>
- <div class="quiz" id="sarfQuiz"></div>
-</div></section>
-<section class="band" id="quran"><div class="wrap">
- <h2>Это правило в Коране</h2>
- <p class="lead">Под каждым аятом есть ссылка: там аят целиком, полный перевод и запись чтеца. Синтезатор речи аяты не читает.</p>
- <div id="ayat"></div>
- <p class="note">Переводы смыслов — Эльмир Кулиев, фрагменты приводятся в учебных целях. Арабский текст сверяйте по мусхафу.</p>
-</div></section>
-<section class="band" id="irab"><div class="wrap">
- <h2>Тренажёр иъраба</h2>
- <div class="panel">
-  <div class="bar"><h3 style="margin:0">1. Роль каждого слова</h3><span class="score" id="irScore"></span></div>
-  <p class="note" style="text-align:center" id="irRu"></p><div class="ir" id="irSent"></div>
-  <div class="choices"><button class="pri" id="irCheck">Проверить</button><button id="irNext">Следующее предложение</button></div>
-  <div id="irExp"></div></div>
- <div class="panel" style="margin-top:16px">
-  <div class="bar"><h3 style="margin:0">2. Найдите хабар</h3><span class="score" id="kbScore"></span></div>
-  <p class="sub">Нажмите на слово, которое сообщает новое о мубтада.</p>
-  <div class="tapw" id="kbSent"></div><div id="kbExp"></div></div>
-</div></section>
-<section class="band" id="practice"><div class="wrap">
- <h2>Упражнения</h2>
- <p class="lead">Каждое упражнение бесконечное: после ответа нажмите «Дальше». Прогресс сохраняется в Telegram.</p>
- <div class="exgrid" id="exList"></div>
-</div></section>
-
-</main>
-<footer>Озвучка черновая (синтезатор). Позже её заменит запись живого голоса. Уроки идут по порядку тем Мединского курса (т. 1). Переводы смыслов аятов — Э. Кулиев.</footer>
-<div id="toast" role="status"></div>
-
+<main id="main"></main>
+<nav><div class="in"><button id="back">← Назад</button><button class="pri" id="next">Далее →</button></div></nav>
 <script>
 {
+const AUD={"بَيْتٌ": "audio/d4c49c94.mp3", "مَسْجِدٌ": "audio/7c9fb301.mp3", "بَابٌ": "audio/31419549.mp3", "كِتَابٌ": "audio/e07c3c41.mp3", "قَلَمٌ": "audio/891a85ce.mp3", "مِفْتَاحٌ": "audio/5ac28e10.mp3", "مَكْتَبٌ": "audio/53462f1d.mp3", "سَرِيرٌ": "audio/7529da76.mp3", "كُرْسِيٌّ": "audio/9014b54f.mp3", "قَمِيصٌ": "audio/a67961ff.mp3", "نَجْمٌ": "audio/eef6015c.mp3", "جَمَلٌ": "audio/31756427.mp3", "كَلْبٌ": "audio/867c5c28.mp3", "حِصَانٌ": "audio/24a5f2fb.mp3", "دِيكٌ": "audio/ae038db1.mp3", "طَالِبٌ": "audio/94a80283.mp3", "مُدَرِّسٌ": "audio/ea0972bc.mp3", "رَجُلٌ": "audio/497b5431.mp3", "وَلَدٌ": "audio/71f17ec1.mp3", "طَبِيبٌ": "audio/b11d0ecc.mp3", "تَاجِرٌ": "audio/ca0adf5c.mp3", "كَتَبَ": "audio/43ad29c6.mp3", "كَاتِبٌ": "audio/f8bb6f47.mp3", "مَكْتُوبٌ": "audio/85f4ab30.mp3", "سَجَدَ": "audio/3d2ca507.mp3", "سَاجِدٌ": "audio/cf550f54.mp3", "دَرَسَ": "audio/c53288e3.mp3", "دَرْسٌ": "audio/6bda0cc0.mp3", "مَدْرَسَةٌ": "audio/44d7a851.mp3", "فَتَحَ": "audio/51fd39ac.mp3", "حَجَرٌ": "audio/2f41481a.mp3", "جَبَلٌ": "audio/a522b621.mp3", "بَحْرٌ": "audio/fb07f226.mp3", "قَمَرٌ": "audio/46eb320c.mp3", "مَاءٌ": "audio/8dcd5309.mp3", "لَبَنٌ": "audio/af3e58e5.mp3", "عَسَلٌ": "audio/393412d4.mp3", "سُكَّرٌ": "audio/c98219ba.mp3", "حِمَارٌ": "audio/b94e3e1a.mp3", "قِطٌّ": "audio/2020fecb.mp3", "غُرَابٌ": "audio/508030d0.mp3", "إِمَامٌ": "audio/f01f5b03.mp3", "شَيْخٌ": "audio/d081aad3.mp3", "صَدِيقٌ": "audio/8d323870.mp3", "فَلَّاحٌ": "audio/a0707a14.mp3", "مُهَنْدِسٌ": "audio/0b273d5a.mp3", "صَدَقَ": "audio/58ab31cc.mp3", "صَادِقٌ": "audio/38bef449.mp3", "صِدْقٌ": "audio/610ebcc2.mp3", "فَلَحَ": "audio/37939b18.mp3", "فَلَاحٌ": "audio/100af44d.mp3", "أَفْلَحَ": "audio/024b399d.mp3", "أَحْمَرُ": "audio/a18fa2c6.mp3", "هَٰذَا كِتَابٌ": "audio/38487077.mp3", "ذَٰلِكَ جَبَلٌ": "audio/17b3ed4b.mp3"};
+/* ===== движок уроков по формуле из 10 шагов ===== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const A=s=>`<span class="ar">${esc(s)}</span>`;
+const A=(s,c='')=>`<span class="ar ${c}">${esc(s)}</span>`;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const RU=s=>/[а-яё]/i.test(s)?`<b>${esc(s)}</b>`:A(s,'mid');
+const H='هَٰذَا',Z='ذَٰلِكَ';
+
+/* хранение: Telegram CloudStorage + запасной localStorage */
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
 const CS=TG&&TG.CloudStorage&&TG.isVersionAtLeast&&TG.isVersionAtLeast('6.9')?TG.CloudStorage:null;
-const cache={};
-const store={get(k,d){if(k in cache)return cache[k];try{const v=localStorage.getItem('arm-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
- set(k,v){cache[k]=v;const s=JSON.stringify(v);try{localStorage.setItem('arm-'+k,s)}catch(e){}if(CS){try{CS.setItem('arm-'+k,s,()=>{})}catch(e){}}if(typeof progress==='function')progress()}};
-const loadCloud=()=>new Promise(res=>{if(!CS)return res();let done=false;const fin=()=>{if(!done){done=true;res()}};setTimeout(fin,2500);
- try{CS.getKeys((err,keys)=>{if(err||!keys||!keys.length)return fin();keys=keys.filter(k=>k.startsWith('arm-'));if(!keys.length)return fin();
-  CS.getItems(keys,(e2,vals)=>{if(!e2&&vals)for(const k in vals){try{cache[k.slice(4)]=JSON.parse(vals[k])}catch(x){}}fin()})})}catch(e){fin()}});
-const H='هَٰذَا',D='ذَٰلِكَ';
-
-const L1={id:1,kicker:'Мединский курс, том 1 · урок 1',title:'«Это»: هَٰذَا',
-intro:'Как сказать «это книга», спросить «что это?» и «кто это?», ответить «да» и «нет».',
-dem:H,demRu:'Это',far:false,model:[H,'كِتَابٌ','«Это — книга». Связки «есть» в арабском нет.'],
-ruleTitle:'Правило: هَٰذَا — «это»',
-rules:[
-['Что значит هَٰذَا',`${A('هَٰذَا')} значит «это». Так говорят, когда показывают на что-то <b>рядом</b>: предмет или человека мужского рода.<br>${A('هَٰذَا بَيْتٌ')} — Это дом.<br>${A('هَٰذَا وَلَدٌ')} — Это мальчик.<br>Слов «есть» или «является» в арабском нет: говорят просто «это дом».`],
-['Танвин',`Слово после ${A('هَٰذَا')} стоит с танвином ${A('ـٌ')}: ${A('كِتَابٌ')}, ${A('قَلَمٌ')}, ${A('بَيْتٌ')}. Танвин показывает, что предмет ещё не знаком: «книга», «какая-то книга».`],
-['Две части предложения',`В ${A('هَٰذَا كِتَابٌ')} две части. ${A('هَٰذَا')} — то, о чём говорим. Учителя называют его <b class="m">мубтада</b>. ${A('كِتَابٌ')} — что мы об этом сообщаем. Это <b class="k">хабар</b>. Эти два слова понадобятся в тренажёре иъраба.`],
-['Вопросы «что?» и «кто?»',`${A('مَا هَٰذَا؟')} — Что это? Ответ: ${A('هَٰذَا كِتَابٌ')} — Это книга.<br>${A('مَنْ هَٰذَا؟')} — Кто это? Ответ: ${A('هَٰذَا طَبِيبٌ')} — Это врач.<br>${A('مَا')} — о предметах <b>и животных</b>, ${A('مَنْ')} — только о людях.`],
-['Вопрос «да или нет»',`1) Берём предложение: ${A('هَٰذَا بَيْتٌ')} — Это дом.<br>2) Ставим впереди ${A('أَ')} и пишем слитно: ${A('أَهَٰذَا بَيْتٌ؟')} — Это дом?<br>3) Отвечаем: ${A('نَعَمْ، هَٰذَا بَيْتٌ')} — Да, это дом. Или ${A('لَا، هَٰذَا مَسْجِدٌ')} — Нет, это мечеть. После ${A('لَا')} называем, что это на самом деле.`]],
-quiz:[{q:'«Это книга»',ru:true,o:['هَٰذَا كِتَابٌ','هَٰذَا كِتَابًا','أَهَٰذَا كِتَابٌ؟'],r:'هَٰذَا كِتَابٌ',w:'Утверждение без أَ, после هَٰذَا окончание ـٌ.'},
-{q:'…… هَٰذَا؟ هَٰذَا طَالِبٌ',o:['مَا','مَنْ'],r:'مَنْ',w:'Ученик — человек, спрашиваем مَنْ.'},
-{q:'…… هَٰذَا؟ هَٰذَا بَابٌ',o:['مَا','مَنْ'],r:'مَا',w:'Дверь — предмет, спрашиваем مَا.'},
-{q:'أَهَٰذَا قَلَمٌ؟',sub:'(перед вами ключ)',o:['نَعَمْ، هَٰذَا قَلَمٌ','لَا، هَٰذَا مِفْتَاحٌ','لَا، هَٰذَا قَلَمٌ'],r:'لَا، هَٰذَا مِفْتَاحٌ',w:'Это не ручка: отвечаем لَا и называем верный предмет.'}],
-errors:[['مَنْ هَٰذَا؟ هَٰذَا قَلَمٌ','مَا هَٰذَا؟ هَٰذَا قَلَمٌ','О предмете спрашивают مَا.'],['مَنْ هَٰذَا؟ هَٰذَا جَمَلٌ','مَا هَٰذَا؟ هَٰذَا جَمَلٌ','Животное — тоже مَا.'],['هَٰذَا كِتَابًا','هَٰذَا كِتَابٌ','После هَٰذَا окончание ـٌ, а не ـًا.'],['أَهَٰذَا بَيْتٌ؟ لَا، هَٰذَا بَيْتٌ','لَا، هَٰذَا مَسْجِدٌ','После لَا называют другой предмет.']],
-words:[['بَيْتٌ','дом','ب ي ت','t',''],['مَسْجِدٌ','мечеть','س ج د','t','17:1 مِنَ الْمَسْجِدِ الْحَرَامِ'],['بَابٌ','дверь','ب و ب','t','2:58 وَادْخُلُوا الْبَابَ'],['كِتَابٌ','книга','ك ت ب','t','6:155 وَهَٰذَا كِتَابٌ'],['قَلَمٌ','ручка, калам','ق ل م','t','96:4 عَلَّمَ بِالْقَلَمِ'],['مِفْتَاحٌ','ключ','ف ت ح','t',''],['مَكْتَبٌ','письменный стол','ك ت ب','t',''],['سَرِيرٌ','кровать','س ر ر','t',''],['كُرْسِيٌّ','стул','ك ر س','t','2:255 وَسِعَ كُرْسِيُّهُ'],['قَمِيصٌ','рубашка','ق م ص','t','12:18 عَلَىٰ قَمِيصِهِ'],['نَجْمٌ','звезда','ن ج م','t','53:1 وَالنَّجْمِ'],['جَمَلٌ','верблюд','ج م ل','t','7:40 الْجَمَلُ'],['كَلْبٌ','собака','ك ل ب','t','18:18 وَكَلْبُهُم'],['حِصَانٌ','конь','ح ص ن','t',''],['دِيكٌ','петух','د ي ك','t',''],['طَالِبٌ','ученик, студент','ط ل ب','p',''],['مُدَرِّسٌ','учитель','د ر س','p',''],['رَجُلٌ','мужчина','ر ج ل','p','36:20 رَجُلٌ يَسْعَىٰ'],['وَلَدٌ','мальчик, ребёнок','و ل د','p',''],['طَبِيبٌ','врач','ط ب ب','p',''],['تَاجِرٌ','торговец','ت ج ر','p','']],
-wordNote:'',
-sarfTitle:'Сарф: корень слова',
-sarf:`<h3>Корень — три буквы, которые несут смысл</h3><p style="margin:0">Почти каждое арабское слово строится из трёх коренных букв. У слов с одним корнем общий смысл: ${A('كَتَبَ')} «написал», ${A('كِتَابٌ')} «книга», ${A('مَكْتَبٌ')} «стол, где пишут» — всё про письмо, корень ${A('ك ت ب')}.</p><p>Буквы ${A('م')} и ${A('ا')} часто добавляются к корню, но сами корнем не являются. Чтобы найти корень, убираем их: ${A('مَسْجِدٌ')} → ${A('س ج د')}.</p>`,
-sarfQuiz:[['كِتَابٌ',['ك ت ب','ك ت ا','ت ا ب']],['مَسْجِدٌ',['س ج د','م س ج','م ج د']],['مُدَرِّسٌ',['د ر س','م د ر','م ر س']],['مِفْتَاحٌ',['ف ت ح','م ف ت','ف ت ا']],['طَالِبٌ',['ط ل ب','ط ا ل','ا ل ب']],['مَكْتَبٌ',['ك ت ب','م ك ت','م ت ب']]],
-ayat:[{full:'وَهَٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ',sura:'«Аль-Ан‘ам», 6:155',ref:'6:155',w:[['وَ','и',''],['هَٰذَا','это · мубтада','m'],['كِتَابٌ','Писание · хабар','k'],['أَنزَلْنَاهُ','Мы ниспослали его',''],['مُبَارَكٌ','благословенное','']],tr:'«Это — благословенное Писание, которое Мы ниспослали».',note:'Слово из нашего урока: هَٰذَا كِتَابٌ.'},
-{full:'هَٰذَا رَبِّي',sura:'«Аль-Ан‘ам», 6:76',ref:'6:76',w:[['هَٰذَا','это · мубтада','m'],['رَبِّي','мой Господь · хабар','k']],tr:'…он увидел звезду и сказал: «Вот мой Господь!»',note:'Слова пророка Ибрахима. Кулиев передаёт هَٰذَا здесь словом «вот».'},
-{full:'أَهَٰذَا الَّذِي بَعَثَ اللَّهُ رَسُولًا',sura:'«Аль-Фуркан», 25:41',ref:'25:41',w:[['أَ','неужели · частица',''],['هَٰذَا','это · мубтада','m'],['الَّذِي','тот, кого · хабар','k'],['بَعَثَ','отправил',''],['اللَّهُ','Аллах',''],['رَسُولًا','посланником','']],tr:'«Неужели это — тот, кого Аллах отправил посланником?»',note:'Та же частица أَ, что в вопросе أَهَٰذَا بَيْتٌ؟'}],
-ir:[[['هَٰذَا','m'],['بَيْتٌ','k']],[['أَ','p'],['هَٰذَا','m'],['مَسْجِدٌ','k']],[['مَا','m'],['هَٰذَا','k']],[['مَنْ','m'],['هَٰذَا','k']],[['نَعَمْ','p'],['هَٰذَا','m'],['قَلَمٌ','k']]],
-kb:[[['هَٰذَا','كَلْبٌ'],1],[['أَ','هَٰذَا','طَبِيبٌ'],2],[['لَا','هَٰذَا','مُدَرِّسٌ'],2],[['هَٰذَا','جَمَلٌ'],1],[['مَا','هَٰذَا'],1]],
-chips:['Почему в هَٰذَا не пишется алиф?','Почему о верблюде спрашивают مَا?','Почему после هَٰذَا танвин?','Чем مَا отличается от مَنْ?']};
-
-const L2={id:2,kicker:'Мединский курс, том 1 · урок 2',title:'«То»: ذَٰلِكَ',
-intro:'Как показать на то, что далеко: «то — гора», «что это там?», «кто тот?».',
-dem:D,demRu:'То',far:true,model:[D,'جَبَلٌ','«То — гора». Мы показываем на далёкий предмет.'],
-ruleTitle:'Правило: ذَٰلِكَ — «то»',
-rules:[
-['Что значит ذَٰلِكَ',`${A('ذَٰلِكَ')} значит «то, вон то». Так говорят, когда показывают на что-то <b>далёкое</b>, мужского рода.<br>${A('ذَٰلِكَ جَبَلٌ')} — То гора.<br>${A('ذَٰلِكَ قَمَرٌ')} — То луна.<br>Слово после ${A('ذَٰلِكَ')} тоже стоит с танвином ${A('ـٌ')}.`],
-['Близко или далеко',`Выбор зависит только от расстояния.<br>Ручка у вас в руке: ${A('هَٰذَا قَلَمٌ')} — Это ручка.<br>Звезда в небе: ${A('ذَٰلِكَ نَجْمٌ')} — То звезда.`],
-['Вопросы с ذَٰلِكَ',`Те же вопросы, что в уроке 1:<br>${A('مَا ذَٰلِكَ؟')} — Что то? ${A('مَنْ ذَٰلِكَ؟')} — Кто тот?<br>${A('أَذَٰلِكَ جَبَلٌ؟')} — То гора? — ${A('نَعَمْ، ذَٰلِكَ جَبَلٌ')} или ${A('لَا، ذَٰلِكَ بَحْرٌ')}.`],
-['Близкое и далёкое вместе',`${A('هَٰذَا قِطٌّ وَذَٰلِكَ حِمَارٌ')} — Это кот, а то осёл.<br>${A('وَ')} значит «и» или «а» и пишется слитно со следующим словом: ${A('وَذَٰلِكَ')}.`],
-['Как в Коране переводят ذَٰلِكَ',`В Коране ${A('ذَٰلِكَ')} часто стоит перед важными, великими вещами. Переводчики передают его по-русски словами «это» или «таков», а не «то», потому что так звучит естественно. В аятах ниже вы это увидите.`]],
-quiz:[{q:'…… نَجْمٌ',sub:'(звезда далеко в небе)',o:[H,D],r:D,w:'Далёкий предмет: ذَٰلِكَ.'},
-{q:'…… قَلَمٌ',sub:'(ручка у вас в руке)',o:[H,D],r:H,w:'Близкий предмет: هَٰذَا.'},
-{q:'…… ذَٰلِكَ؟ ذَٰلِكَ إِمَامٌ',o:['مَا','مَنْ'],r:'مَنْ',w:'Имам — человек, спрашиваем مَنْ.'},
-{q:'أَذَٰلِكَ جَبَلٌ؟',sub:'(вдали море)',o:['نَعَمْ، ذَٰلِكَ جَبَلٌ','لَا، ذَٰلِكَ بَحْرٌ','لَا، هَٰذَا بَحْرٌ'],r:'لَا، ذَٰلِكَ بَحْرٌ',w:'Это не гора, а море вдали: لَا и ذَٰلِكَ.'}],
-errors:[['هَٰذَا قَمَرٌ (о луне в небе)','ذَٰلِكَ قَمَرٌ','Луна далеко, нужно ذَٰلِكَ.'],['مَنْ ذَٰلِكَ؟ ذَٰلِكَ حِمَارٌ','مَا ذَٰلِكَ؟','Животное — مَا.'],['ذَٰلِكَ جَبَلًا','ذَٰلِكَ جَبَلٌ','После ذَٰلِكَ окончание ـٌ.'],['هَٰذَا قِطٌّ ذَٰلِكَ حِمَارٌ','هَٰذَا قِطٌّ وَذَٰلِكَ حِمَارٌ','Два предложения соединяет وَ.']],
-words:[['حَجَرٌ','камень','ح ج ر','t','2:60 الْحَجَرَ'],['جَبَلٌ','гора','ج ب ل','t','7:143 إِلَى الْجَبَلِ'],['بَحْرٌ','море','ب ح ر','t','2:50 الْبَحْرَ'],['قَمَرٌ','луна','ق م ر','t','91:2 وَالْقَمَرِ'],['مَاءٌ','вода','م و ه','t','2:22 مَاءً'],['لَبَنٌ','молоко','ل ب ن','t','16:66 لَبَنًا خَالِصًا'],['عَسَلٌ','мёд','ع س ل','t','47:15 مِنْ عَسَلٍ'],['سُكَّرٌ','сахар','س ك ر','t',''],['حِمَارٌ','осёл','ح م ر','t','62:5 الْحِمَارِ'],['قِطٌّ','кот','ق ط ط','t',''],['غُرَابٌ','ворон','غ ر ب','t','5:31 غُرَابًا'],['إِمَامٌ','имам','أ م م','p','2:124 إِمَامًا'],['شَيْخٌ','старец, шейх','ش ي خ','p','11:72 شَيْخًا'],['صَدِيقٌ','друг','ص د ق','p','26:101 صَدِيقٍ'],['فَلَّاحٌ','земледелец','ف ل ح','p',''],['مُهَنْدِسٌ','инженер','ه ن د س','p','']],
-wordNote:'Набор слов собран по теме урока. Когда пришлёте словарь из книги, слова будут поставлены точно по ней.',
-sarfTitle:'Сарф: «тот, кто делает»',
-sarf:`<h3>Шаблон فَاعِلٌ — «тот, кто делает»</h3><p style="margin:0">Берём три буквы корня и после первой ставим ${A('ا')}: получается «тот, кто делает это». ${A('كَتَبَ')} «написал» → ${A('كَاتِبٌ')} «пишущий, писарь». ${A('طَلَبَ')} «искал» → ${A('طَالِبٌ')} «ищущий (знания), ученик».</p><p>Узнать это слово легко: после первой буквы корня стоит длинное «аа».</p>`,
-sarfQuiz:[['Тот, кто пишет (ك ت ب)',['كَاتِبٌ','كِتَابٌ','مَكْتَبٌ']],['Тот, кто ищет знания (ط ل ب)',['طَالِبٌ','طَلَبٌ','مَطْلُوبٌ']],['Тот, кто торгует (ت ج ر)',['تَاجِرٌ','تِجَارَةٌ','مَتْجَرٌ']],['Тот, кто совершает поклон (س ج د)',['سَاجِدٌ','مَسْجِدٌ','سُجُودٌ']],['Тот, кто говорит правду (ص د ق)',['صَادِقٌ','صِدْقٌ','صَدِيقٌ']],['Тот, кто открывает (ف ت ح)',['فَاتِحٌ','مِفْتَاحٌ','فَتْحٌ']]],
-ayat:[{full:'ذَٰلِكَ فَضْلُ اللَّهِ يُؤْتِيهِ مَن يَشَاءُ',sura:'«Аль-Джуму‘а», 62:4',ref:'62:4',w:[['ذَٰلِكَ','то · мубтада','m'],['فَضْلُ','милость · хабар','k'],['اللَّهِ','Аллаха',''],['يُؤْتِيهِ','Он дарует её',''],['مَن يَشَاءُ','кому пожелает','']],tr:'«Такова милость Аллаха. Он дарует ее, кому пожелает».',note:'Здесь ذَٰلِكَ переведено словом «такова».'},
-{full:'ذَٰلِكَ يَوْمُ الْخُرُوجِ',sura:'«Каф», 50:42',ref:'50:42',w:[['ذَٰلِكَ','то · мубтада','m'],['يَوْمُ','день · хабар','k'],['الْخُرُوجِ','выхода','']],tr:'«Это — День выхода из могил».',note:'Здесь ذَٰلِكَ переведено словом «это».'},
-{full:'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ',sura:'«Аль-Бакара», 2:2',ref:'2:2',w:[['ذَٰلِكَ','то',''],['الْكِتَابُ','Писание',''],['لَا رَيْبَ','нет сомнения',''],['فِيهِ','в нём','']],tr:'«Это Писание, в котором нет сомнения…»',note:'Иъраб этого аята сложнее, к нему вернёмся позже.'}],
-ir:[[['ذَٰلِكَ','m'],['حَجَرٌ','k']],[['أَ','p'],['ذَٰلِكَ','m'],['جَبَلٌ','k']],[['مَا','m'],['ذَٰلِكَ','k']],[['مَنْ','m'],['ذَٰلِكَ','k']],[['لَا','p'],['ذَٰلِكَ','m'],['بَحْرٌ','k']]],
-kb:[[['ذَٰلِكَ','قَمَرٌ'],1],[['أَ','ذَٰلِكَ','إِمَامٌ'],2],[['نَعَمْ','ذَٰلِكَ','غُرَابٌ'],2],[['هَٰذَا','عَسَلٌ'],1],[['مَنْ','ذَٰلِكَ'],1]],
-chips:['Как понять, когда нужно ذَٰلِكَ, а когда هَٰذَا?','Почему в Коране ذَٰلِكَ переводят как «это»?','Как узнать слово на шаблоне فَاعِلٌ?','Почему о коте спрашивают مَا?']};
-const LESSONS=[L1,L2];
-const ROLE={m:'мубтада',k:'хабар',p:'частица'};
-const SECS=[['rule','Правило'],['words','Слова'],['sarf','Сарф'],['quran','Коран'],['irab','Иъраб'],['practice','Упражнения']];
+const P='f2-',cache={};
+const store={get(k,d){if(k in cache)return cache[k];try{const v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){cache[k]=v;const s=JSON.stringify(v);try{localStorage.setItem(P+k,s)}catch(e){}if(CS){try{CS.setItem(P+k,s,()=>{})}catch(e){}}}};
+const loadCloud=()=>new Promise(res=>{if(!CS)return res();let d=false;const fin=()=>{if(!d){d=true;res()}};setTimeout(fin,2500);
+ try{CS.getKeys((e,keys)=>{keys=(keys||[]).filter(k=>k.startsWith(P));if(e||!keys.length)return fin();CS.getItems(keys,(e2,v)=>{if(!e2&&v)for(const k in v){try{cache[k.slice(P.length)]=JSON.parse(v[k])}catch(x){}}fin()})})}catch(e){fin()}});
 
 /* озвучка */
-let tts=null,ask=null,arVoice=null;
-const use=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
-const pickVoice=()=>{try{arVoice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}};
-try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-const AUD={"بَيْتٌ": "audio/d4c49c94.mp3", "مَسْجِدٌ": "audio/7c9fb301.mp3", "بَابٌ": "audio/31419549.mp3", "كِتَابٌ": "audio/e07c3c41.mp3", "قَلَمٌ": "audio/891a85ce.mp3", "مِفْتَاحٌ": "audio/5ac28e10.mp3", "مَكْتَبٌ": "audio/53462f1d.mp3", "سَرِيرٌ": "audio/7529da76.mp3", "كُرْسِيٌّ": "audio/9014b54f.mp3", "قَمِيصٌ": "audio/a67961ff.mp3", "نَجْمٌ": "audio/eef6015c.mp3", "جَمَلٌ": "audio/31756427.mp3", "كَلْبٌ": "audio/867c5c28.mp3", "حِصَانٌ": "audio/24a5f2fb.mp3", "دِيكٌ": "audio/ae038db1.mp3", "طَالِبٌ": "audio/94a80283.mp3", "مُدَرِّسٌ": "audio/ea0972bc.mp3", "رَجُلٌ": "audio/497b5431.mp3", "وَلَدٌ": "audio/71f17ec1.mp3", "طَبِيبٌ": "audio/b11d0ecc.mp3", "تَاجِرٌ": "audio/ca0adf5c.mp3", "كَتَبَ": "audio/43ad29c6.mp3", "كَاتِبٌ": "audio/f8bb6f47.mp3", "مَكْتُوبٌ": "audio/85f4ab30.mp3", "سَجَدَ": "audio/3d2ca507.mp3", "سَاجِدٌ": "audio/cf550f54.mp3", "دَرَسَ": "audio/c53288e3.mp3", "دَرْسٌ": "audio/6bda0cc0.mp3", "مَدْرَسَةٌ": "audio/44d7a851.mp3", "فَتَحَ": "audio/51fd39ac.mp3", "حَجَرٌ": "audio/2f41481a.mp3", "جَبَلٌ": "audio/a522b621.mp3", "بَحْرٌ": "audio/fb07f226.mp3", "قَمَرٌ": "audio/46eb320c.mp3", "مَاءٌ": "audio/8dcd5309.mp3", "لَبَنٌ": "audio/af3e58e5.mp3", "عَسَلٌ": "audio/393412d4.mp3", "سُكَّرٌ": "audio/c98219ba.mp3", "حِمَارٌ": "audio/b94e3e1a.mp3", "قِطٌّ": "audio/2020fecb.mp3", "غُرَابٌ": "audio/508030d0.mp3", "إِمَامٌ": "audio/f01f5b03.mp3", "شَيْخٌ": "audio/d081aad3.mp3", "صَدِيقٌ": "audio/8d323870.mp3", "فَلَّاحٌ": "audio/a0707a14.mp3", "مُهَنْدِسٌ": "audio/0b273d5a.mp3", "صَدَقَ": "audio/58ab31cc.mp3", "صَادِقٌ": "audio/38bef449.mp3", "صِدْقٌ": "audio/610ebcc2.mp3", "فَلَحَ": "audio/37939b18.mp3", "فَلَاحٌ": "audio/100af44d.mp3", "أَفْلَحَ": "audio/024b399d.mp3", "أَحْمَرُ": "audio/a18fa2c6.mp3", "هَٰذَا كِتَابٌ": "audio/38487077.mp3", "ذَٰلِكَ جَبَلٌ": "audio/17b3ed4b.mp3"};
-const blobs={};const getB=f=>blobs[f]||(blobs[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)));
-setTimeout(()=>Object.values(AUD).forEach(f=>getB(f).catch(()=>{})),800);
-let player=null;
-const say=t=>{if(AUD[t]){getB(AUD[t]).then(u=>{if(player)player.pause();player=new Audio(u);return player.play()}).catch(()=>sayTts(t));return}sayTts(t)};
-const sayTts=t=>{if(tts){tts.speak(t,{language:'ar',rate:.85}).catch(()=>{});return}
- if(arVoice){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=arVoice;u.lang=arVoice.lang;u.rate=.8;speechSynthesis.speak(u);return}catch(e){}}
- toast('Для этого слова озвучки пока нет.')};
+let player=null;const say=t=>{const f=AUD[t];if(!f)return;try{if(player)player.pause();player=new Audio(f);player.play().catch(()=>{})}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+const sayBtn=(w,label='▶ Слушать',cls='')=>AUD[w]?`<button class="${cls}" data-say="${esc(w)}">${label}</button>`:'';
 
-$('#secnav').innerHTML=SECS.map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('');
-$('#secnav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-$('#tabs').innerHTML=LESSONS.map(l=>`<button data-l="${l.id}">Урок ${l.id}</button>`).join('');
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){show(+b.dataset.l);window.scrollTo(0,0)}});
+/* интервальный повтор: 1 → 3 → 7 → 14 → 30 дней */
+const STEPS=[1,3,7,14,30];
+const today=()=>Math.floor(Date.now()/864e5);
+const srs=()=>store.get('srs',{});
+const due=()=>{const s=srs(),t=today();return Object.keys(s).filter(k=>s[k].due<=t)};
+const grade=(w,ok)=>{const s=srs(),c=s[w]||{lvl:-1};c.lvl=ok?Math.min(c.lvl+1,STEPS.length-1):0;c.due=today()+STEPS[Math.max(c.lvl,0)];s[w]=c;store.set('srs',s)};
+let DICT={};let mistakes=new Set();
 
-let L=L1;
-/* короткие тесты с ответом и пояснением */
-const quiz=(box,items,key)=>{box.innerHTML=items.map((it,i)=>`<div class="qi" data-i="${i}"><div class="n">${i+1}</div>${it.ru?`<p class="sub" style="font-size:20px;font-weight:600;margin:6px 0">${esc(it.q)}</p>`:`<div class="q ar" style="text-align:center">${esc(it.q)}</div>`}${it.sub?`<p class="sub note">${esc(it.sub)}</p>`:''}<div class="choices">${it.o.map(o=>`<button class="ab" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
- const mark=(card,v)=>{const it=items[+card.dataset.i],ok=v===it.r;card.dataset.done=1;card.classList.add('done');
-  card.querySelectorAll('button').forEach(x=>{if(x.dataset.v===it.r)x.classList.add('ok');else if(x.dataset.v===v)x.classList.add('bad')});
-  card.querySelector('.fb').innerHTML=`<div class="exp ${ok?'':'badx'}"><b>${ok?'Верно!':'Не совсем.'}</b> ${esc(it.w)}</div>`};
- const saved=store.get(key,{});box.querySelectorAll('.qi').forEach(c=>{if(saved[c.dataset.i]!=null)mark(c,saved[c.dataset.i])});
- box.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const card=b.closest('.qi');if(card.dataset.done)return;mark(card,b.dataset.v);const s=store.get(key,{});s[card.dataset.i]=b.dataset.v;store.set(key,s)}};
+/* карточка с вариантами и кнопкой «Почему?» */
+const quiz=(box,q,opts,right,why,cls,onDone)=>{
+ box.innerHTML=`<div class="card">${q}<div class="row">${opts.map(o=>`<button class="${cls}" data-v="${esc(o)}">${cls==='ab'?esc(o):esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+ let done=false;box.querySelector('.row').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const ok=b.dataset.v===right;
+  box.querySelectorAll('.row button').forEach(x=>{if(x.dataset.v===right)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+  const fb=box.querySelector('.fb');
+  if(ok)fb.innerHTML=`<div class="exp"><b>Верно!</b></div>`;
+  else{fb.innerHTML=`<div class="exp badx"><b>Не совсем.</b> Правильно: ${cls==='ab'?A(right):'<b>'+esc(right)+'</b>'} <div class="row"><button class="why">Почему?</button></div></div>`;
+   fb.querySelector('.why').onclick=ev=>{ev.target.outerHTML=`<div style="margin-top:6px">${why}</div>`}}
+  if(onDone)onDone(ok)}};
+const head=(n,h,t)=>`<div class="note">${n}. ${h}</div>${t.pic?`<div class="pic">${t.pic}</div>`:''}${t.hint?`<p class="hint">${t.hint}</p>`:''}`;
+const miss=w=>ok=>{if(!ok&&w)mistakes.add(w)};
+const task=(box,t,n)=>{
+ if(t.t==='pick')return quiz(box,head(n,t.h,t)+(t.q||''),shuf(t.opts),t.right,t.why,t.ru?'':'ab',miss(t.w));
+ if(t.t==='listen'){box.innerHTML=`<div class="card">${head(n,'Послушайте и выберите',t)}<div class="row">${sayBtn(t.word,'▶ Слушать','pri')}</div><div class="row lo">${shuf(t.opts).map(o=>`<button class="${t.emo?'emo':'ab'}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+  const right=t.emo?t.right:t.word;let d=false;box.querySelector('.lo').onclick=e=>{const b=e.target.closest('button');if(!b||d)return;d=true;const ok=b.dataset.v===right;
+   box.querySelectorAll('.lo button').forEach(x=>{if(x.dataset.v===right)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+   box.querySelector('.fb').innerHTML=ok?`<div class="exp"><b>Верно!</b> ${t.why}</div>`:`<div class="exp badx"><b>Не совсем.</b> Звучало ${A(t.word)}. ${t.why}</div>`;if(!ok)mistakes.add(t.word)};return}
+ if(t.t==='build'){let got=[],done=false;
+  box.innerHTML=`<div class="card">${head(n,t.h,t)}${t.q||''}<div class="slot ar mid"></div><div class="row tt">${shuf(t.tiles).map(x=>`<button class="ab" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="row"><button class="cl">Сначала</button><button class="pri ck">Проверить</button></div><div class="fb"></div></div>`;
+  const q=x=>box.querySelector(x);
+  q('.tt').onclick=e=>{const b=e.target.closest('button');if(!b||done||b.disabled)return;b.disabled=true;got.push(b.dataset.t);q('.slot').insertAdjacentHTML('beforeend',`<span>${esc(b.dataset.t)}</span>`)};
+  q('.cl').onclick=()=>{if(done)return;got=[];q('.slot').innerHTML='';q('.tt').querySelectorAll('button').forEach(b=>b.disabled=false)};
+  q('.ck').onclick=()=>{if(done||!got.length)return;done=true;const ok=got.join(' ')===t.right;if(!ok&&t.w)mistakes.add(t.w);
+   q('.fb').innerHTML=ok?`<div class="exp"><b>Верно!</b> ${A(t.right)}</div>`:`<div class="exp badx"><b>Не совсем.</b> Правильно: ${A(t.right)}<div class="row"><button class="why">Почему?</button></div></div>`;
+   const y=q('.why');if(y)y.onclick=ev=>{ev.target.outerHTML=`<div style="margin-top:6px">${t.why}</div>`}}}};
+const tasks=(m,list,start=1)=>{list.forEach((t,i)=>{const d=document.createElement('div');m.appendChild(d);task(d,t,start+i)})};
+const sec=t=>`<div class="note sec"><b>${t}</b></div>`;
 
-/* иъраб */
-const irDefault=(w,r)=>{const b=`<b>${esc(w)}</b> — `;
- if(r==='p')return b+(w==='أَ'?'вопросительная частица, места в иърабе не имеет.':w==='وَ'?'союз «и», места в иърабе не имеет.':'частица ответа, места в иърабе не имеет.');
- if(w==='مَا'||w==='مَنْ')return b+'вопросительное слово, несклоняемое, в позиции раф\': мубтада.';
- if(w===H||w===D)return b+`указательное местоимение, несклоняемое, в позиции раф\': ${r==='m'?'мубтада':'хабар'}.`;
- return b+'хабар, в раф\'. Признак — дамма с танвином (ـٌ).'};
-let irI=0,irPick={};
-const irScore=()=>{const s=store.get('ir'+L.id,[0,0]);$('#irScore').textContent=s[1]?`верно ${s[0]} из ${s[1]}`:''};
-const irRender=()=>{irPick={};$('#irExp').innerHTML='';const s=L.ir[irI];$('#irRu').textContent=`Предложение ${irI+1} из ${L.ir.length}`;
- $('#irSent').innerHTML=s.map((w,i)=>`<div class="irw">${A(w[0])}<div class="opts">${Object.keys(ROLE).map(r=>`<button data-i="${i}" data-r="${r}">${ROLE[r]}</button>`).join('')}</div></div>`).join('')};
-$('#irSent').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;irPick[b.dataset.i]=b.dataset.r;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))});
-$('#irCheck').addEventListener('click',()=>{const s=L.ir[irI];if(Object.keys(irPick).length<s.length){toast('Выберите роль для каждого слова');return}
- let all=true;$('#irSent').querySelectorAll('.irw').forEach((el,i)=>{if(irPick[i]!==s[i][1])all=false;el.querySelectorAll('button').forEach(b=>{b.classList.remove('ok','bad');if(b.dataset.r===s[i][1])b.classList.add('ok');else if(b.dataset.r===irPick[i])b.classList.add('bad')})});
- const sc=store.get('ir'+L.id,[0,0]);store.set('ir'+L.id,[sc[0]+(all?1:0),sc[1]+1]);irScore();
- $('#irExp').innerHTML=`<div class="exp ${all?'':'badx'}"><b>${all?'Верно!':'Есть ошибка. Разбор:'}</b><br>${s.map(w=>irDefault(w[0],w[1])).join('<br>')}</div>`});
-$('#irNext').addEventListener('click',()=>{irI=(irI+1)%L.ir.length;irRender()});
-/* найдите хабар */
-let kbI=0;
-const kbScore=()=>{const s=store.get('kb'+L.id,[0,0]);$('#kbScore').textContent=s[1]?`верно ${s[0]} из ${s[1]}`:''};
-const kbRender=()=>{const [ws,r]=L.kb[kbI];$('#kbExp').innerHTML='';let done=false;
- $('#kbSent').innerHTML=ws.map((w,i)=>`<button class="ab" data-i="${i}">${esc(w)}</button>`).join('');
- $('#kbSent').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const ok=+b.dataset.i===r;
-  $('#kbSent').querySelectorAll('button').forEach((x,i)=>{if(i===r)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
-  const s=store.get('kb'+L.id,[0,0]);store.set('kb'+L.id,[s[0]+(ok?1:0),s[1]+1]);kbScore();
-  $('#kbExp').innerHTML=`<div class="exp ${ok?'':'badx'}"><b>${ok?'Верно!':'Не совсем.'}</b> Хабар здесь — ${esc(ws[r])}.${ws[0]==='مَا'||ws[0]==='مَنْ'?' В вопросе мубтада — само вопросительное слово.':''}</div><div class="choices" style="margin-top:10px"><button class="nx">Дальше →</button></div>`;
-  $('#kbExp').querySelector('.nx').onclick=()=>{kbI=(kbI+1)%L.kb.length;kbRender()}}};
+/* ===== шаги ===== */
+const NAMES=['Повтор','Образец','Правило','Пары','Практика','Семья слов','Диалог','Скажи вслух','Аят','В повтор'];
+const LAST=NAMES.length-1;
+let L=null,step=0,queued=false;
+const S=[];
+/* 1. Повтор */
+S[0]=m=>{const d=due().filter(w=>DICT[w]);
+ if(!d.length){const any=Object.keys(srs()).length;
+  m.innerHTML=`<div class="card"><p class="lead">Каждый урок начинается с повтора: сначала вспоминаем сами, потом проверяем.</p><p style="margin:0">${any?'Сегодня повторять нечего — всё по расписанию. Отлично!':'Сегодня повторять нечего: слова пройденных уроков появятся здесь <b>завтра</b>, потом через 3 дня, через неделю и так далее.'}</p>${any?'':'<div class="row"><button id="demo">Показать, как выглядит повтор</button></div>'}</div><div id="rv"></div>`;
+  const b=$('#demo');if(b)b.onclick=()=>review(['كِتَابٌ','بَابٌ','مُدَرِّسٌ'],true)}
+ else{const s=srs(),part=d.sort((x,y)=>s[x].due-s[y].due).slice(0,10);m.innerHTML=`<div class="card"><p class="lead">Повтор: ${part.length} ${d.length>part.length?`из ${d.length} (остальные — в следующем уроке, чтобы не перегружать)`:''}. Это слова из уроков, которые вы уже прошли: повтор общий для всего курса и стоит в начале любого урока.</p><p class="note" style="margin:0">Сначала вспомните перевод сами, потом нажмите «Показать ответ». Можно пропустить и нажать «Далее».</p></div><div id="rv"></div>`;review(part,false)}};
+const review=(list,demo)=>{let i=0;const box=$('#rv');
+ const one=()=>{if(i>=list.length){box.innerHTML=`<div class="card"><b>Повтор готов.</b> ${demo?'Это был показ — в настоящем повторе ответы меняют расписание.':'Расписание обновлено.'}</div>`;return}
+  const w=DICT[list[i]]||[list[i],'',''];
+  box.innerHTML=`<div class="card"><div class="note">Карточка ${i+1} из ${list.length}</div><div class="big ar">${esc(w[0])}</div><div class="row">${sayBtn(w[0])}<button class="pri" id="show">Показать ответ</button></div><div id="ans"></div></div>`;
+  $('#show').onclick=()=>{$('#ans').innerHTML=`<div class="reveal">${w[2]?`<div class="pic">${w[2]}</div>`:''}<b>${esc(w[1])}</b></div><div class="row"><button class="bad" id="no">Не вспомнил</button><button class="ok" id="yes">Вспомнил</button></div>`;
+   $('#no').onclick=()=>{if(!demo)grade(w[0],false);i++;one()};$('#yes').onclick=()=>{if(!demo)grade(w[0],true);i++;one()}}};one()};
+/* 2. Образец + новые слова */
+S[1]=m=>{const s=L.sample;
+ m.innerHTML=`<div class="card"><p class="lead">${s.lead||'Главная фраза урока. Послушайте, посмотрите — попробуйте понять без перевода.'}</p>${s.html}
+ <div class="row">${s.say?sayBtn(s.say,'▶ Слушать','pri'):''}<button id="tr">Перевод</button></div><div id="trb"></div></div>
+ <div class="card"><b>Новые слова</b><div class="note">Нажмите на каждое слово, послушайте и повторите вслух.${L.words.some(w=>!w[2])?' Людей и животных показываем словом, без картинок.':''}</div>
+ <div class="list wl">${L.words.map(w=>`<button data-say="${esc(w[0])}">${w[2]?`<div style="font-size:calc(26px*var(--fs))">${w[2]}</div>`:''}${A(w[0],'mid')}<div class="note">${AUD[w[0]]?'▶ ':''}${w[1]}</div></button>`).join('')}</div></div>`;
+ $('#tr').onclick=()=>{$('#trb').innerHTML=`<div class="reveal">${s.tr}</div>`;$('#tr').remove()}};
+/* 3. Правило */
+S[2]=m=>{m.innerHTML=`<div class="card"><p class="lead">Одно правило на один экран.</p>${L.rule}</div><div class="card"><b>Частая ошибка</b><div style="margin-top:6px">${L.mistake}</div></div>`};
+/* 4. Пары */
+S[3]=m=>{m.innerHTML=`<p class="lead">Две фразы отличаются одной деталью. Сравните, найдите разницу, потом откройте ответ.</p>`+L.pairs.map((p,i)=>`<div class="card"><div class="pair">${[p.a,p.b].map(x=>`<div>${x[1]?`<div class="pic" style="font-size:calc(34px*var(--fs))">${x[1]}</div>`:''}${A(x[0],'mid')}</div>`).join('')}</div>
+  <div class="row"><button data-p="${i}">В чём разница?</button></div><div></div></div>`).join('');
+ m.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=L.pairs[+b.dataset.p];b.parentNode.nextElementSibling.innerHTML=`<div class="reveal" style="text-align:left">«${p.a[2]}» — «${p.b[2]}»<br>${p.why}</div>`;b.remove()}};
+/* 5. Практика: два круга */
+S[4]=m=>{m.innerHTML=`<p class="lead">Задания идут от лёгкого к трудному. При ошибке нажмите «Почему?».</p>`+sec('Круг 1 · узнаём');tasks(m,L.p1,1);
+ m.insertAdjacentHTML('beforeend',sec('Круг 2 · строим сами'));tasks(m,L.p2,L.p1.length+1)};
+/* 6. Семья слов — лёгкий сарф */
+S[5]=m=>{const f=L.family;
+ m.innerHTML=`<div class="card"><p class="lead">${f.intro}</p></div>`+f.groups.map(g=>`<div class="card"><div style="text-align:center"><span class="ar m" style="font-size:calc(34px*var(--fs));letter-spacing:6px">${esc(g.r)}</span><div class="note">${g.m}</div></div>
+  ${g.w.map(w=>`<div class="row fam"><span class="sb">${sayBtn(w[0],'▶')}</span>${A(w[0],'mid')}<span class="fr">${w[1]}</span></div>`).join('')}</div>`).join('')+
+ `<div class="card"><b>Заметьте</b><div style="margin-top:6px">${f.note}</div><div class="row"><button id="sci">Как это называется в сарфе?</button></div><div id="scib"></div></div>`+sec('Проверьте себя');
+ $('#sci').onclick=()=>{$('#scib').innerHTML=`<div class="reveal" style="text-align:left">${f.sci}</div>`;$('#sci').remove()};tasks(m,f.checks,1)};
+/* 7. Диалог */
+S[6]=m=>{const d=L.dialog;
+ m.innerHTML=`<div class="card"><p class="lead">${d.lead||'Всё, что выучили, — в живом разговоре. Прочитайте вслух по ролям: с ребёнком, с подругой или сами за двоих.'}</p>
+ ${d.lines.map((x,i)=>`<div class="dl ${i%2?'b':''}"><b class="note">${i%2?'Б':'А'}</b>${x[1]?`<span class="dp">${x[1]}</span>`:''}<span class="bub">${A(x[0],'mid')}</span></div>`).join('')}
+ <div class="row"><button id="dtr">Перевод</button></div><div id="dtrb"></div></div>`+sec(d.lead?'Ваша очередь':'Ваша очередь: вы — Б');
+ $('#dtr').onclick=()=>{$('#dtrb').innerHTML=`<div class="reveal" style="text-align:left">${d.lines.map((x,i)=>`${i%2?'Б':'А'}: ${x[2]}`).join('<br>')}</div>`;$('#dtr').remove()};
+ tasks(m,d.turns,1);m.insertAdjacentHTML('beforeend',`<div class="card"><b>Своими словами</b><div style="margin-top:6px">${d.own}</div></div>`)};
+/* 8. Скажи вслух */
+S[7]=m=>{m.innerHTML=`<p class="lead">Услышал → понял → повторил вслух. Потом скажите фразу сами и проверьте себя.</p>`+
+ L.says.map((s,i)=>`<div class="card">${s[1]?`<div class="pic" style="font-size:calc(34px*var(--fs))">${s[1]}</div>`:''}<div class="big ar" style="font-size:calc(40px*var(--fs))">${esc(s[0])}</div><div class="row">${sayBtn(s[0],'▶ Слушать','pri')}<button data-tr="${i}">Перевод</button><button data-done>Я повторил вслух ✓</button></div><div></div></div>`).join('')+
+ L.own.map((o,i)=>`<div class="card"><div class="note">Скажите сами</div>${o[0]}<p style="text-align:center;margin:0">${RU(o[1])}</p><p class="note" style="text-align:center">Ответьте вслух полной фразой, потом нажмите «Проверить».</p><div class="row"><button class="pri" data-own="${i}">Проверить</button></div><div></div></div>`).join('');
+ m.onclick=e=>{const t=e.target.closest('[data-tr]'),d=e.target.closest('[data-done]'),o=e.target.closest('[data-own]');
+  if(t){t.parentNode.nextElementSibling.innerHTML=`<div class="reveal">${L.says[+t.dataset.tr][2]}</div>`;t.remove()}
+  if(d){d.classList.add('ok');d.disabled=true}
+  if(o){const x=L.own[+o.dataset.own];o.parentNode.nextElementSibling.innerHTML=`<div class="reveal">${RU(x[2])}<div class="row">${x[3]?sayBtn(x[3],'▶ '+esc(x[3])):''}</div></div>`;o.remove()}}};
+/* 9. Аяты */
+S[8]=m=>{const list=[L.ayah,L.ayah2].filter(Boolean);
+ m.innerHTML=`<p class="lead">Это же правило в Коране. ${list.length>1?'Два аята — прочитайте оба вслух.':''}</p>`+list.map((a,i)=>`<div class="card">${list.length>1?`<div class="note">Аят ${i+1} из ${list.length}</div>`:''}<p class="big ar" style="font-size:calc(34px*var(--fs))">${esc(a.ar)}</p>
+ <div class="wbw">${a.wbw.map(w=>`<div class="${w[2]||''}">${A(w[0],w[2]==='bm'?'m':w[2]==='bk'?'k':'')}<small>${w[1]}</small></div>`).join('')}</div>
+ <p style="margin:6px 0 0">«${a.tr}»</p><p class="note" style="margin:4px 0 0">${a.ref} · перевод смыслов Э. Кулиева</p>
+ <div class="row"><a href="https://quran-online.ru/${a.link}" target="_blank" rel="noopener">Открыть аят и послушать чтеца ↗</a></div>
+ <div class="exp" style="margin-top:12px">${a.note}</div></div>`).join('')};
+/* 10. В повтор */
+S[9]=m=>{if(!queued){const s=srs(),t=today()+1;L.words.forEach(w=>{if(!s[w[0]])s[w[0]]={lvl:0,due:t}});mistakes.forEach(w=>{if(DICT[w])s[w]={lvl:0,due:t}});store.set('srs',s);const dn=store.get('done',{});dn[L.id]=true;store.set('done',dn);queued=true}
+ const mk=[...mistakes].filter(w=>DICT[w]);
+ m.innerHTML=`<div class="card"><p class="lead">Новые слова урока отправлены в повтор. Завтра они появятся в первом шаге, потом через 3 дня, через неделю, через 2 недели и через месяц.</p>
+ <div class="list">${L.words.map(w=>`<div>${w[2]?`<div style="font-size:calc(26px*var(--fs))">${w[2]}</div>`:''}${A(w[0],'mid')}<div class="note">${w[1]}</div></div>`).join('')}</div>
+ ${mk.length?`<p style="margin:12px 0 0"><b>Работа над ошибками:</b> ${mk.map(w=>A(w)).join(', ')} — придут первыми.</p>`:`<p style="margin:12px 0 0"><b>Без ошибок — машаАллах!</b></p>`}</div>
+ <div class="card"><b>Мини-урок ${L.num} пройден.</b><div class="note">${L.next}</div></div>`};
 
-/* упражнения */
-const caseForms=w=>{const b=w.slice(0,-1);return [w,b+'ٍ',b+(b.endsWith('ء')?'ً':'ًا')]};
-const caseable=()=>L.words.filter(w=>w[0].endsWith('ٌ')&&!/ّ/.test(w[0].slice(-2)));
-const nouns=()=>shuf(L.words);
-const EX=[
-{id:'mamn',t:'مَا или مَنْ?',g(){const w=pick(L.words),r=(w[3]==='p'?'مَنْ ':'مَا ')+L.dem+'؟';return{q:w[0],sub:`Как спросить об этом? (${w[1]})`,opts:['مَا '+L.dem+'؟','مَنْ '+L.dem+'؟'],r,why:w[3]==='p'?'О человеке спрашивают مَنْ.':'О предмете или животном спрашивают مَا.'}}},
-{id:'case',t:'Окончание слова',g(){const w=pick(caseable()),f=caseForms(w[0]);return{q:L.dem+' ……',sub:`«${L.demRu} — ${w[1]}». Выберите правильную форму.`,opts:shuf(f),r:f[0],why:`После ${L.dem} слово с окончанием ـٌ (танвин дамма).`}}},
-{id:'yesno',t:'Ответьте на вопрос',g(){const o=nouns(),a=o[0],real=Math.random()<.5?a:o[1],yes=`نَعَمْ، ${L.dem} ${a[0]}`,no=`لَا، ${L.dem} ${real[0]}`,wr=`لَا، ${L.dem} ${a[0]}`,sub=`(${L.far?'там вдали':'перед вами'}: ${real[1]})`;
- return real===a?{q:`أَ${L.dem} ${a[0]}؟`,sub,opts:shuf([yes,`لَا، ${L.dem} ${o[2][0]}`]),r:yes,why:'Это и правда он: отвечаем نَعَمْ и повторяем предложение.'}
- :{q:`أَ${L.dem} ${a[0]}؟`,sub,opts:shuf([no,yes,wr]),r:no,why:`Перед вами ${real[1]}: отвечаем لَا и называем верный предмет.`}}},
-{id:'tr',t:'Переведите на арабский',g(){const w=pick(L.words),k=Math.random();
- if(k<.4)return{q:'',sub:`«${L.demRu} — ${w[1]}.»`,opts:shuf([`${L.dem} ${w[0]}`,`أَ${L.dem} ${w[0]}؟`,`${L.far?H:D} ${w[0]}`]),r:`${L.dem} ${w[0]}`,why:'Утверждение без أَ; «это» — هَٰذَا, «то» — ذَٰلِكَ.'};
- if(k<.75)return{q:'',sub:`«${L.demRu} ${w[1]}?»`,opts:shuf([`أَ${L.dem} ${w[0]}؟`,`${L.dem} ${w[0]}`,`مَا ${L.dem}؟`]),r:`أَ${L.dem} ${w[0]}؟`,why:'Вопрос «да или нет» начинается с أَ.'};
- const p=w[3]==='p';return{q:'',sub:p?`«Кто ${L.far?'тот':'это'}?» (о человеке)`:`«Что ${L.far?'то':'это'}?» (о предмете)`,opts:shuf([`مَا ${L.dem}؟`,`مَنْ ${L.dem}؟`,`أَ${L.dem} ${w[0]}؟`]),r:`${p?'مَنْ':'مَا'} ${L.dem}؟`,why:p?'О человеке — مَنْ.':'О предмете — مَا.'}}},
-{id:'build',t:'Соберите предложение',build:true,g(){const o=nouns(),k=Math.random();
- if(k<.4)return{sub:`«${L.demRu} — ${o[0][1]}.»`,tiles:[L.dem,o[0][0]]};
- if(k<.75||!L.far)return{sub:`«${L.demRu} ${o[0][1]}?» — «Нет, ${L.demRu.toLowerCase()} ${o[1][1]}.»`,tiles:[`أَ${L.dem}`,o[0][0]+'؟','لَا،',L.dem,o[1][0]]};
- return{sub:`«Это ${o[0][1]}, а то ${o[1][1]}.»`,tiles:[H,o[0][0],'وَ'+D,o[1][0]]}}},
-{id:'root',t:'Найдите корень',g(){const w=pick(L.words),others=shuf([...new Set(LESSONS.flatMap(l=>l.words.map(x=>x[2])))].filter(r=>r!==w[2])).slice(0,2);return{q:w[0],sub:`(${w[1]}) Какой у слова корень?`,opts:shuf([w[2],...others]),r:w[2],why:`Корень ${w[2]}.`}}},
-{id:'dem',t:'هَٰذَا или ذَٰلِكَ?',only:2,g(){const w=pick(L.words),far=Math.random()<.5;return{q:'…… '+w[0],sub:`${w[1]}: ${far?'далеко от вас':'рядом, в руке'}`,opts:[H,D],r:far?D:H,why:far?'Далёкий предмет: ذَٰلِكَ.':'Близкий предмет: هَٰذَا.'}}},
-{id:'listen',t:'Послушайте и выберите слово',listen:true,g(){const o=nouns().slice(0,4);return{q:'',sub:'Нажмите ▶ и выберите услышанное слово.',opts:shuf(o.map(x=>x[0])),r:o[0][0],say:o[0][0],why:`Звучало ${o[0][0]} — «${o[0][1]}».`}}}];
-const scKey=id=>'ex'+L.id+id;
-const runEx=(ex,card)=>{const d=ex.g(),body=card.querySelector('.body'),sc=store.get(scKey(ex.id),[0,0]);card.querySelector('.score').textContent=sc[1]?`${sc[0]} из ${sc[1]}`:'';
- const finish=(ok,why)=>{const s=store.get(scKey(ex.id),[0,0]);store.set(scKey(ex.id),[s[0]+(ok?1:0),s[1]+1]);card.querySelector('.score').textContent=`${s[0]+(ok?1:0)} из ${s[1]+1}`;
-  body.insertAdjacentHTML('beforeend',`<div class="exp ${ok?'':'badx'}"><b>${ok?'Верно!':'Не совсем.'}</b> ${esc(why)}</div><div class="choices" style="margin-top:10px"><button class="nx">Дальше →</button></div>`);body.querySelector('.nx').onclick=()=>runEx(ex,card)};
- if(ex.build){const right=d.tiles.join(' ');let got=[],done=false;
-  body.innerHTML=`<p class="sub">${esc(d.sub)}</p><div class="slot ar"></div><div class="choices tl">${shuf(d.tiles.map((t,i)=>[t,i])).map(([t,i])=>`<button class="ab" data-i="${i}">${esc(t)}</button>`).join('')}</div><div class="choices" style="margin-top:10px"><button class="clr">Сначала</button><button class="pri chk">Проверить</button></div>`;
-  const slot=body.querySelector('.slot');
-  body.querySelector('.tl').onclick=e=>{const b=e.target.closest('button');if(!b||done||b.disabled)return;b.disabled=true;b.style.opacity=.35;got.push(b.textContent);slot.insertAdjacentHTML('beforeend',`<span style="font-size:30px">${esc(b.textContent)}</span>`)};
-  body.querySelector('.clr').onclick=()=>{if(done)return;got=[];slot.innerHTML='';body.querySelectorAll('.tl button').forEach(b=>{b.disabled=false;b.style.opacity=1})};
-  body.querySelector('.chk').onclick=()=>{if(done)return;if(got.length<d.tiles.length){toast('Используйте все слова');return}done=true;const ok=got.join(' ')===right;finish(ok,ok?'Порядок верный.':'Верный порядок: '+right)};return}
- body.innerHTML=`${d.q?`<div class="q ar">${esc(d.q)}</div>`:''}<p class="sub">${esc(d.sub)}</p>${ex.listen?'<div class="choices" style="margin-bottom:10px"><button class="pri ply">▶ Прослушать</button></div>':''}<div class="choices op">${d.opts.map(o=>`<button class="ab" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
- if(ex.listen)body.querySelector('.ply').onclick=()=>say(d.say);
- let done=false;body.querySelector('.op').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const ok=b.dataset.v===d.r;
-  body.querySelectorAll('.op button').forEach(x=>{if(x.dataset.v===d.r)x.classList.add('ok');else if(x===b)x.classList.add('bad')});finish(ok,d.why)}};
-const renderEx=()=>{const list=EX.filter(x=>!x.only||x.only===L.id);$('#exList').innerHTML=list.map((x,i)=>`<div class="panel" data-ex="${x.id}"><div class="bar"><h3 style="margin:0">${i+1}. ${esc(x.t)}</h3><span class="score"></span></div><div class="body"></div></div>`).join('');
- list.forEach(x=>runEx(x,$(`[data-ex="${x.id}"]`)))};
+/* ===== меню и навигация ===== */
+const ONLY=['1-1','1-2','1-3'];
+const menu=()=>{L=null;document.body.classList.add('home');
+ $('#kick').textContent='Мединский курс · том 1';$('#title').innerHTML='Уроки';$('#bar').innerHTML='';
+ const dn=store.get('done',{}),d=due().filter(w=>DICT[w]).length;
+ $('#stepName').textContent=d?`Сегодня на повтор: ${d} — они в начале любого урока`:'Урок 1 — три мини-урока по 25 минут';
+ const groups={};LESSONS.forEach(l=>{(groups[l.lesson]=groups[l.lesson]||[]).push(l)});
+ $('#main').innerHTML=Object.keys(groups).map(g=>`<div class="note sec"><b>Урок ${g}</b></div>`+groups[g].map(l=>`<button class="lsn" data-l="${l.id}"><span class="n">${l.num}</span><span class="t">${l.title}<small>${l.sub} · ≈ ${l.min} мин</small></span><span class="st">${dn[l.id]?'✓':'›'}</span></button>`).join('')).join('')+
+  `<div class="card" style="margin-top:14px"><b>Как устроен урок</b><div class="note">10 шагов: повтор → образец и новые слова → правило → пары → практика (12 заданий) → семья слов → диалог → скажи вслух → аят → в повтор.</div></div><div class="card"><b>Начать заново</b><div class="note">Удалить отметки ✓ и все слова из повтора — например, если урок проходил кто-то другой на этом телефоне.</div><div class="row"><button id="rst">Сбросить прогресс</button></div></div>`;
+ $('#main').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openL(b.dataset.l);const r=e.target.closest('#rst');if(r){if(r.dataset.sure){store.set('srs',{});store.set('done',{});menu()}else{r.dataset.sure=1;r.textContent='Точно сбросить? Нажмите ещё раз';r.classList.add('bad')}}};window.scrollTo(0,0)};
+const openL=id=>{L=LESSONS.find(l=>l.id===id);step=0;queued=false;mistakes=new Set();document.body.classList.remove('home');
+ $('#kick').textContent=`Урок ${L.lesson} · мини-урок ${L.num} · ≈ ${L.min} минут`;$('#title').innerHTML=L.title;show()};
+const bar=()=>{$('#bar').innerHTML=NAMES.map((n,i)=>`<i class="${i<step?'done':i===step?'cur':''}" title="${n}"></i>`).join('');$('#stepName').textContent=`Шаг ${step+1} из ${NAMES.length} · ${NAMES[step]}`;$('#next').textContent=step===LAST?'К списку уроков ✓':'Далее →'};
+const show=()=>{bar();const m=$('#main');m.onclick=null;m.innerHTML='';S[step](m);window.scrollTo(0,0)};
+$('#next').onclick=()=>{if(!L)return;if(step<LAST){step++;show()}else menu()};
+$('#back').onclick=()=>{if(!L)return;if(step>0){step--;show()}else menu()};
+$('#home').onclick=()=>menu();
+let fs=1;const setFs=()=>{document.documentElement.style.setProperty('--fs',fs);$('#fsBtn').textContent=fs>1?'A−':'A+'};
+$('#fsBtn').onclick=()=>{fs=fs>1?1:1.25;store.set('fs',fs);setFs()};
 
-/* урок целиком */
-const arSpan=s=>esc(s).replace(/([؀-ۿ][؀-ۿًٰ-ٟ ]*[؀-ۿً-ٟ])/g,'<span class="ar">$1</span>');
-const show=id=>{L=LESSONS.find(l=>l.id===id)||L1;store.set('lesson',L.id);
- $('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===L.id));
- $('#kicker').textContent=L.kicker;$('#title').innerHTML=arSpan(L.title);$('#intro').textContent=L.intro;
- $('#modelSent').innerHTML=`<div class="seg"><span class="ar m">${esc(L.model[0])}</span><div class="br m">мубтада (о чём речь)</div></div><div class="seg"><span class="ar k">${esc(L.model[1])}</span><div class="br k">хабар (что сообщаем)</div></div>`;
- $('#modelTr').textContent=L.model[2];$('#modelPlay').onclick=()=>say(L.model[0]+' '+L.model[1]);
- $('#ruleTitle').innerHTML=arSpan(L.ruleTitle);
- $('#rules').innerHTML=L.rules.map(r=>`<div class="panel"><h3>${arSpan(r[0])}</h3><p style="margin:0">${r[1]}</p></div>`).join('');
- quiz($('#ruleQuiz'),L.quiz,'rq'+L.id);
- $('#errors').innerHTML=L.errors.map(e=>`<div class="err"><span class="ar x">${esc(e[0])}</span><span class="ar v">${esc(e[1])}</span><span class="why">${esc(e[2])}</span></div>`).join('');
- $('#wordList').innerHTML=L.words.map(w=>`<div class="w"><button class="play" data-say="${esc(w[0])}" aria-label="Слушать: ${esc(w[1])}">▶</button><span class="ar">${esc(w[0])}</span><span class="ru">${esc(w[1])}</span><span class="meta"><span class="tag ${w[3]}">${w[3]==='p'?'مَنْ — человек':'مَا — предмет'}</span>корень ${A(w[2])}${w[4]?`<br>в Коране: ${A(w[4].replace(/^[\d:]+ /,''))} (${esc(w[4].split(' ')[0])})`:''}</span></div>`).join('');
- $('#wordNote').textContent=L.wordNote;
- $('#sarfTitle').innerHTML=arSpan(L.sarfTitle);$('#sarfRule').innerHTML=L.sarf;
- quiz($('#sarfQuiz'),L.sarfQuiz.map(([q,o])=>{const isRu=/[а-я]/i.test(q);return{q,ru:isRu,sub:isRu?'Выберите слово':'Какой у слова корень?',o:shuf(o),r:o[0],w:isRu?`Верно: ${o[0]} — шаблон فَاعِلٌ.`:`Корень ${o[0]}. Лишние буквы убрали.`}}),'sq'+L.id);
- $('#ayat').innerHTML=L.ayat.map(a=>`<div class="ayah"><p class="full ar">${esc(a.full)}</p><div class="wbw">${a.w.map(x=>`<div class="${x[2]}">${A(x[0])}<small>${esc(x[1])}</small></div>`).join('')}</div><p class="mean">${esc(a.tr)} <span class="note">— перевод смыслов Э. Кулиева</span></p><p class="note">${esc(a.note)}</p><div class="ref"><span>${esc(a.sura)}</span><a href="https://quran-online.ru/${a.ref}" target="_blank" rel="noopener">Аят целиком и чтец на quran-online.ru ↗</a></div></div>`).join('');
- irI=0;irRender();irScore();kbI=0;kbRender();kbScore();renderEx();progress()};
-const progress=()=>{const el=$('#prog');if(!el||!L)return;
- const rq=Object.keys(store.get('rq'+L.id,{})).length,sq=Object.keys(store.get('sq'+L.id,{})).length;
- let ok=0,all=0;['ir','kb'].forEach(k=>{const s=store.get(k+L.id,[0,0]);ok+=s[0];all+=s[1]});
- EX.forEach(x=>{const s=store.get('ex'+L.id+x.id,[0,0]);ok+=s[0];all+=s[1]});
- el.textContent=`Ваш прогресс: проверка ${rq} из ${L.quiz.length} · сарф ${sq} из ${L.sarfQuiz.length} · упражнения: верно ${ok} из ${all}`};
-const boot=async()=>{if(TG){try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#e6dff5');TG.setBackgroundColor&&TG.setBackgroundColor('#fbf7ef')}catch(e){}}
- await loadCloud();show(store.get('lesson',1))};
-document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(a&&TG&&TG.openLink){e.preventDefault();TG.openLink(a.href)}});
-boot();
-use('tts').then(t=>{if(t)tts=t});
+/* ===== данные мини-уроков. Объяснения и задания — свои; темы — по порядку курса ===== */
+const LESSONS=[
+/* ---------- 1.1 هَٰذَا ---------- */
+{id:'1-1',lesson:1,num:'1.1',min:25,title:`<span class="ar">هَٰذَا كِتَابٌ</span>: мубтада и хабар`,sub:`«Это — книга»: ${A(H)} + слово`,
+ words:[['بَيْتٌ','дом','🏠'],['مَسْجِدٌ','мечеть','🕌'],['بَابٌ','дверь','🚪'],['كِتَابٌ','книга','📖'],['قَلَمٌ','ручка','✏️'],['مِفْتَاحٌ','ключ','🔑'],['طَالِبٌ','ученик',''],['مُدَرِّسٌ','учитель','']],
+ sample:{say:'هَٰذَا كِتَابٌ',lead:'Главная тема урока — самое простое арабское предложение из двух слов. Послушайте, посмотрите — попробуйте понять без перевода.',tr:'«Это — книга»',html:`<div class="pic">📖</div><div class="big"><span class="ar k">كِتَابٌ</span> <span class="ar m">هَٰذَا</span></div><div class="lab"><span class="k">хабар — что сообщаем</span><span class="m">мубтада — о чём речь</span></div>`},
+ rule:`<p class="rl">Предложение из двух слов: ${A(H,'m mid')} — <b>мубтада</b> (о чём говорим), слово после него — <b>хабар</b> (что сообщаем).</p><p class="rl">${A(H)} — «это», о близком предмете или человеке.</p><p class="rl">После него слово с окончанием ${A('ـٌ','k mid')} (-ун): ${A('بَيْتٌ','k mid')} — «байтун».</p><p class="rl" style="margin:0">Слова «есть» не нужно: ${A('هَٰذَا بَيْتٌ','mid')} — «это дом».</p>`,
+ mistake:`${A('هَٰذَا بَيْتًا','x mid')} → ${A('هَٰذَا بَيْتٌ','mid')}<div class="note">После ${A(H)} окончание ـٌ, а не ـًا.</div>`,
+ pairs:[{a:['هَٰذَا بَيْتٌ','🏠','Это дом.'],b:['هَٰذَا بَابٌ','🚪','Это дверь.'],why:`Мубтада ${A(H)} тот же — меняется только хабар, то, что мы сообщаем.`},
+  {a:['قَلَمٌ','✏️','ручка'],b:['هَٰذَا قَلَمٌ','✏️','Это ручка.'],why:`Одно слово — просто название. С мубтадой ${A(H)} получается предложение: «Это — ручка».`},
+  {a:['هَٰذَا طَالِبٌ','','Это ученик.'],b:['هَٰذَا مُدَرِّسٌ','','Это учитель.'],why:`${A(H)} подходит и для предмета, и для человека. Хабар всегда с окончанием ${A('ـٌ')} (-ун).`}],
+ p1:[{t:'pick',h:'Узнайте',pic:'🚪',hint:'Что на картинке?',opts:['بَابٌ','بَيْتٌ','قَلَمٌ'],right:'بَابٌ',why:`🚪 — ${A('بَابٌ')}. ${A('بَيْتٌ')} — дом, ${A('قَلَمٌ')} — ручка.`,w:'بَابٌ'},
+  {t:'listen',word:'مِفْتَاحٌ',emo:1,opts:['🔑','🕌','📖'],right:'🔑',why:`${A('مِفْتَاحٌ')} — ключ.`},
+  {t:'listen',word:'بَيْتٌ',opts:['بَيْتٌ','بَابٌ','طَالِبٌ'],why:`${A('بَيْتٌ')} — дом. Не путайте с ${A('بَابٌ')} — дверь.`},
+  {t:'pick',h:'Где мубтада?',hint:`В предложении ${A('هَٰذَا كِتَابٌ','mid')} мубтада — это…`,opts:['هَٰذَا','كِتَابٌ'],right:'هَٰذَا',why:`Мубтада — то, о чём говорим: ${A(H)} «это». ${A('كِتَابٌ')} — хабар.`},
+  {t:'pick',h:'Где хабар?',hint:`В предложении ${A('هَٰذَا مَسْجِدٌ','mid')} хабар — это…`,opts:['مَسْجِدٌ','هَٰذَا'],right:'مَسْجِدٌ',why:`Хабар — то, что мы сообщаем о мубтаде: «мечеть».`,w:'مَسْجِدٌ'},
+  {t:'pick',h:'Где правильно?',pic:'🕌',hint:'Какая фраза написана правильно?',opts:['هَٰذَا مَسْجِدٌ','هَٰذَا مَسْجِدًا'],right:'هَٰذَا مَسْجِدٌ',why:`Хабар — с окончанием ${A('ـٌ')}, а не ${A('ـًا')}.`,w:'مَسْجِدٌ'}],
+ p2:[{t:'build',h:'Соберите «Это ручка» ✏️ (одно слово лишнее)',tiles:['هَٰذَا','قَلَمٌ','قَلَمًا'],right:'هَٰذَا قَلَمٌ',why:`Хабар с окончанием ${A('ـٌ')}: ${A('قَلَمٌ')}.`,w:'قَلَمٌ'},
+  {t:'build',h:'Соберите «Это ученик» (одно слово лишнее)',tiles:['هَٰذَا','طَالِبٌ','مُدَرِّسٌ'],right:'هَٰذَا طَالِبٌ',why:`Ученик — ${A('طَالِبٌ')}, учитель — ${A('مُدَرِّسٌ')}.`,w:'طَالِبٌ'},
+  {t:'pick',h:'Переведите сами',pic:'🔑',hint:'<b>«Это ключ»</b>',opts:['هَٰذَا مِفْتَاحٌ','مِفْتَاحٌ','هَٰذَا مِفْتَاحًا'],right:'هَٰذَا مِفْتَاحٌ',why:`Нужны оба слова: мубтада ${A(H)} + хабар ${A('مِفْتَاحٌ')}.`,w:'مِفْتَاحٌ'},
+  {t:'pick',h:'Где полное предложение?',opts:['هَٰذَا بَيْتٌ','بَيْتٌ','هَٰذَا'],right:'هَٰذَا بَيْتٌ',why:`Предложению нужны и мубтада, и хабар.`,w:'بَيْتٌ'},
+  {t:'pick',ru:1,h:'Переведите на русский',hint:A('هَٰذَا مُدَرِّسٌ','mid'),opts:['Это учитель.','Учитель.','Это ученик.'],right:'Это учитель.',why:`${A(H)} — «это», ${A('مُدَرِّسٌ')} — «учитель». Слово «есть» не нужно ни там, ни там.`,w:'مُدَرِّسٌ'},
+  {t:'build',h:'Скажите о картинке (одно слово лишнее)',pic:'📖',tiles:['هَٰذَا','كِتَابٌ','بَابٌ'],right:'هَٰذَا كِتَابٌ',why:`📖 — ${A('كِتَابٌ')}. Получилась главная фраза урока.`,w:'كِتَابٌ'}],
+ family:{intro:'Арабские слова живут семьями. У семьи три буквы с общим смыслом, а вокруг них строятся разные слова. Знаете одно — легко догадаться о других.',
+  groups:[{r:'ك ت ب',m:'общий смысл: «писать»',w:[['كَتَبَ','он написал'],['كِتَابٌ','книга — то, что написано'],['كَاتِبٌ','пишущий, писатель'],['مَكْتَبٌ','письменный стол — место, где пишут']]},
+   {r:'د ر س',m:'общий смысл: «учить»',w:[['دَرَسَ','он изучал'],['دَرْسٌ','урок'],['مُدَرِّسٌ','учитель — тот, кто учит'],['مَدْرَسَةٌ','школа — место, где учатся']]},
+   {r:'س ج د',m:'общий смысл: «земной поклон»',w:[['سَجَدَ','он совершил земной поклон'],['سَاجِدٌ','совершающий поклон'],['مَسْجِدٌ','мечеть — место поклона']]}],
+  note:`${A('مَـ','m mid')} в начале слова часто значит <b>место</b>: ${A('مَكْتَبٌ')}, ${A('مَدْرَسَةٌ')}, ${A('مَسْجِدٌ')}.`,
+  sci:`Три общие буквы называются <b>корнем</b>. Это и есть начало сарфа. Подробно — позже, когда в уроках появятся глаголы.`,
+  checks:[{t:'pick',h:`Кто из семьи ${A('كِتَابٌ')}?`,opts:['مَكْتَبٌ','مَسْجِدٌ','قَلَمٌ'],right:'مَكْتَبٌ',why:`В ${A('مَكْتَبٌ')} те же буквы ${A('ك ت ب')}.`},
+   {t:'pick',h:`Какие три буквы — семья слова ${A('مُدَرِّسٌ')}?`,opts:['د ر س','م د ر','ر س ٌ'],right:'د ر س',why:`${A('مُـ')} и ${A('ـٌ')} — часть формы. Семья — ${A('د ر س')}, как в ${A('دَرْسٌ')}.`},
+   {t:'pick',ru:1,h:'Догадайтесь',hint:`${A('فَتَحَ','mid')} — «он открыл». Что такое ${A('مِفْتَاحٌ','mid')}? Найдите в нём те же буквы ${A('ف ت ح')}.`,opts:['ключ — то, чем открывают','дверь','книга'],right:'ключ — то, чем открывают',why:`В ${A('مِفْتَاحٌ')} есть ${A('ف ت ح')} — «открывать». Ключ — то, чем открывают.`,w:'مِفْتَاحٌ'}]},
+ dialog:{lead:'Игра «Назови»: один показывает на вещь, другой называет её полной фразой. Прочитайте вслух.',lines:[['هَٰذَا بَيْتٌ.','🏠','Это дом.'],['هَٰذَا بَابٌ.','🚪','Это дверь.'],['هَٰذَا كِتَابٌ.','📖','Это книга.'],['هَٰذَا قَلَمٌ.','✏️','Это ручка.'],['هَٰذَا طَالِبٌ.','','Это ученик.'],['هَٰذَا مُدَرِّسٌ.','','Это учитель.']],
+  turns:[{t:'pick',h:'Ваша очередь назвать',pic:'🕌',opts:['هَٰذَا مَسْجِدٌ','هَٰذَا بَيْتٌ','مَسْجِدٌ هَٰذَا'],right:'هَٰذَا مَسْجِدٌ',why:`Сначала мубтада ${A(H)}, потом хабар.`,w:'مَسْجِدٌ'},
+   {t:'pick',h:'Ваша очередь назвать',pic:'🔑',opts:['هَٰذَا مِفْتَاحٌ','هَٰذَا مِفْتَاحًا','هَٰذَا قَلَمٌ'],right:'هَٰذَا مِفْتَاحٌ',why:`Хабар с ${A('ـٌ')}.`,w:'مِفْتَاحٌ'},
+   {t:'pick',h:'Ваша очередь назвать',hint:'Покажите на учителя.',opts:['هَٰذَا مُدَرِّسٌ','هَٰذَا طَالِبٌ','مُدَرِّسٌ'],right:'هَٰذَا مُدَرِّسٌ',why:`Учитель — ${A('مُدَرِّسٌ')}, и нужен мубтада ${A(H)}.`,w:'مُدَرِّسٌ'}],
+  own:`Игра «Назови»: по очереди показывайте на вещи дома и называйте их полной фразой: ${A('هَٰذَا بَابٌ','mid')}, ${A('هَٰذَا كِتَابٌ','mid')}… Кто сказал без ${A(H)} или без «-ун» — ход другому. Вопросы «что это?» и «кто это?» — в следующем мини-уроке.`},
+ says:[['هَٰذَا كِتَابٌ','📖','Это книга.'],['بَيْتٌ','🏠','дом'],['مَسْجِدٌ','🕌','мечеть']],
+ own:[['<div class="pic">🔑</div>','Скажите полной фразой','هَٰذَا مِفْتَاحٌ','مِفْتَاحٌ'],['<p class="hint">покажите на <b>ученика</b></p>','Скажите полной фразой','هَٰذَا طَالِبٌ','طَالِبٌ']],
+ ayah:{ar:'وَهَٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ',wbw:[['وَ','и'],['هَٰذَا','это · мубтада','bm'],['كِتَابٌ','Писание · хабар','bk'],['أَنزَلْنَاهُ','Мы ниспослали его'],['مُبَارَكٌ','благословенное']],
+  tr:'Это — благословенное Писание, которое Мы ниспослали',ref:'«Аль-Ан‘ам», 6:155',link:'6:155',note:`Узнаёте? ${A('هَٰذَا كِتَابٌ','mid')} — та же фраза, что в начале урока.`},
+ ayah2:{ar:'فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ',wbw:[['فَلْيَعْبُدُوا','пусть поклоняются'],['رَبَّ','Господу'],['هَٰذَا','этого','bm'],['الْبَيْتِ','Дома','bk']],
+  tr:'Пусть же они поклоняются Господу этого Дома (Каабы)',ref:'«Курайш», 106:3',link:'106:3',note:`Здесь сразу два слова урока: ${A('هَٰذَا')} и ${A('بَيْتٌ')} — «дом». Дом — это Кааба. У слова стоит ${A('الْ')}: ${A('الْبَيْتِ')}, о нём будет урок 3.`},
+ next:`Дальше: мини-урок 1.2 — ${A('مَا')} и ${A('مَنْ')}: что и кто.`},
+
+/* ---------- 1.2 مَا и مَنْ ---------- */
+{id:'1-2',lesson:1,num:'1.2',min:25,title:`<span class="ar">مَا</span> и <span class="ar">مَنْ</span>: что и кто`,sub:'вопросы о предмете и о человеке',
+ words:[['سَرِيرٌ','кровать','🛏️'],['كُرْسِيٌّ','стул','🪑'],['قَمِيصٌ','рубашка','👕'],['نَجْمٌ','звезда','⭐'],['مَكْتَبٌ','письменный стол',''],['كَلْبٌ','собака',''],['رَجُلٌ','мужчина',''],['وَلَدٌ','мальчик',''],['طَبِيبٌ','врач',''],['تَاجِرٌ','торговец','']],
+ sample:{lead:'Два коротких разговора. Сравните вопросы: чем они отличаются?',tr:'«Что это? — Это кровать». «Кто это? — Это врач».',
+  html:`<div class="pic">🛏️</div><p class="c">${A('مَا هَٰذَا؟','m mid')}<br>${A('هَٰذَا سَرِيرٌ','mid')}</p><div class="row">${sayBtn('سَرِيرٌ','▶ سَرِيرٌ')}</div><hr class="hr"><p class="hint">о человеке:</p><p class="c">${A('مَنْ هَٰذَا؟','m mid')}<br>${A('هَٰذَا طَبِيبٌ','mid')}</p><div class="row">${sayBtn('طَبِيبٌ','▶ طَبِيبٌ')}</div>`},
+ rule:`<p class="rl">${A('مَا','m mid')} — «что?». Спрашиваем о <b>предмете, растении, животном</b>.</p><p class="rl">${A('مَنْ','m mid')} — «кто?». Спрашиваем о <b>человеке</b>.</p><p class="rl" style="margin:0">Отвечаем всегда полной фразой: ${A('هَٰذَا')} + слово.</p><div class="exp" style="margin-top:12px"><b>Внимание:</b> по-русски мы говорим «<i>кто</i> это? — собака», а по-арабски о животном спрашивают ${A('مَا')}: ${A('مَا هَٰذَا؟ هَٰذَا كَلْبٌ','mid')}</div>`,
+ mistake:`${A('مَا هَٰذَا؟ هَٰذَا وَلَدٌ','x mid')}<br>→ ${A('مَنْ هَٰذَا؟ هَٰذَا وَلَدٌ','mid')}<div class="note">Мальчик — человек, значит ${A('مَنْ')}.</div>`,
+ pairs:[{a:['مَا هَٰذَا؟','🪑','Что это? (о стуле)'],b:['مَنْ هَٰذَا؟','','Кто это? (о мужчине)'],why:`Предмет — ${A('مَا')}, человек — ${A('مَنْ')}.`},
+  {a:['هَٰذَا رَجُلٌ','','Это мужчина.'],b:['هَٰذَا وَلَدٌ','','Это мальчик.'],why:`${A('رَجُلٌ')} — взрослый мужчина, ${A('وَلَدٌ')} — мальчик, ребёнок. Вопрос к обоим — ${A('مَنْ')}.`},
+  {a:['مَا هَٰذَا؟ هَٰذَا كَلْبٌ','','Что это? Это собака.'],b:['مَنْ هَٰذَا؟ هَٰذَا تَاجِرٌ','','Кто это? Это торговец.'],why:`Животное — ${A('مَا')}, хотя по-русски «кто». Человек — ${A('مَنْ')}.`}],
+ p1:[{t:'pick',h:'Узнайте',pic:'🛏️',hint:'Что на картинке?',opts:['سَرِيرٌ','كُرْسِيٌّ','قَمِيصٌ'],right:'سَرِيرٌ',why:`🛏️ — ${A('سَرِيرٌ')}, кровать. ${A('كُرْسِيٌّ')} — стул.`,w:'سَرِيرٌ'},
+  {t:'listen',word:'كُرْسِيٌّ',emo:1,opts:['🪑','👕','⭐'],right:'🪑',why:`${A('كُرْسِيٌّ')} — стул.`},
+  {t:'listen',word:'طَبِيبٌ',opts:['طَبِيبٌ','تَاجِرٌ','طَالِبٌ'],why:`${A('طَبِيبٌ')} — врач. ${A('تَاجِرٌ')} — торговец, ${A('طَالِبٌ')} — ученик.`},
+  {t:'pick',h:'Что или кто?',hint:'Спрашиваем о <b>собаке</b>.',opts:['مَا هَٰذَا؟','مَنْ هَٰذَا؟'],right:'مَا هَٰذَا؟',why:`Собака — животное, по-арабски ${A('مَا')}.`,w:'كَلْبٌ'},
+  {t:'pick',h:'Что или кто?',hint:'Спрашиваем о <b>враче</b>.',opts:['مَا هَٰذَا؟','مَنْ هَٰذَا؟'],right:'مَنْ هَٰذَا؟',why:`Врач — человек: ${A('مَنْ')}.`,w:'طَبِيبٌ'},
+  {t:'pick',h:'Где правильно?',hint:'Какая пара «вопрос — ответ» верная?',opts:['مَنْ هَٰذَا؟ هَٰذَا رَجُلٌ','مَا هَٰذَا؟ هَٰذَا رَجُلٌ'],right:'مَنْ هَٰذَا؟ هَٰذَا رَجُلٌ',why:`О мужчине спрашивают ${A('مَنْ')}.`,w:'رَجُلٌ'}],
+ p2:[{t:'build',h:'Соберите «Что это?» (одно слово лишнее)',pic:'⭐',tiles:['مَا','هَٰذَا؟','مَنْ'],right:'مَا هَٰذَا؟',why:`Звезда — не человек: ${A('مَا')}.`,w:'نَجْمٌ'},
+  {t:'build',h:'Соберите «Это торговец» (одно слово лишнее)',tiles:['هَٰذَا','تَاجِرٌ','مَنْ'],right:'هَٰذَا تَاجِرٌ',why:`Ответ без вопросительного слова: ${A(H)} + ${A('تَاجِرٌ')}.`,w:'تَاجِرٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«Кто это? Это мальчик.»</b>',opts:['مَنْ هَٰذَا؟ هَٰذَا وَلَدٌ','مَا هَٰذَا؟ هَٰذَا وَلَدٌ','مَنْ هَٰذَا؟ هَٰذَا رَجُلٌ'],right:'مَنْ هَٰذَا؟ هَٰذَا وَلَدٌ',why:`«Кто» — ${A('مَنْ')}, «мальчик» — ${A('وَلَدٌ')}.`,w:'وَلَدٌ'},
+  {t:'pick',h:'Ответьте',pic:'⭐',hint:A('مَا هَٰذَا؟','mid'),opts:['هَٰذَا نَجْمٌ','هَٰذَا سَرِيرٌ','مَنْ هَٰذَا؟'],right:'هَٰذَا نَجْمٌ',why:`⭐ — ${A('نَجْمٌ')}.`,w:'نَجْمٌ'},
+  {t:'pick',h:'Переведите сами',pic:'👕',hint:'<b>«Что это? Это рубашка.»</b>',opts:['مَا هَٰذَا؟ هَٰذَا قَمِيصٌ','مَنْ هَٰذَا؟ هَٰذَا قَمِيصٌ','مَا هَٰذَا؟ هَٰذَا كُرْسِيٌّ'],right:'مَا هَٰذَا؟ هَٰذَا قَمِيصٌ',why:`Рубашка — предмет: ${A('مَا')}; рубашка — ${A('قَمِيصٌ')}.`,w:'قَمِيصٌ'},
+  {t:'build',h:'Ответьте о мужчине (одно слово лишнее)',hint:A('مَنْ هَٰذَا؟','mid'),tiles:['هَٰذَا','رَجُلٌ','وَلَدٌ'],right:'هَٰذَا رَجُلٌ',why:`Мужчина — ${A('رَجُلٌ')}, мальчик — ${A('وَلَدٌ')}.`,w:'رَجُلٌ'}],
+ family:{intro:'Ещё две семьи слов — из слов этого урока. Помните: у семьи три буквы с общим смыслом.',
+  groups:[{r:'ت ج ر',m:'общий смысл: «торговать»',w:[['تَاجِرٌ','торговец'],['تِجَارَةٌ','торговля']]},
+   {r:'ط ب ب',m:'общий смысл: «лечить»',w:[['طَبِيبٌ','врач'],['طِبٌّ','медицина, лечение']]}],
+  note:`Знаете ${A('تَاجِرٌ')} «торговец» — легко догадаться, что ${A('تِجَارَةٌ')} — «торговля». Это слово есть в Коране.`,
+  sci:'Пока достаточно замечать три общие буквы. Названия и правила сарфа появятся позже, когда в уроках будет больше слов из одной семьи.',
+  checks:[{t:'pick',h:`Кто из семьи ${A('تَاجِرٌ')}?`,opts:['تِجَارَةٌ','طَبِيبٌ','تُفَّاحٌ'],right:'تِجَارَةٌ',why:`Те же три буквы ${A('ت ج ر')}.`},
+   {t:'pick',h:`Какие три буквы — семья слова ${A('طَبِيبٌ')}?`,opts:['ط ب ب','ط ي ب','ب ي ب'],right:'ط ب ب',why:`${A('ي')} здесь — часть формы. Семья — ${A('ط ب ب')}, как в ${A('طِبٌّ')} (там вторая ${A('ب')} спрятана в шадде).`},
+   {t:'pick',h:`Кто из семьи ${A('كِتَابٌ')} (урок 1.1)?`,opts:['كَاتِبٌ','تَاجِرٌ','كُرْسِيٌّ'],right:'كَاتِبٌ',why:`${A('ك ت ب')} — «писать»: ${A('كَاتِبٌ')} — пишущий.`}]},
+ dialog:{lines:[['مَا هَٰذَا؟','🪑','Что это?'],['هَٰذَا كُرْسِيٌّ.','','Это стул.'],['مَنْ هَٰذَا؟','','Кто это? (о мужчине)'],['هَٰذَا رَجُلٌ.','','Это мужчина.'],['وَمَنْ هَٰذَا؟','','А кто это? (о мальчике)'],['هَٰذَا وَلَدٌ.','','Это мальчик.'],['وَمَا هَٰذَا؟','⭐','А что это?'],['هَٰذَا نَجْمٌ.','','Это звезда.']],
+  turns:[{t:'pick',h:'А спрашивает',pic:'👕',hint:A('مَا هَٰذَا؟','mid'),opts:['هَٰذَا قَمِيصٌ','هَٰذَا كُرْسِيٌّ','مَنْ هَٰذَا؟'],right:'هَٰذَا قَمِيصٌ',why:`👕 — ${A('قَمِيصٌ')}.`,w:'قَمِيصٌ'},
+   {t:'pick',h:'А спрашивает о торговце',hint:A('مَنْ هَٰذَا؟','mid'),opts:['هَٰذَا تَاجِرٌ','هَٰذَا طَبِيبٌ','هَٰذَا كَلْبٌ'],right:'هَٰذَا تَاجِرٌ',why:`Торговец — ${A('تَاجِرٌ')}.`,w:'تَاجِرٌ'},
+   {t:'pick',h:'А спрашивает о собаке. Какой вопрос он задал?',opts:['مَا هَٰذَا؟','مَنْ هَٰذَا؟'],right:'مَا هَٰذَا؟',why:`О животном — ${A('مَا')}.`,w:'كَلْبٌ'}],
+  own:`Спросите кого-нибудь дома о вещах: ${A('مَا هَٰذَا؟','mid')} — а о членах семьи: ${A('مَنْ هَٰذَا؟','mid')} Например, о брате: ${A('هَٰذَا وَلَدٌ','mid')}`},
+ says:[['سَرِيرٌ','🛏️','кровать'],['كُرْسِيٌّ','🪑','стул'],['رَجُلٌ','','мужчина'],['طَبِيبٌ','','врач']],
+ own:[['<div class="pic">🪑</div>','مَا هَٰذَا؟','هَٰذَا كُرْسِيٌّ','كُرْسِيٌّ'],['<p class="hint">о ком-то: <b>врач</b></p>','مَنْ هَٰذَا؟','هَٰذَا طَبِيبٌ','طَبِيبٌ']],
+ ayah:{ar:'مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ',wbw:[['مَنْ','кто?','bm'],['ذَا','тот'],['الَّذِي','который'],['يَشْفَعُ','заступится'],['عِندَهُ','перед Ним'],['إِلَّا بِإِذْنِهِ','без Его дозволения']],
+  tr:'Кто станет заступаться перед Ним без Его дозволения?',ref:'«Аль-Бакара», 2:255 — Аят аль-Курси',link:'2:255',note:`${A('مَنْ','mid')} — «кто?»: вопрос о разумном. Вы встречаете его каждый раз, когда читаете Аят аль-Курси.`},
+ ayah2:{ar:'مَا الْقَارِعَةُ',wbw:[['مَا','что?','bm'],['الْقَارِعَةُ','Великое бедствие','bk']],
+  tr:'Что такое Великое бедствие (День воскресения)?',ref:'«Аль-Кари‘а», 101:2',link:'101:2',note:`А это ${A('مَا')} — «что?». Короткий вопрос из двух слов, как ${A('مَا هَٰذَا؟')}: Коран задаёт его, чтобы мы задумались о Судном дне.`},
+ next:`Дальше: мини-урок 1.3 — вопрос «да или нет» с ${A('أَ')} и ответы ${A('نَعَمْ')} / ${A('لَا')}.`},
+
+/* ---------- 1.3 أَ, نَعَمْ / لَا ---------- */
+{id:'1-3',lesson:1,num:'1.3',min:25,title:`Вопрос <span class="ar">أَ</span>: да или нет`,sub:`${A('أَ')}, ${A('نَعَمْ')}, ${A('لَا')} · сборка урока 1`,
+ words:[['جَمَلٌ','верблюд',''],['حِصَانٌ','конь',''],['دِيكٌ','петух','']],
+ sample:{lead:'Один и тот же вопрос — и два разных ответа.',tr:'«Это дом? — Да, это дом». «Это мечеть? — Нет, это дом».',
+  html:`<div class="pic">🏠</div><p class="c">${A('أَهَٰذَا بَيْتٌ؟','m mid')}<br>${A('نَعَمْ، هَٰذَا بَيْتٌ','mid')}</p><hr class="hr"><div class="pic">🏠</div><p class="c">${A('أَهَٰذَا مَسْجِدٌ؟','m mid')}<br>${A('لَا، هَٰذَا بَيْتٌ','mid')}</p>`},
+ rule:`<p class="rl">${A('أَ','m mid')} в начале превращает фразу в вопрос «да или нет»: ${A('أَهَٰذَا بَيْتٌ؟','mid')}</p><p class="rl">Ответ «да»: ${A('نَعَمْ','m mid')} + та же фраза. Ответ «нет»: ${A('لَا','m mid')} + то, что на самом деле.</p><p class="rl" style="margin:0">На ${A('مَا')} и ${A('مَنْ')} «да» или «нет» не отвечают — там называют сам предмет.</p>`,
+ mistake:`${A('أَ هَٰذَا بَيْتٌ؟','x mid')} → ${A('أَهَٰذَا بَيْتٌ؟','mid')}<div class="note">${A('أَ')} пишется слитно со следующим словом.</div>`,
+ pairs:[{a:['نَعَمْ، هَٰذَا دِيكٌ','','Да, это петух.'],b:['لَا، هَٰذَا جَمَلٌ','','Нет, это верблюд.'],why:`После ${A('نَعَمْ')} повторяем то же, после ${A('لَا')} — называем другое.`},
+  {a:['مَا هَٰذَا؟','🚪','Что это?'],b:['أَهَٰذَا بَابٌ؟','🚪','Это дверь?'],why:`На ${A('مَا')} отвечают названием: ${A('هَٰذَا بَابٌ')}. На ${A('أَ')} — сначала «да» или «нет».`},
+  {a:['أَهَٰذَا حِصَانٌ؟','','Это конь?'],b:['أَهَٰذَا طَبِيبٌ؟','','Это врач?'],why:`${A('أَ')} подходит и для предметов, и для людей — в отличие от ${A('مَا')} и ${A('مَنْ')}.`}],
+ p1:[{t:'listen',word:'حِصَانٌ',opts:['حِصَانٌ','جَمَلٌ','دِيكٌ'],why:`${A('حِصَانٌ')} — конь.`},
+  {t:'listen',word:'دِيكٌ',opts:['دِيكٌ','بَيْتٌ','كَلْبٌ'],why:`${A('دِيكٌ')} — петух.`},
+  {t:'pick',h:'Узнайте',pic:'⭐',hint:'Что на картинке?',opts:['نَجْمٌ','قَلَمٌ','بَابٌ'],right:'نَجْمٌ',why:`⭐ — ${A('نَجْمٌ')}.`,w:'نَجْمٌ'},
+  {t:'pick',h:'Какой вопрос?',hint:'Хотим узнать: <b>это верблюд?</b>',opts:['أَهَٰذَا جَمَلٌ؟','مَا هَٰذَا؟','هَٰذَا جَمَلٌ'],right:'أَهَٰذَا جَمَلٌ؟',why:`Вопрос «да или нет» — ${A('أَ')} в начале.`,w:'جَمَلٌ'},
+  {t:'pick',h:'Где правильно?',hint:'Какая запись правильная?',opts:['أَهَٰذَا قَمِيصٌ؟','أَ هَٰذَا قَمِيصٌ؟'],right:'أَهَٰذَا قَمِيصٌ؟',why:`${A('أَ')} пишется слитно.`,w:'قَمِيصٌ'},
+  {t:'pick',h:'Подходит ли ответ?',hint:`${A('مَا هَٰذَا؟','mid')} — «${A('نَعَمْ، هَٰذَا كُرْسِيٌّ')}»`,ru:1,opts:['нет, «да» здесь лишнее','да, всё верно'],right:'нет, «да» здесь лишнее',why:`На ${A('مَا')} отвечают просто: ${A('هَٰذَا كُرْسِيٌّ')}.`}],
+ p2:[{t:'pick',h:'Ответьте',pic:'🔑',hint:A('أَهَٰذَا مِفْتَاحٌ؟','mid'),opts:['نَعَمْ، هَٰذَا مِفْتَاحٌ','لَا، هَٰذَا مِفْتَاحٌ','هَٰذَا قَلَمٌ'],right:'نَعَمْ، هَٰذَا مِفْتَاحٌ',why:`На картинке ключ — ${A('نَعَمْ')}.`,w:'مِفْتَاحٌ'},
+  {t:'pick',h:'Ответьте',pic:'🛏️',hint:A('أَهَٰذَا كُرْسِيٌّ؟','mid'),opts:['لَا، هَٰذَا سَرِيرٌ','نَعَمْ، هَٰذَا كُرْسِيٌّ','لَا، هَٰذَا كُرْسِيٌّ'],right:'لَا، هَٰذَا سَرِيرٌ',why:`Это кровать: ${A('لَا')} + ${A('هَٰذَا سَرِيرٌ')}.`,w:'سَرِيرٌ'},
+  {t:'build',h:'Соберите вопрос «Это петух?»',tiles:['أَهَٰذَا','دِيكٌ؟','مَا'],right:'أَهَٰذَا دِيكٌ؟',why:`${A('أَ')} + ${A(H)} пишутся вместе: ${A('أَهَٰذَا')}.`,w:'دِيكٌ'},
+  {t:'build',h:'Ответьте «Нет, это конь» (одно слово лишнее)',hint:A('أَهَٰذَا جَمَلٌ؟','mid'),tiles:['لَا،','هَٰذَا','حِصَانٌ','نَعَمْ،'],right:'لَا، هَٰذَا حِصَانٌ',why:`«Нет» — ${A('لَا')}, «конь» — ${A('حِصَانٌ')}.`,w:'حِصَانٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«Это учитель? — Да, это учитель.»</b>',opts:['أَهَٰذَا مُدَرِّسٌ؟ نَعَمْ، هَٰذَا مُدَرِّسٌ','مَنْ هَٰذَا؟ نَعَمْ، هَٰذَا مُدَرِّسٌ','أَهَٰذَا مُدَرِّسٌ؟ لَا، هَٰذَا مُدَرِّسٌ'],right:'أَهَٰذَا مُدَرِّسٌ؟ نَعَمْ، هَٰذَا مُدَرِّسٌ',why:`Вопрос «да/нет» — ${A('أَ')}, ответ «да» — ${A('نَعَمْ')}.`,w:'مُدَرِّسٌ'},
+  {t:'pick',h:'Весь урок 1',hint:'Спрашиваем о <b>мальчике</b>, но не знаем, кто он.',opts:['مَنْ هَٰذَا؟','مَا هَٰذَا؟','أَهَٰذَا؟'],right:'مَنْ هَٰذَا؟',why:`Не знаем ответа и спрашиваем о человеке — ${A('مَنْ')}. ${A('أَ')} — когда сами предполагаем ответ.`,w:'وَلَدٌ'}],
+ family:{intro:'Повторим все семьи урока 1. Найдите в каждом слове три общие буквы.',
+  groups:[{r:'ك ت ب',m:'«писать»',w:[['كِتَابٌ','книга'],['مَكْتَبٌ','письменный стол'],['كَاتِبٌ','пишущий']]},
+   {r:'د ر س',m:'«учить»',w:[['دَرْسٌ','урок'],['مُدَرِّسٌ','учитель'],['مَدْرَسَةٌ','школа']]},
+   {r:'س ج د',m:'«земной поклон»',w:[['سَجَدَ','он совершил поклон'],['مَسْجِدٌ','мечеть']]},
+   {r:'ت ج ر',m:'«торговать»',w:[['تَاجِرٌ','торговец'],['تِجَارَةٌ','торговля']]}],
+  note:'Четыре семьи — уже 11 слов, и все связаны по смыслу. Когда встретите новое слово с этими буквами, вы догадаетесь о его значении.',
+  sci:'Три общие буквы называются корнем. Остальное — названия форм — будем учить постепенно в следующих уроках.',
+  checks:[{t:'pick',h:`Из какой семьи ${A('مَدْرَسَةٌ')}?`,opts:['د ر س','م د ر','ك ت ب'],right:'د ر س',why:`${A('مَـ')} и ${A('ـَةٌ')} — не из семьи. Остаются ${A('د ر س')}.`},
+   {t:'pick',h:`Кто из семьи ${A('مَسْجِدٌ')}?`,opts:['سَجَدَ','مَكْتَبٌ','مُدَرِّسٌ'],right:'سَجَدَ',why:`Те же буквы ${A('س ج د')}.`},
+   {t:'pick',h:'Какое слово «лишнее» — не из семьи ك ت ب?',opts:['تَاجِرٌ','كَاتِبٌ','مَكْتَبٌ'],right:'تَاجِرٌ',why:`${A('تَاجِرٌ')} — из семьи ${A('ت ج ر')}.`}]},
+ dialog:{lines:[['أَهَٰذَا مَسْجِدٌ؟','🕌','Это мечеть?'],['نَعَمْ، هَٰذَا مَسْجِدٌ.','','Да, это мечеть.'],['وَمَا هَٰذَا؟','🚪','А что это?'],['هَٰذَا بَابٌ.','','Это дверь.'],['مَنْ هَٰذَا؟','','Кто это? (о человеке у двери)'],['هَٰذَا مُدَرِّسٌ.','','Это учитель.'],['أَهَٰذَا طَبِيبٌ؟','','Это врач?'],['لَا، هَٰذَا تَاجِرٌ.','','Нет, это торговец.']],
+  turns:[{t:'pick',h:'А спрашивает',pic:'🔑',hint:A('أَهَٰذَا قَلَمٌ؟','mid'),opts:['لَا، هَٰذَا مِفْتَاحٌ','نَعَمْ، هَٰذَا قَلَمٌ','هَٰذَا قَلَمٌ'],right:'لَا، هَٰذَا مِفْتَاحٌ',why:`Это ключ: ${A('لَا')} + ${A('هَٰذَا مِفْتَاحٌ')}.`,w:'مِفْتَاحٌ'},
+   {t:'pick',h:'А спрашивает о петухе',hint:A('أَهَٰذَا دِيكٌ؟','mid'),opts:['نَعَمْ، هَٰذَا دِيكٌ','لَا، هَٰذَا دِيكٌ','مَا هَٰذَا؟'],right:'نَعَمْ، هَٰذَا دِيكٌ',why:`Да, это петух — ${A('نَعَمْ')}.`,w:'دِيكٌ'},
+   {t:'pick',h:'А спрашивает',pic:'📖',hint:A('مَا هَٰذَا؟','mid'),opts:['هَٰذَا كِتَابٌ','نَعَمْ، هَٰذَا كِتَابٌ','مَنْ هَٰذَا؟'],right:'هَٰذَا كِتَابٌ',why:`На ${A('مَا')} — без «да».`,w:'كِتَابٌ'}],
+  own:`Сыграйте в «угадайку»: один загадывает предмет в комнате, другой спрашивает ${A('أَهَٰذَا بَابٌ؟','mid')} ${A('أَهَٰذَا كُرْسِيٌّ؟','mid')} — пока не услышит ${A('نَعَمْ')}.`},
+ says:[['حِصَانٌ','','конь'],['جَمَلٌ','','верблюд'],['دِيكٌ','','петух']],
+ own:[['<div class="pic">🏠</div>','أَهَٰذَا بَيْتٌ؟','نَعَمْ، هَٰذَا بَيْتٌ','بَيْتٌ'],['<div class="pic">🕌</div>','أَهَٰذَا بَيْتٌ؟','لَا، هَٰذَا مَسْجِدٌ','مَسْجِدٌ']],
+ ayah:{ar:'قَالُوا أَأَنتَ فَعَلْتَ هَٰذَا بِآلِهَتِنَا يَا إِبْرَاهِيمُ',wbw:[['قَالُوا','они сказали'],['أَ','вопрос «ли»','bm'],['أَنتَ','ты'],['فَعَلْتَ','сделал'],['هَٰذَا','это','bk'],['بِآلِهَتِنَا','с нашими богами'],['يَا إِبْرَاهِيمُ','о Ибрахим']],
+  tr:'Они сказали: «О Ибрахим (Авраам)! Ты ли поступил таким образом с нашими богами?»',ref:'«Аль-Анбийа», 21:62',link:'21:62',note:`${A('أَ')} перед ${A('أَنتَ')} — тот же вопрос «да или нет», а ${A('هَٰذَا')} — «это» из урока 1.`},
+ ayah2:{ar:'قَالَ نَعَمْ وَإِنَّكُمْ إِذًا لَّمِنَ الْمُقَرَّبِينَ',wbw:[['قَالَ','он сказал'],['نَعَمْ','да','bm'],['وَإِنَّكُمْ','и вы'],['إِذًا','в этом случае'],['لَّمِنَ الْمُقَرَّبِينَ','из приближённых']],
+  tr:'Он сказал: «Да. В этом случае вы непременно окажетесь в числе приближенных»',ref:'«Аш-Шу‘ара», 26:42',link:'26:42',note:`${A('نَعَمْ')} — «да». Фараон отвечает колдунам, которые спросили, будет ли им награда.`},
+ next:`Урок 1 пройден. Дальше: урок 2 — ${A('ذَٰلِكَ')} «то».`},
+
+/* ---------- 2.1 ذَٰلِكَ ---------- */
+{id:'2-1',lesson:2,num:'2.1',min:25,title:`«То»: <span class="ar">ذَٰلِكَ</span>`,sub:`близко — ${A(H)}, далеко — ${A(Z)}`,
+ words:[['جَبَلٌ','гора','⛰️'],['حَجَرٌ','камень','🪨'],['بَحْرٌ','море','🌊'],['قَمَرٌ','луна','🌙'],['حِمَارٌ','осёл',''],['إِمَامٌ','имам',''],['شَيْخٌ','старец, шейх',''],['صَدِيقٌ','друг','']],
+ sample:{say:'ذَٰلِكَ جَبَلٌ',lead:'Камень лежит рядом, а гора — далеко. Послушайте и сравните.',tr:'«Это — камень». «То — гора».',
+  html:`<div class="nf"><div><div class="pic">🪨</div>${A('هَٰذَا حَجَرٌ','mid')}<div class="note">рядом</div></div><div><div class="pic" style="font-size:calc(34px*var(--fs))">⛰️</div><div class="big"><span class="ar k">جَبَلٌ</span> <span class="ar m">ذَٰلِكَ</span></div><div class="note">далеко</div></div></div>`},
+ rule:`<p class="rl">${A(Z,'m mid')} — «то». Указывает на <b>далёкий</b> предмет или человека. ${A(H,'mid')} — на близкий.</p><p class="rl">Всё остальное как в уроке 1 — окончание -ун и те же вопросы:</p><p class="c">${A('مَا ذَٰلِكَ؟','mid')} · ${A('مَنْ ذَٰلِكَ؟','mid')} · ${A('أَذَٰلِكَ قَمَرٌ؟','mid')}</p><p class="rl" style="margin:0">Читается «за̄лика» — с длинным а, хотя алифа на письме нет: его заменяет маленький значок над ذ.</p>`,
+ mistake:`${A('ذَالِكَ','x mid')} → ${A('ذَٰلِكَ','mid')}<div class="note">Длинное а произносим, но отдельный алиф не пишем.</div><div style="margin-top:8px">${A('زَالِكَ','x mid')} → ${A('ذَٰلِكَ','mid')}</div><div class="note">Первая буква — ${A('ذ')} (мягкое «з» между зубами), а не ${A('ز')}.</div>`,
+ pairs:[{a:['هَٰذَا حَجَرٌ','🪨','Это камень (рядом).'],b:['ذَٰلِكَ جَبَلٌ','⛰️','То гора (далеко).'],why:`Рядом — ${A(H)}, далеко — ${A(Z)}.`},
+  {a:['مَا ذَٰلِكَ؟','🌙','Что то?'],b:['مَنْ ذَٰلِكَ؟','','Кто то? (об имаме)'],why:`С ${A(Z)} работают те же ${A('مَا')} и ${A('مَنْ')}.`},
+  {a:['أَذَٰلِكَ قَمَرٌ؟ نَعَمْ','🌙','То луна? Да.'],b:['أَذَٰلِكَ نَجْمٌ؟ لَا','🌙','То звезда? Нет.'],why:`${A('أَ')} пишется слитно и с ${A(Z)}: ${A('أَذَٰلِكَ')}.`}],
+ p1:[{t:'listen',word:'جَبَلٌ',emo:1,opts:['⛰️','🌊','🪨'],right:'⛰️',why:`${A('جَبَلٌ')} — гора.`},
+  {t:'listen',word:'بَحْرٌ',opts:['بَحْرٌ','بَابٌ','حَجَرٌ'],why:`${A('بَحْرٌ')} — море.`},
+  {t:'pick',h:'Узнайте',pic:'🌙',hint:'Что на картинке?',opts:['قَمَرٌ','نَجْمٌ','جَبَلٌ'],right:'قَمَرٌ',why:`🌙 — ${A('قَمَرٌ')}, ⭐ — ${A('نَجْمٌ')}.`,w:'قَمَرٌ'},
+  {t:'pick',h:'Близко или далеко?',hint:'Камень <b>у вас в руке</b>. Как сказать?',opts:['هَٰذَا حَجَرٌ','ذَٰلِكَ حَجَرٌ'],right:'هَٰذَا حَجَرٌ',why:`Рядом — ${A(H)}.`,w:'حَجَرٌ'},
+  {t:'pick',h:'Близко или далеко?',hint:'Море <b>видно вдали</b>. Как сказать?',opts:['ذَٰلِكَ بَحْرٌ','هَٰذَا بَحْرٌ'],right:'ذَٰلِكَ بَحْرٌ',why:`Далеко — ${A(Z)}.`,w:'بَحْرٌ'},
+  {t:'pick',h:'Где правильно написано?',opts:['ذَٰلِكَ','ذَالِكَ','زَالِكَ'],right:'ذَٰلِكَ',why:`Отдельный алиф не пишем, первая буква — ${A('ذ')}.`}],
+ p2:[{t:'build',h:'Соберите «То — гора» (одно слово лишнее)',pic:'⛰️',tiles:['ذَٰلِكَ','جَبَلٌ','هَٰذَا'],right:'ذَٰلِكَ جَبَلٌ',why:`Гора далеко — ${A(Z)}.`,w:'جَبَلٌ'},
+  {t:'build',h:'Соберите вопрос «Кто то?» (об имаме вдали)',tiles:['مَنْ','ذَٰلِكَ؟','مَا'],right:'مَنْ ذَٰلِكَ؟',why:`Человек — ${A('مَنْ')}, далеко — ${A(Z)}.`,w:'إِمَامٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«То — осёл?»</b>',opts:['أَذَٰلِكَ حِمَارٌ؟','أَهَٰذَا حِمَارٌ؟','مَنْ ذَٰلِكَ؟'],right:'أَذَٰلِكَ حِمَارٌ؟',why:`«То» — ${A(Z)}, «да/нет» — ${A('أَ')}, осёл — ${A('حِمَارٌ')}.`,w:'حِمَارٌ'},
+  {t:'pick',h:'Ответьте',pic:'🌊',hint:A('أَذَٰلِكَ جَبَلٌ؟','mid'),opts:['لَا، ذَٰلِكَ بَحْرٌ','نَعَمْ، ذَٰلِكَ جَبَلٌ','لَا، هَٰذَا حَجَرٌ'],right:'لَا، ذَٰلِكَ بَحْرٌ',why:`Вдали море: ${A('لَا')} + ${A('ذَٰلِكَ بَحْرٌ')}.`,w:'بَحْرٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«Это мой друг»</b> — друг стоит рядом. (Слово «мой» пока опустим.)',opts:['هَٰذَا صَدِيقٌ','ذَٰلِكَ صَدِيقٌ','مَنْ صَدِيقٌ؟'],right:'هَٰذَا صَدِيقٌ',why:`Рядом — ${A(H)}, друг — ${A('صَدِيقٌ')}.`,w:'صَدِيقٌ'},
+  {t:'build',h:'Ответьте о старце вдали (одно слово лишнее)',hint:A('مَنْ ذَٰلِكَ؟','mid'),tiles:['ذَٰلِكَ','شَيْخٌ','هَٰذَا'],right:'ذَٰلِكَ شَيْخٌ',why:`Спросили с ${A(Z)} — отвечаем тоже с ${A(Z)}: ${A('ذَٰلِكَ شَيْخٌ')}.`,w:'شَيْخٌ'}],
+ family:{intro:`Новая семья из этого урока — вокруг слова ${A('صَدِيقٌ')} «друг».`,
+  groups:[{r:'ص د ق',m:'общий смысл: «правда, искренность»',w:[['صَدَقَ','он сказал правду'],['صِدْقٌ','правда, правдивость'],['صَادِقٌ','правдивый — тот, кто говорит правду'],['صَدِيقٌ','друг — тот, кто искренен с тобой']]}],
+  note:`По-арабски «друг» — из той же семьи, что «правда»: друг — тот, кто искренен с тобой. `,
+  sci:`${A('صَادِقٌ')} — исм фа‘иль (${A('فَاعِلٌ')}). ${A('صَدِيقٌ')} — форма ${A('فَعِيلٌ')} «фа‘иль» с долгим и: часто значит постоянное качество.`,
+  checks:[{t:'pick',h:`Кто из семьи ${A('صَدِيقٌ')}?`,opts:['صِدْقٌ','صَدْرٌ','سُكَّرٌ'],right:'صِدْقٌ',why:`Те же буквы ${A('ص د ق')}.`},
+   {t:'pick',ru:1,h:'Догадайтесь',hint:A('صَادِقٌ','mid'),opts:['правдивый','друг','правда'],right:'правдивый',why:`Форма «тот, кто делает»: тот, кто говорит правду.`},
+   {t:'pick',h:'Какие три буквы — семья?',hint:A('صَدِيقٌ','mid'),opts:['ص د ق','ص د ي','د ي ق'],right:'ص د ق',why:`${A('ي')} здесь — часть формы, семья — ${A('ص د ق')}.`}]},
+ dialog:{lines:[['مَا ذَٰلِكَ؟','⛰️','Что то?'],['ذَٰلِكَ جَبَلٌ.','','То — гора.'],['وَمَا هَٰذَا؟','🪨','А что это?'],['هَٰذَا حَجَرٌ.','','Это камень.'],['مَنْ ذَٰلِكَ؟','','Кто то? (о человеке вдали)'],['ذَٰلِكَ إِمَامٌ.','','То — имам.'],['أَذَٰلِكَ نَجْمٌ؟','🌙','То звезда?'],['لَا، ذَٰلِكَ قَمَرٌ.','','Нет, то луна.']],
+  turns:[{t:'pick',h:'А спрашивает',pic:'🌊',hint:A('مَا ذَٰلِكَ؟','mid'),opts:['ذَٰلِكَ بَحْرٌ','هَٰذَا بَحْرٌ','مَنْ ذَٰلِكَ؟'],right:'ذَٰلِكَ بَحْرٌ',why:`Спросили с ${A(Z)} — отвечаем с ${A(Z)}.`,w:'بَحْرٌ'},
+   {t:'pick',h:'А спрашивает о друге рядом',hint:A('مَنْ هَٰذَا؟','mid'),opts:['هَٰذَا صَدِيقٌ','ذَٰلِكَ صَدِيقٌ','هَٰذَا حِمَارٌ'],right:'هَٰذَا صَدِيقٌ',why:`Рядом — ${A(H)}.`,w:'صَدِيقٌ'},
+   {t:'pick',h:'А спрашивает о старце вдали',hint:A('أَذَٰلِكَ إِمَامٌ؟','mid'),opts:['لَا، ذَٰلِكَ شَيْخٌ','نَعَمْ، ذَٰلِكَ شَيْخٌ','لَا، هَٰذَا شَيْخٌ'],right:'لَا، ذَٰلِكَ شَيْخٌ',why:`Это не имам, а старец: ${A('لَا، ذَٰلِكَ شَيْخٌ')}.`,w:'شَيْخٌ'}],
+  own:`Подойдите к окну. О том, что рядом, скажите с ${A(H)}, о том, что вдали, — с ${A(Z)}: ${A('هَٰذَا بَابٌ','mid')} ${A('ذَٰلِكَ بَيْتٌ','mid')}`},
+ says:[['ذَٰلِكَ جَبَلٌ','⛰️','То — гора.'],['بَحْرٌ','🌊','море'],['قَمَرٌ','🌙','луна'],['صَدِيقٌ','','друг']],
+ own:[['<div class="pic">🌙</div><p class="hint">далеко</p>','مَا ذَٰلِكَ؟','ذَٰلِكَ قَمَرٌ','قَمَرٌ'],['<div class="pic">🪨</div><p class="hint">рядом</p>','مَا هَٰذَا؟','هَٰذَا حَجَرٌ','حَجَرٌ']],
+ ayah:{ar:'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِّلْمُتَّقِينَ',wbw:[['ذَٰلِكَ','то / это','bm'],['الْكِتَابُ','Писание','bk'],['لَا رَيْبَ','нет сомнения'],['فِيهِ','в нём'],['هُدًى','руководство'],['لِّلْمُتَّقِينَ','для богобоязненных']],
+  tr:'Это Писание, в котором нет сомнения, является верным руководством для богобоязненных',ref:'«Аль-Бакара», 2:2',link:'2:2',
+  note:`Книга перед нами, а сказано ${A(Z)} — «то». Указание на далёкое здесь подчёркивает <b>величие</b> Писания, поэтому в переводе — «Это». А у ${A('الْكِتَابُ')} есть ${A('الْ')} — это тема урока 3.`},
+ ayah2:{ar:'ذَٰلِكَ الْفَوْزُ الْعَظِيمُ',wbw:[['ذَٰلِكَ','это / то','bm'],['الْفَوْزُ','преуспеяние','bk'],['الْعَظِيمُ','великое']],
+  tr:'Это — великое преуспеяние',ref:'«Ас-Сафф», 61:12',link:'61:12',note:`Эта фраза из трёх слов повторяется в Коране много раз — после описания Рая. Снова ${A(Z)} для величия.`},
+ next:`Дальше: мини-урок 2.2 — ${A('ذَٰلِكَ')} и ${A('هَٰذَا')} вместе, новые слова урока 2 и диалог.`},
+/* ---------- 2.2 сборка урока 2: وَ, هَٰذَا и ذَٰلِكَ ---------- */
+{id:'2-2',lesson:2,num:'2.2',min:25,title:`<span class="ar">وَ</span> «и, а» · сборка урока 2`,sub:`${A(H)} и ${A(Z)} вместе, еда и напитки`,
+ words:[['مَاءٌ','вода','💧'],['لَبَنٌ','молоко','🥛'],['عَسَلٌ','мёд','🍯'],['سُكَّرٌ','сахар',''],['قِطٌّ','кот',''],['غُرَابٌ','ворон',''],['فَلَّاحٌ','земледелец',''],['مُهَنْدِسٌ','инженер','']],
+ sample:{lead:'За столом. Что-то рядом, что-то подальше. Обратите внимание на маленькое وَ.',tr:'«Это молоко, а то — мёд». «Это вода? — Да, это вода».',
+  html:`<div class="nf"><div><div class="pic">🥛</div>${A('هَٰذَا لَبَنٌ','mid')}<div class="note">рядом</div></div><div><div class="pic" style="font-size:calc(34px*var(--fs))">🍯</div>${A('وَذَٰلِكَ عَسَلٌ','mid')}<div class="note">подальше</div></div></div><hr class="hr"><div class="pic">💧</div><p class="c">${A('أَهَٰذَا مَاءٌ؟','m mid')}<br>${A('نَعَمْ، هَٰذَا مَاءٌ','mid')}</p><div class="row">${sayBtn('مَاءٌ','▶ مَاءٌ')}${sayBtn('لَبَنٌ','▶ لَبَنٌ')}${sayBtn('عَسَلٌ','▶ عَسَلٌ')}</div>`},
+ rule:`<p class="rl">${A('وَ','m mid')} — «и», «а». Пишется <b>слитно</b> со следующим словом: ${A('وَذَٰلِكَ','mid')}, ${A('وَمَا هَٰذَا؟','mid')}</p><p class="rl">Близко — ${A(H)}, далеко — ${A(Z)}. В одной фразе их можно соединить через ${A('وَ')}:</p><p class="c">${A('هَٰذَا لَبَنٌ وَذَٰلِكَ عَسَلٌ','mid')}</p><p class="rl" style="margin:0">«Это молоко, а то — мёд».</p>`,
+ mistake:`${A('وَ ذَٰلِكَ','x mid')} → ${A('وَذَٰلِكَ','mid')}<div class="note">${A('وَ')} — одна буква, она не стоит отдельно.</div><div style="margin-top:8px">${A('فَلَاحٌ','x mid')} → ${A('فَلَّاحٌ','mid')}</div><div class="note">«Земледелец» — с шаддой: фал<b>л</b>а̄х. Без шадды ${A('فَلَاحٌ')} — «успех».</div>`,
+ pairs:[{a:['هَٰذَا مَاءٌ','💧','Это вода (рядом).'],b:['ذَٰلِكَ مَاءٌ','💧','То — вода (далеко).'],why:`Меняется только расстояние: ${A(H)} → ${A(Z)}.`},
+  {a:['مَا ذَٰلِكَ؟','','Что то?'],b:['وَمَا ذَٰلِكَ؟','','А что то?'],why:`${A('وَ')} в начале — «а…», продолжаем разговор. Пишется слитно.`},
+  {a:['فَلَّاحٌ','','земледелец'],b:['فَلَاحٌ','','успех'],why:`Одна шадда — и другое слово. Шадда удваивает букву: фал-ля̄х.`}],
+ p1:[{t:'listen',word:'لَبَنٌ',emo:1,opts:['🥛','💧','🍯'],right:'🥛',why:`${A('لَبَنٌ')} — молоко.`},
+  {t:'listen',word:'عَسَلٌ',opts:['عَسَلٌ','سُكَّرٌ','جَمَلٌ'],why:`${A('عَسَلٌ')} — мёд, ${A('سُكَّرٌ')} — сахар.`},
+  {t:'listen',word:'غُرَابٌ',opts:['غُرَابٌ','كِتَابٌ','بَابٌ'],why:`${A('غُرَابٌ')} — ворон.`},
+  {t:'pick',h:'Узнайте',pic:'💧',hint:'Что на картинке?',opts:['مَاءٌ','لَبَنٌ','عَسَلٌ'],right:'مَاءٌ',why:`💧 — ${A('مَاءٌ')}.`,w:'مَاءٌ'},
+  {t:'pick',h:'Где правильно?',opts:['وَذَٰلِكَ قِطٌّ','وَ ذَٰلِكَ قِطٌّ'],right:'وَذَٰلِكَ قِطٌّ',why:`${A('وَ')} пишется слитно.`,w:'قِطٌّ'},
+  {t:'pick',h:'Близко или далеко?',hint:'Инженер стоит <b>далеко</b>, у здания.',opts:['ذَٰلِكَ مُهَنْدِسٌ','هَٰذَا مُهَنْدِسٌ'],right:'ذَٰلِكَ مُهَنْدِسٌ',why:`Далеко — ${A(Z)}.`,w:'مُهَنْدِسٌ'}],
+ p2:[{t:'build',h:'Соберите «Это мёд, а то — молоко»',tiles:['هَٰذَا','عَسَلٌ','وَذَٰلِكَ','لَبَنٌ'],right:'هَٰذَا عَسَلٌ وَذَٰلِكَ لَبَنٌ',why:`Сначала близкое с ${A(H)}, потом ${A('وَذَٰلِكَ')} + далёкое.`,w:'عَسَلٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«А кто то?»</b> (о земледельце вдали)',opts:['وَمَنْ ذَٰلِكَ؟','وَمَا ذَٰلِكَ؟','مَنْ هَٰذَا؟'],right:'وَمَنْ ذَٰلِكَ؟',why:`«А» — ${A('وَ')}, «кто» — ${A('مَنْ')}, «то» — ${A(Z)}.`,w:'فَلَّاحٌ'},
+  {t:'pick',h:'Что или кто?',hint:'Спрашиваем о <b>коте</b>.',opts:['مَا هَٰذَا؟','مَنْ هَٰذَا؟'],right:'مَا هَٰذَا؟',why:`Кот — животное: ${A('مَا')} (помните урок 1.2?).`,w:'قِطٌّ'},
+  {t:'pick',h:'Ответьте',pic:'🍯',hint:A('أَهَٰذَا سُكَّرٌ؟','mid'),opts:['لَا، هَٰذَا عَسَلٌ','نَعَمْ، هَٰذَا سُكَّرٌ','لَا، ذَٰلِكَ سُكَّرٌ'],right:'لَا، هَٰذَا عَسَلٌ',why:`Это мёд: ${A('لَا')} + ${A('هَٰذَا عَسَلٌ')}.`,w:'سُكَّرٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«Это вода, а то — молоко»</b>',opts:['هَٰذَا مَاءٌ وَذَٰلِكَ لَبَنٌ','ذَٰلِكَ مَاءٌ وَهَٰذَا لَبَنٌ','هَٰذَا لَبَنٌ وَذَٰلِكَ مَاءٌ'],right:'هَٰذَا مَاءٌ وَذَٰلِكَ لَبَنٌ',why:`«Это» — ${A(H)}, «то» — ${A(Z)}, «а» — ${A('وَ')}.`,w:'مَاءٌ'},
+  {t:'build',h:'Ответьте о вороне вдали (одно слово лишнее)',hint:A('مَا ذَٰلِكَ؟','mid'),tiles:['ذَٰلِكَ','غُرَابٌ','مَنْ'],right:'ذَٰلِكَ غُرَابٌ',why:`Спросили с ${A(Z)} — отвечаем ${A('ذَٰلِكَ غُرَابٌ')}.`,w:'غُرَابٌ'}],
+ family:{intro:`Семья слова ${A('فَلَّاحٌ')} «земледелец». Вы слышите её пять раз в день — в азане.`,
+  groups:[{r:'ف ل ح',m:'общий смысл: «возделывать, преуспевать»',w:[['فَلَحَ','он вспахал землю'],['فَلَّاحٌ','земледелец — тот, кто постоянно пашет'],['فَلَاحٌ','успех, спасение'],['أَفْلَحَ','он преуспел']]}],
+  note:`В азане: ${A('حَيَّ عَلَى الْفَلَاحِ','mid')} — «спешите к успеху». А в Коране: ${A('قَدْ أَفْلَحَ الْمُؤْمِنُونَ','mid')} — верующие преуспели (23:1). Земледелец трудится и получает урожай — так и успех приходит через труд.`,
+  sci:`${A('فَلَّاحٌ')} — мерка ${A('فَعَّالٌ')} «фа‘‘аль»: тот, кто делает что-то <b>постоянно</b>, как профессия. ${A('أَفْلَحَ')} — глагол с ${A('أَ')} в начале, такие разберём в томе 2.`,
+  checks:[{t:'pick',h:'Кто из этой семьи?',opts:['فَلَاحٌ','قَلَمٌ','لَبَنٌ'],right:'فَلَاحٌ',why:`Те же буквы ${A('ف ل ح')}.`},
+   {t:'pick',ru:1,h:'Что значит?',hint:A('حَيَّ عَلَى الْفَلَاحِ','mid'),opts:['спешите к успеху','спешите к земледельцу','спешите к молитве'],right:'спешите к успеху',why:`${A('الْفَلَاحِ')} — успех, без шадды. «К молитве» — это ${A('حَيَّ عَلَى الصَّلَاةِ')}.`},
+   {t:'pick',ru:1,h:'Чем отличаются?',hint:`${A('فَلَّاحٌ','mid')} и ${A('فَلَاحٌ','mid')}`,opts:['шаддой: земледелец и успех','ничем','огласовкой в конце'],right:'шаддой: земледелец и успех',why:`Шадда над ${A('ل')} меняет слово.`}]},
+ dialog:{lines:[['مَا هَٰذَا؟','🥛','Что это?'],['هَٰذَا لَبَنٌ.','','Это молоко.'],['وَمَا ذَٰلِكَ؟','🍯','А что то?'],['ذَٰلِكَ عَسَلٌ.','','То — мёд.'],['أَهَٰذَا مَاءٌ؟','💧','Это вода?'],['نَعَمْ، هَٰذَا مَاءٌ.','','Да, это вода.'],['وَمَنْ ذَٰلِكَ؟','','А кто то? (о человеке вдали)'],['ذَٰلِكَ مُهَنْدِسٌ.','','То — инженер.']],
+  turns:[{t:'pick',h:'А спрашивает',pic:'🍯',hint:A('أَذَٰلِكَ لَبَنٌ؟','mid'),opts:['لَا، ذَٰلِكَ عَسَلٌ','نَعَمْ، ذَٰلِكَ لَبَنٌ','لَا، هَٰذَا لَبَنٌ'],right:'لَا، ذَٰلِكَ عَسَلٌ',why:`Вдали мёд: ${A('لَا، ذَٰلِكَ عَسَلٌ')}.`,w:'عَسَلٌ'},
+   {t:'pick',h:'А спрашивает о земледельце вдали',hint:A('وَمَنْ ذَٰلِكَ؟','mid'),opts:['ذَٰلِكَ فَلَّاحٌ','ذَٰلِكَ فَلَاحٌ','هَٰذَا فَلَّاحٌ'],right:'ذَٰلِكَ فَلَّاحٌ',why:`Земледелец — с шаддой: ${A('فَلَّاحٌ')}.`,w:'فَلَّاحٌ'},
+   {t:'pick',h:'А спрашивает',pic:'💧',hint:A('مَا هَٰذَا؟','mid'),opts:['هَٰذَا مَاءٌ','نَعَمْ، هَٰذَا مَاءٌ','وَذَٰلِكَ مَاءٌ'],right:'هَٰذَا مَاءٌ',why:`На ${A('مَا')} — без «да».`,w:'مَاءٌ'}],
+  own:`За ужином назовите по-арабски, что на столе: близкое — с ${A(H)}, дальнее — с ${A(Z)}, и соедините через ${A('وَ')}: ${A('هَٰذَا مَاءٌ وَذَٰلِكَ لَبَنٌ','mid')}`},
+ says:[['مَاءٌ','💧','вода'],['لَبَنٌ','🥛','молоко'],['عَسَلٌ','🍯','мёд'],['فَلَّاحٌ','','земледелец']],
+ own:[['<div class="nf"><div class="pic">🥛</div><div class="pic">🍯</div></div><p class="hint">молоко рядом, мёд подальше</p>','مَا هَٰذَا وَمَا ذَٰلِكَ؟','هَٰذَا لَبَنٌ وَذَٰلِكَ عَسَلٌ','عَسَلٌ'],['<p class="hint">о человеке вдали: <b>инженер</b></p>','مَنْ ذَٰلِكَ؟','ذَٰلِكَ مُهَنْدِسٌ','مُهَنْدِسٌ']],
+ ayah:{ar:'أَنْهَارٌ مِّن مَّاءٍ … وَأَنْهَارٌ مِّن لَّبَنٍ … وَأَنْهَارٌ مِّنْ عَسَلٍ مُّصَفًّى',wbw:[['أَنْهَارٌ','реки'],['مِّن مَّاءٍ','из воды','bk'],['وَأَنْهَارٌ','и реки'],['مِّن لَّبَنٍ','из молока','bk'],['مِّنْ عَسَلٍ','из мёда','bk'],['مُّصَفًّى','очищенного']],
+  tr:'…реки из воды, которая не застаивается, реки из молока, вкус которого не изменяется, … и реки из очищенного меда',ref:'«Мухаммад», 47:15 (фрагмент)',link:'47:15',note:`Три слова этого урока в одном аяте: ${A('مَاءٌ')}, ${A('لَبَنٌ')}, ${A('عَسَلٌ')} — реки Рая. Окончание здесь ${A('ـٍ')} (-ин), потому что перед словами стоит ${A('مِنْ')} «из»: это тема урока 4.`},
+ ayah2:{ar:'وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ',wbw:[['وَ','и','bm'],['جَعَلْنَا','Мы сотворили'],['مِنَ الْمَاءِ','из воды','bk'],['كُلَّ شَيْءٍ','всякую вещь'],['حَيٍّ','живую']],
+  tr:'…и сотворили все живое из воды',ref:'«Аль-Анбийа», 21:30 (фрагмент)',link:'21:30',note:`${A('وَ')} в начале — «и», слитно со словом. А ${A('مَاءٌ')} здесь с ${A('الْ')}: ${A('الْمَاءِ')}. С ${A('الْ')} и начнём следующий урок.`},
+ next:`Урок 2 пройден. Дальше: урок 3 — ${A('الْ')}: «тот самый».`},
+
+/* ---------- 3.1 الْ ---------- */
+{id:'3-1',lesson:3,num:'3.1',min:25,title:`<span class="ar">الْ</span>: «тот самый»`,sub:`${A('بَيْتٌ')} → ${A('الْبَيْتُ')}`,
+ words:[['خُبْزٌ','хлеб','🍞'],['جَنَّةٌ','сад; Рай',''],['أَبٌ','отец',''],['أَخٌ','брат',''],['عَيْنٌ','глаз; источник','']],
+ sample:{lead:'Одно и то же слово — без الْ и с الْ. Посмотрите, что исчезает в конце.',tr:'«какой-то дом» → «тот самый дом»; «какая-то книга» → «та самая книга»',
+  html:`<p class="c">${A('بَيْتٌ','mid')} <span class="arr">→</span> ${A('الْبَيْتُ','m mid')}</p><p class="c">${A('كِتَابٌ','mid')} <span class="arr">→</span> ${A('الْكِتَابُ','m mid')}</p><p class="c">${A('قَمَرٌ','mid')} <span class="arr">→</span> ${A('الْقَمَرُ','m mid')}</p><div class="lab"><span>какой-то, любой</span><span class="m">тот самый, известный</span></div><div class="note" style="text-align:center;margin-top:8px">Озвучку слов с الْ запишет чтец.</div>`},
+ rule:`<p class="rl">${A('الْ','m mid')} делает слово <b>определённым</b>: «тот самый, о котором речь». ${A('بَيْتٌ')} — «какой-то дом», ${A('الْبَيْتُ')} — «тот самый дом».</p><p class="rl">С ${A('الْ')} <b>танвин уходит</b>: вместо двух огласовок ${A('ـٌ','k mid')} остаётся одна ${A('ـُ','k mid')}. «Байт<b>ун</b>» → «аль-байт<b>у</b>».</p><p class="rl" style="margin:0">В русском такого слова нет — смысл передаём словами «этот», «тот самый» или порядком слов.</p>`,
+ mistake:`${A('الْبَيْتٌ','x mid')} → ${A('الْبَيْتُ','mid')}<div class="note">${A('الْ')} и танвин вместе не бывают: либо одно, либо другое.</div>`,
+ pairs:[{a:['خُبْزٌ','🍞','какой-то хлеб'],b:['الْخُبْزُ','🍞','тот самый хлеб'],why:`Добавили ${A('الْ')} — танвин ${A('ـٌ')} сменился на ${A('ـُ')}.`},
+  {a:['جَنَّةٌ','','какой-то сад'],b:['الْجَنَّةُ','','Рай (тот самый, известный всем)'],why:`С ${A('الْ')} слово указывает на известное: ${A('الْجَنَّةُ')} в Коране — Рай.`},
+  {a:['هَٰذَا كِتَابٌ','📖','Это книга.'],b:['ذَٰلِكَ الْكِتَابُ','📖','То (самое) Писание.'],why:`Помните аяты? 6:155 — ${A('كِتَابٌ')} без ${A('الْ')}, 2:2 — ${A('الْكِتَابُ')} с ${A('الْ')}.`}],
+ p1:[{t:'pick',h:'Найдите слово с الْ',opts:['الْقَلَمُ','قَلَمٌ','بَابٌ'],right:'الْقَلَمُ',why:`${A('الْ')} в начале и одна огласовка в конце.`,w:'قَلَمٌ'},
+  {t:'pick',h:'Узнайте',pic:'🍞',hint:'Что на картинке?',opts:['خُبْزٌ','جَنَّةٌ','عَيْنٌ'],right:'خُبْزٌ',why:`🍞 — ${A('خُبْزٌ')}.`,w:'خُبْزٌ'},
+  {t:'pick',h:'Послушайте и добавьте الْ',hint:`<div class="row">${sayBtn('قَمَرٌ','▶ Слушать','pri')}</div>`,opts:['الْقَمَرُ','الْقَلَمُ','الْبَحْرُ'],right:'الْقَمَرُ',why:`Звучало ${A('قَمَرٌ')} — луна. С ${A('الْ')}: ${A('الْقَمَرُ')}.`,w:'قَمَرٌ'},
+  {t:'pick',h:'Где правильно?',hint:'Какая запись правильная?',opts:['الْبَيْتُ','الْبَيْتٌ'],right:'الْبَيْتُ',why:`С ${A('الْ')} танвина нет: одна огласовка ${A('ـُ')}.`,w:'بَيْتٌ'},
+  {t:'pick',ru:1,h:'Сколько огласовок в конце?',hint:A('الْكِتَابُ','mid'),opts:['одна ـُ','две ـٌ (танвин)'],right:'одна ـُ',why:`Слово с ${A('الْ')} — одна огласовка.`},
+  {t:'pick',ru:1,h:'Какой смысл?',hint:A('أَخٌ','mid'),opts:['какой-то брат','тот самый брат'],right:'какой-то брат',why:`Танвин, без ${A('الْ')} — неопределённое: «какой-то брат».`,w:'أَخٌ'}],
+ p2:[{t:'pick',h:'Добавьте الْ',hint:A('وَلَدٌ','mid'),opts:['الْوَلَدُ','الْوَلَدٌ','وَلَدُ'],right:'الْوَلَدُ',why:`${A('الْ')} + одна огласовка: ${A('الْوَلَدُ')}.`,w:'وَلَدٌ'},
+  {t:'pick',h:'Уберите الْ',hint:A('الْمَسْجِدُ','mid'),opts:['مَسْجِدٌ','مَسْجِدُ','مَسْجِدًا'],right:'مَسْجِدٌ',why:`Без ${A('الْ')} возвращается танвин: ${A('مَسْجِدٌ')}.`,w:'مَسْجِدٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«тот самый отец»</b> (о котором уже говорили)',opts:['الْأَبُ','أَبٌ','الْأَبٌ'],right:'الْأَبُ',why:`Определённый — ${A('الْ')} и одна огласовка.`,w:'أَبٌ'},
+  {t:'pick',ru:1,h:'Что значит?',hint:A('الْجَنَّةُ','mid'),opts:['Рай — тот самый, известный','какой-то сад','сады'],right:'Рай — тот самый, известный',why:`${A('الْ')} указывает на известное всем: Рай.`,w:'جَنَّةٌ'},
+  {t:'build',h:'Соберите «Это хлеб» (одно слово лишнее)',pic:'🍞',tiles:['هَٰذَا','خُبْزٌ','الْخُبْزُ'],right:'هَٰذَا خُبْزٌ',why:`После ${A(H)} в значении «это —» слово остаётся с танвином: ${A('هَٰذَا خُبْزٌ')}. Сочетание ${A('هَٰذَا الْخُبْزُ')} значит «этот хлеб» — это тема урока 7.`,w:'خُبْزٌ'},
+  {t:'pick',h:'Найдите в Фатихе слово с الْ',hint:`${A('الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','mid')}`,opts:['الْعَالَمِينَ','رَبِّ','لِلَّهِ'],right:'الْعَالَمِينَ',why:`${A('الْ')} есть в ${A('الْحَمْدُ')} и ${A('الْعَالَمِينَ')}.`}],
+ family:{intro:`Семья слова ${A('جَنَّةٌ')}. Её общий смысл неожиданный — «скрывать».`,
+  groups:[{r:'ج ن ن',m:'общий смысл: «скрывать, покрывать»',w:[['جَنَّةٌ','сад — землю скрывают деревья; Рай — скрыт от глаз'],['جِنٌّ','джинны — скрытые от людей'],['مَجْنُونٌ','безумный — тот, чей разум скрыт'],['جَنِينٌ','зародыш — скрытый в утробе']]}],
+  note:`Одна семья букв — и Рай, и джинны, и зародыш. Всё это «скрытое». Знаете смысл корня — и незнакомое слово становится понятным.`,
+  sci:`${A('مَجْنُونٌ')} — мерка ${A('مَفْعُولٌ')} «маф‘уль»: тот, <b>с кем</b> что-то сделали (у кого разум покрыт). Эту мерку разберём с глаголами.`,
+  checks:[{t:'pick',h:`Кто из семьи ${A('جَنَّةٌ')}?`,opts:['جِنٌّ','جَبَلٌ','جَمَلٌ'],right:'جِنٌّ',why:`${A('جِنٌّ')} — те же буквы ${A('ج ن ن')}. В ${A('جَبَلٌ')} и ${A('جَمَلٌ')} только первая буква совпадает.`},
+   {t:'pick',ru:1,h:'Общий смысл семьи',opts:['скрывать','летать','расти'],right:'скрывать',why:`Сад скрывает землю, джинны скрыты от глаз.`},
+   {t:'pick',h:'Добавьте الْ',hint:A('جَنَّةٌ','mid'),opts:['الْجَنَّةُ','الْجَنَّةٌ','جَنَّةُ'],right:'الْجَنَّةُ',why:`${A('الْ')} + одна огласовка.`}]},
+ dialog:{lines:[['مَا هَٰذَا؟','🍞','Что это?'],['هَٰذَا خُبْزٌ.','','Это хлеб.'],['مَنْ هَٰذَا؟','','Кто это? (о мужчине)'],['هَٰذَا أَخٌ.','','Это брат.'],['وَمَنْ ذَٰلِكَ؟','','А кто то?'],['ذَٰلِكَ أَبٌ.','','То — отец.']],
+  turns:[{t:'pick',h:'А говорит о книге, которую вы оба знаете. Как её назвать?',opts:['الْكِتَابُ','كِتَابٌ'],right:'الْكِتَابُ',why:`Известная обоим — определённая: ${A('الْكِتَابُ')}.`,w:'كِتَابٌ'},
+   {t:'pick',h:'А спрашивает',pic:'🍞',hint:A('مَا هَٰذَا؟','mid'),opts:['هَٰذَا خُبْزٌ','هَٰذَا الْخُبْزٌ','هَٰذَا خُبْزُ'],right:'هَٰذَا خُبْزٌ',why:`Ответ «это — хлеб»: с танвином, без ${A('الْ')}.`,w:'خُبْزٌ'},
+   {t:'pick',h:'А спрашивает об отце вдали',hint:A('مَنْ ذَٰلِكَ؟','mid'),opts:['ذَٰلِكَ أَبٌ','ذَٰلِكَ أَخٌ','هَٰذَا أَبٌ'],right:'ذَٰلِكَ أَبٌ',why:`Отец — ${A('أَبٌ')}, далеко — ${A(Z)}.`,w:'أَبٌ'}],
+  own:`Откройте Фатиху и найдите все слова с ${A('الْ')}. Их девять! Подсказка: начните с ${A('الْحَمْدُ')}. В некоторых ${A('ل')} не читается — почему, узнаем в следующем мини-уроке.`},
+ says:[['خُبْزٌ','🍞','хлеб'],['الْخُبْزُ','🍞','тот самый хлеб'],['الْكِتَابُ','📖','та самая книга'],['الْقَمَرُ','','та самая луна']],
+ own:[['<div class="pic">📖</div><p class="hint">книга, о которой уже говорили</p>','كِتَابٌ → ?','الْكِتَابُ',''],['<div class="pic">🍞</div><p class="hint">какой-то хлеб</p>','الْخُبْزُ → ?','خُبْزٌ','']],
+ ayah:{ar:'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',wbw:[['الْحَمْدُ','хвала','bm'],['لِلَّهِ','Аллаху'],['رَبِّ','Господу'],['الْعَالَمِينَ','миров','bm']],
+  tr:'Хвала Аллаху, Господу миров',ref:'«Аль-Фатиха», 1:2',link:'1:2',note:`Вы читаете этот аят в каждом ракаате. Два слова с ${A('الْ')}: ${A('الْحَمْدُ')} — вся хвала, хвала вообще, и ${A('الْعَالَمِينَ')} — все миры.`},
+ ayah2:{ar:'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ',wbw:[['ذَٰلِكَ','это'],['الْكِتَابُ','Писание','bm'],['لَا رَيْبَ','нет сомнения'],['فِيهِ','в нём']],
+  tr:'Это Писание, в котором нет сомнения',ref:'«Аль-Бакара», 2:2 (фрагмент)',link:'2:2',note:`Сравните с аятом из урока 1.1: ${A('وَهَٰذَا كِتَابٌ')} (6:155) — без ${A('الْ')}, с танвином. Здесь ${A('الْكِتَابُ')} — Писание, известное всем.`},
+ next:`Дальше: мини-урок 3.2 — солнечные и лунные буквы: почему в ${A('الشَّمْسُ')} не слышно ${A('ل')}.`},
+/* ---------- 3.2 солнечные и лунные буквы ---------- */
+{id:'3-2',lesson:3,num:'3.2',min:25,title:`Солнечные и лунные буквы`,sub:`${A('الشَّمْسُ')} и ${A('الْقَمَرُ')}`,
+ words:[['شَمْسٌ','солнце','☀️'],['دَفْتَرٌ','тетрадь','📓'],['تُفَّاحَةٌ','яблоко','🍎'],['زَهْرَةٌ','цветок','🌸'],['صَابُونٌ','мыло','🧼'],['ذَهَبٌ','золото','🪙'],['سَمَكٌ','рыба',''],['رَسُولٌ','посланник',''],['ضَيْفٌ','гость','']],
+ sample:{lead:'Два слова с الْ. Пишется одинаково — а читается по-разному. Прочитайте вслух и сравните.',tr:'«аль-камару» — «луна»; «аш-шамсу» — «солнце». В первом слове ل звучит, во втором — нет.',
+  html:`<div class="nf"><div><div class="pic">🌙</div>${A('الْقَمَرُ','mid')}<div class="note">«а<b>ль</b>-камару»<br>ل звучит</div></div><div><div class="pic">☀️</div>${A('الشَّمْسُ','mid')}<div class="note">«а<b>ш-ш</b>амсу»<br>ل не звучит</div></div></div><div class="note" style="text-align:center;margin-top:8px">Озвучку слов с الْ запишет чтец.</div>`},
+ rule:`<p class="rl">После ${A('الْ')} буквы делятся на две группы, по 14 в каждой.</p><p class="rl"><b>Лунные</b> — ${A('ل')} звучит и над ней сукун: ${A('الْقَمَرُ','mid')} «аль-камару».</p><p class="rl"><b>Солнечные</b> — ${A('ل')} пишем, но <b>не читаем</b>, а следующая буква удваивается (шадда): ${A('الشَّمْسُ','mid')} «аш-шамсу».</p><p class="c">${A('ت ث د ذ ر ز س ش ص ض ط ظ ل ن','m mid')}</p><p class="note" style="text-align:center;margin:0">солнечные буквы</p>`,
+ mistake:`«ал-шамсу» ✗ → «аш-шамсу» ✓<div class="note">Перед солнечной буквой ${A('ل')} не произносим.</div><div style="margin-top:8px">${A('الشْمْسُ','x mid')} → ${A('الشَّمْسُ','mid')}</div><div class="note">Над солнечной буквой — шадда, над ${A('ل')} — ничего.</div>`,
+ pairs:[{a:['الْقَمَرُ','🌙','аль-камару'],b:['الشَّمْسُ','☀️','аш-шамсу'],why:`${A('ق')} — лунная: ${A('ل')} звучит. ${A('ش')} — солнечная: ${A('ل')} молчит, ${A('ش')} удваивается.`},
+  {a:['الْكِتَابُ','📖','аль-китаабу'],b:['الدَّفْتَرُ','📓','ад-дафтару'],why:`${A('ك')} — лунная, ${A('د')} — солнечная. Пишем одинаково ${A('الْ')}, читаем по-разному.`},
+  {a:['الْوَلَدُ','','аль-валяду'],b:['الرَّسُولُ','','ар-расуулу'],why:`Посмотрите на знаки: над ${A('ل')} сукун — читаем; над следующей буквой шадда — ${A('ل')} не читаем.`}],
+ p1:[{t:'pick',h:'Узнайте',pic:'☀️',hint:'Что на картинке?',opts:['شَمْسٌ','قَمَرٌ','نَجْمٌ'],right:'شَمْسٌ',why:`☀️ — ${A('شَمْسٌ')}, солнце.`,w:'شَمْسٌ'},
+  {t:'pick',h:'Узнайте',pic:'📓',hint:'Что на картинке?',opts:['دَفْتَرٌ','كِتَابٌ','قَلَمٌ'],right:'دَفْتَرٌ',why:`📓 — ${A('دَفْتَرٌ')}, тетрадь.`,w:'دَفْتَرٌ'},
+  {t:'pick',ru:1,h:'Солнечная или лунная?',hint:A('الْبَيْتُ','mid'),opts:['лунная — «аль-байту»','солнечная — «аб-байту»'],right:'лунная — «аль-байту»',why:`${A('ب')} — лунная: над ${A('ل')} сукун, ${A('ل')} звучит.`,w:'بَيْتٌ'},
+  {t:'pick',ru:1,h:'Солнечная или лунная?',hint:A('الصَّابُونُ','mid'),opts:['солнечная — «ас-саабуну»','лунная — «аль-саабуну»'],right:'солнечная — «ас-саабуну»',why:`${A('ص')} — солнечная: шадда над ней, ${A('ل')} не читаем.`,w:'صَابُونٌ'},
+  {t:'pick',ru:1,h:'Как читается?',hint:A('الذَّهَبُ','mid'),opts:['аз-захабу','аль-захабу'],right:'аз-захабу',why:`${A('ذ')} — солнечная. Шадда над ней подсказывает: ${A('ل')} молчит.`,w:'ذَهَبٌ'},
+  {t:'pick',h:'Где правильно написано?',opts:['التُّفَّاحَةُ','التْفَّاحَةُ','الْتُفَّاحَةُ'],right:'التُّفَّاحَةُ',why:`${A('ت')} — солнечная: над ${A('ل')} ничего, над ${A('ت')} шадда.`,w:'تُفَّاحَةٌ'}],
+ p2:[{t:'pick',h:'Добавьте الْ',hint:A('شَمْسٌ','mid'),opts:['الشَّمْسُ','الْشَمْسُ','الشَّمْسٌ'],right:'الشَّمْسُ',why:`Солнечная ${A('ش')}: шадда на ней, танвин уходит.`,w:'شَمْسٌ'},
+  {t:'pick',h:'Добавьте الْ',hint:A('قَلَمٌ','mid'),opts:['الْقَلَمُ','القَّلَمُ','الْقَلَمٌ'],right:'الْقَلَمُ',why:`Лунная ${A('ق')}: сукун на ${A('ل')}, одна огласовка в конце.`,w:'قَلَمٌ'},
+  {t:'pick',h:'Где солнечная буква?',opts:['الزَّهْرَةُ','الْجَنَّةُ','الْخُبْزُ'],right:'الزَّهْرَةُ',why:`${A('ز')} — солнечная. ${A('ج')} и ${A('خ')} — лунные.`,w:'زَهْرَةٌ'},
+  {t:'pick',ru:1,h:'Переведите и прочитайте',hint:A('الضَّيْفُ','mid'),opts:['гость — «ад-дайфу»','гость — «аль-дайфу»','рыба — «ас-самаку»'],right:'гость — «ад-дайфу»',why:`${A('ض')} — солнечная, поэтому «ад-дайфу».`,w:'ضَيْفٌ'},
+  {t:'pick',h:'Найдите лунную букву',opts:['الْمَسْجِدُ','السَّمَكُ','النَّجْمُ'],right:'الْمَسْجِدُ',why:`${A('م')} — лунная. ${A('س')} и ${A('ن')} — солнечные.`,w:'سَمَكٌ'},
+  {t:'pick',ru:1,h:'Почему так?',hint:`В Фатихе: ${A('الصِّرَاطَ الْمُسْتَقِيمَ','mid')}`,opts:['ص — солнечная, م — лунная','обе солнечные','обе лунные'],right:'ص — солнечная, م — лунная',why:`«ас-сырааталь-мустакыйм»: в первом слове ${A('ل')} молчит, во втором звучит.`}],
+ family:{intro:`Семья слова ${A('رَسُولٌ')} «посланник» — одно из самых важных слов Корана.`,
+  groups:[{r:'ر س ل',m:'общий смысл: «посылать»',w:[['أَرْسَلَ','он послал'],['رَسُولٌ','посланник — тот, кого послали'],['رِسَالَةٌ','послание, письмо'],['مُرْسَلٌ','посланный']]}],
+  note:`${A('رَسُولُ اللَّهِ','mid')} — «Посланник Аллаха». Прочитайте: «ар-расуулу» — ${A('ر')} солнечная.`,
+  sci:`Лунные буквы легко запомнить фразой ${A('اِبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ')} — в ней собраны все 14 лунных букв. Все остальные — солнечные.`,
+  checks:[{t:'pick',h:`Кто из семьи ${A('رَسُولٌ')}?`,opts:['رِسَالَةٌ','رَأْسٌ','سُوقٌ'],right:'رِسَالَةٌ',why:`Те же буквы ${A('ر س ل')}.`},
+   {t:'pick',ru:1,h:'Как читается?',hint:A('الرَّسُولُ','mid'),opts:['ар-расуулу','аль-расуулу'],right:'ар-расуулу',why:`${A('ر')} — солнечная.`},
+   {t:'pick',ru:1,h:'Догадайтесь',hint:`${A('أَرْسَلَ','mid')} — «он послал». Что такое ${A('رِسَالَةٌ','mid')}?`,opts:['послание','посланник','почта'],right:'послание',why:`То, что посылают, — послание.`}]},
+ dialog:{lines:[['مَا هَٰذَا؟','📓','Что это?'],['هَٰذَا دَفْتَرٌ.','','Это тетрадь.'],['وَمَا ذَٰلِكَ؟','☀️','А что то?'],['ذَٰلِكَ شَمْسٌ.','','То — солнце.'],['مَنْ هَٰذَا؟','','Кто это? (о госте)'],['هَٰذَا ضَيْفٌ.','','Это гость.'],['أَهَٰذَا ذَهَبٌ؟','🪙','Это золото?'],['نَعَمْ، هَٰذَا ذَهَبٌ.','','Да, это золото.']],
+  turns:[{t:'pick',ru:1,h:'Вы читаете вслух слово с الْ',hint:A('السَّمَاءُ','mid'),opts:['ас-самаа-у','аль-самаа-у'],right:'ас-самаа-у',why:`${A('س')} — солнечная.`},
+   {t:'pick',h:'А спрашивает',pic:'🧼',hint:A('مَا هَٰذَا؟','mid'),opts:['هَٰذَا صَابُونٌ','هَٰذَا ذَهَبٌ','هَٰذَا الصَّابُونُ'],right:'هَٰذَا صَابُونٌ',why:`Ответ «это — мыло»: с танвином, как в уроке 3.1.`,w:'صَابُونٌ'},
+   {t:'pick',h:'А спрашивает о посланнике',hint:A('مَنْ ذَٰلِكَ؟','mid'),opts:['ذَٰلِكَ رَسُولٌ','ذَٰلِكَ ضَيْفٌ','مَا ذَٰلِكَ؟'],right:'ذَٰلِكَ رَسُولٌ',why:`Посланник — ${A('رَسُولٌ')}.`,w:'رَسُولٌ'}],
+  own:`Откройте Фатиху и разделите все слова с ${A('الْ')} на две группы: где ${A('ل')} читается и где нет. Подсказка: в ${A('الرَّحْمَٰنِ')} — не читается.`},
+ says:[['الْقَمَرُ','🌙','аль-камару — луна'],['الشَّمْسُ','☀️','аш-шамсу — солнце'],['الْكِتَابُ','📖','аль-китаабу'],['الدَّفْتَرُ','📓','ад-дафтару']],
+ own:[['<div class="pic">☀️</div><p class="hint">прочитайте вслух</p>','الشَّمْسُ','«аш-шамсу» — ل не читаем',''],['<div class="pic">🌙</div><p class="hint">прочитайте вслух</p>','الْقَمَرُ','«аль-камару» — ل читаем','']],
+ ayah:{ar:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',wbw:[['اهْدِنَا','веди нас'],['الصِّرَاطَ','путём · солнечная ص','bk'],['الْمُسْتَقِيمَ','прямым · лунная م','bm']],
+  tr:'Веди нас прямым путем',ref:'«Аль-Фатиха», 1:6',link:'1:6',note:`Солнечная и лунная буквы — рядом в одном аяте, который вы читаете в каждом ракаате: «ас-сырата» — ${A('ل')} молчит, «аль-мустакыйм» — ${A('ل')} звучит.`},
+ ayah2:{ar:'وَالشَّمْسِ وَضُحَاهَا',wbw:[['وَ','клянусь'],['الشَّمْسِ','солнцем','bk'],['وَضُحَاهَا','и его утренним сиянием']],
+  tr:'Клянусь солнцем и его утренним сиянием!',ref:'«Аш-Шамс», 91:1',link:'91:1',note:`Сура так и называется — «Солнце». Читаем «ваш-шамси»: ${A('ش')} — солнечная, ${A('ل')} молчит.`},
+ next:`Дальше: мини-урок 3.3 — ${A('الْقَلَمُ مَكْسُورٌ')}: «ручка сломана».`},
+
+/* ---------- 3.3 الْقَلَمُ مَكْسُورٌ ---------- */
+{id:'3-3',lesson:3,num:'3.3',min:25,title:`<span class="ar">الْقَلَمُ مَكْسُورٌ</span>: «Ручка сломана»`,sub:'какой предмет: большой, новый, холодный',
+ words:[['كَبِيرٌ','большой',''],['صَغِيرٌ','маленький',''],['جَدِيدٌ','новый',''],['قَدِيمٌ','старый',''],['مَكْسُورٌ','сломанный',''],['مَفْتُوحٌ','открытый',''],['بَارِدٌ','холодный',''],['حَارٌّ','горячий',''],['جَالِسٌ','сидящий',''],['وَاقِفٌ','стоящий','']],
+ sample:{lead:'Помните «هَٰذَا قَلَمٌ — это ручка»? Теперь скажем, какая она.',tr:'«Ручка сломана». «Дверь открыта».',
+  html:`<div class="pic">✏️</div><div class="big"><span class="ar k">مَكْسُورٌ</span> <span class="ar m">الْقَلَمُ</span></div><div class="lab"><span class="k">какой? — с танвином</span><span class="m">о чём речь — с الْ</span></div><hr class="hr"><div class="pic">🚪</div><p class="c">${A('الْبَابُ مَفْتُوحٌ','mid')}</p>`},
+ rule:`<p class="rl">Хотим сказать, <b>какой</b> предмет: сначала сам предмет <b>с</b> ${A('الْ','m')}, потом признак <b>с танвином</b>.</p><p class="c">${A('الْقَلَمُ','m mid')} + ${A('مَكْسُورٌ','k mid')} = «ручка сломана»</p><p class="rl" style="margin:0">Слово «есть/является» снова не нужно. Это то же именное предложение, что ${A('هَٰذَا قَلَمٌ')}: мубтада + хабар.</p>`,
+ mistake:`${A('الْقَلَمُ الْمَكْسُورُ','x mid')} — это не предложение, а «сломанная ручка…»<div class="note">Чтобы сказать «ручка <b>сломана</b>», признак — без ${A('الْ')}: ${A('الْقَلَمُ مَكْسُورٌ')}.</div>`,
+ pairs:[{a:['الْبَيْتُ كَبِيرٌ','🏠','Дом большой.'],b:['الْبَيْتُ صَغِيرٌ','🏠','Дом маленький.'],why:`Меняется только признак. ${A('كَبِيرٌ')} ↔ ${A('صَغِيرٌ')}.`},
+  {a:['الْمَاءُ بَارِدٌ','💧','Вода холодная.'],b:['الْمَاءُ حَارٌّ','💧','Вода горячая.'],why:`${A('بَارِدٌ')} ↔ ${A('حَارٌّ')}.`},
+  {a:['هَٰذَا كِتَابٌ','📖','Это книга.'],b:['الْكِتَابُ جَدِيدٌ','📖','Книга новая.'],why:`Слева — что это, справа — какое оно. В обоих: первое слово известное, второе с танвином.`}],
+ p1:[{t:'pick',ru:1,h:'Что значит?',hint:A('الْبَابُ مَفْتُوحٌ','mid'),opts:['Дверь открыта.','Открытая дверь.','Это дверь.'],right:'Дверь открыта.',why:`${A('الْبَابُ')} — о чём речь, ${A('مَفْتُوحٌ')} — какая. Это предложение.`,w:'مَفْتُوحٌ'},
+  {t:'pick',h:'Противоположное слово',hint:A('كَبِيرٌ','mid'),opts:['صَغِيرٌ','جَدِيدٌ','بَارِدٌ'],right:'صَغِيرٌ',why:`Большой ↔ маленький.`,w:'صَغِيرٌ'},
+  {t:'pick',h:'Противоположное слово',hint:A('جَدِيدٌ','mid'),opts:['قَدِيمٌ','كَبِيرٌ','حَارٌّ'],right:'قَدِيمٌ',why:`Новый ↔ старый.`,w:'قَدِيمٌ'},
+  {t:'pick',h:'Где предложение «Учитель сидит»?',opts:['الْمُدَرِّسُ جَالِسٌ','الْمُدَرِّسُ الْجَالِسُ','مُدَرِّسٌ جَالِسٌ'],right:'الْمُدَرِّسُ جَالِسٌ',why:`Предмет с ${A('الْ')}, признак с танвином.`,w:'جَالِسٌ'},
+  {t:'pick',h:'Где правильно?',hint:'Хотим сказать «Вода холодная».',opts:['الْمَاءُ بَارِدٌ','الْمَاءُ الْبَارِدُ'],right:'الْمَاءُ بَارِدٌ',why:`С ${A('الْ')} у признака получится «холодная вода…», а не предложение.`,w:'بَارِدٌ'},
+  {t:'pick',ru:1,h:'Что значит?',hint:A('الطَّالِبُ وَاقِفٌ','mid'),opts:['Ученик стоит.','Ученик сидит.','Учитель стоит.'],right:'Ученик стоит.',why:`${A('وَاقِفٌ')} — стоящий. Заметили «ат-таалибу»? ${A('ط')} — солнечная.`,w:'وَاقِفٌ'}],
+ p2:[{t:'build',h:'Соберите «Ручка сломана» ✏️ (одно слово лишнее)',tiles:['الْقَلَمُ','مَكْسُورٌ','الْمَكْسُورُ'],right:'الْقَلَمُ مَكْسُورٌ',why:`Признак без ${A('الْ')}.`,w:'مَكْسُورٌ'},
+  {t:'build',h:'Соберите «Дом старый» 🏠 (одно слово лишнее)',tiles:['الْبَيْتُ','قَدِيمٌ','بَيْتٌ'],right:'الْبَيْتُ قَدِيمٌ',why:`О чём речь — ${A('الْبَيْتُ')} с ${A('الْ')}.`,w:'قَدِيمٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«Молоко горячее»</b> 🥛',opts:['اللَّبَنُ حَارٌّ','اللَّبَنُ بَارِدٌ','لَبَنٌ حَارٌّ'],right:'اللَّبَنُ حَارٌّ',why:`«ал-лабану» — ${A('ل')} тоже солнечная, поэтому шадда: ${A('اللَّبَنُ')}.`,w:'حَارٌّ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«Мечеть большая»</b> 🕌',opts:['الْمَسْجِدُ كَبِيرٌ','الْمَسْجِدُ الْكَبِيرُ','هَٰذَا مَسْجِدٌ كَبِيرٌ'],right:'الْمَسْجِدُ كَبِيرٌ',why:`Предмет с ${A('الْ')} + признак с танвином.`,w:'كَبِيرٌ'},
+  {t:'pick',h:'Опишите картинку',pic:'🚪',hint:'Дверь открыта.',opts:['الْبَابُ مَفْتُوحٌ','الْبَابُ مَكْسُورٌ','الْبَيْتُ مَفْتُوحٌ'],right:'الْبَابُ مَفْتُوحٌ',why:`Дверь — ${A('الْبَابُ')}, открыта — ${A('مَفْتُوحٌ')}.`,w:'مَفْتُوحٌ'},
+  {t:'build',h:'Соберите «Книга новая, а тетрадь старая»',tiles:['الْكِتَابُ','جَدِيدٌ','وَالدَّفْتَرُ','قَدِيمٌ'],right:'الْكِتَابُ جَدِيدٌ وَالدَّفْتَرُ قَدِيمٌ',why:`Два предложения через ${A('وَ')}. ${A('الدَّفْتَرُ')} — солнечная ${A('د')}.`,w:'جَدِيدٌ'}],
+ family:{intro:`Вы уже знаете много семей слов. Теперь — первые две <b>мерки</b>: одинаковые «формы», в которые встают буквы любой семьи. Одна отвечает «кто делает?», другая — «что с ним сделали?».`,
+  groups:[{r:'فَاعِلٌ',m:'мерка «фа‘иль»: тот, кто делает',w:[['كَاتِبٌ','пишущий'],['سَاجِدٌ','совершающий поклон'],['طَالِبٌ','ученик — ищущий знание'],['جَالِسٌ','сидящий']]},{r:'مَفْعُولٌ',m:'мерка «маф‘уль»: то, с чем сделали действие',w:[['فَتَحَ','он открыл'],['مَفْتُوحٌ','открытый — то, что открыли'],['كَتَبَ','он написал'],['مَكْتُوبٌ','написанный — то, что написали']]}],
+  note:`Одна семья — две мерки: ${A('كَاتِبٌ')} — тот, кто пишет, ${A('مَكْتُوبٌ')} — то, что написано. ${A('كَسَرَ')} «сломал» → ${A('مَكْسُورٌ')} «сломанный».`,
+  sci:`${A('فَاعِلٌ')} — исм фа‘иль, «кто делает». ${A('مَفْعُولٌ')} — исм маф‘уль, «с чем сделали». Две главные мерки сарфа — вы уже узнаёте обе.`,
+  checks:[{t:'pick',h:'Какое слово по мерке «маф‘уль»?',opts:['مَكْتُوبٌ','كَاتِبٌ','كِتَابٌ'],right:'مَكْتُوبٌ',why:`${A('مَـ … ـُو ـٌ')} — то, что написано.`},
+   {t:'pick',ru:1,h:'Догадайтесь',hint:`${A('سَجَدَ','mid')} → кто такой ${A('سَاجِدٌ','mid')}?`,opts:['тот, кто совершает поклон','место поклона','поклон'],right:'тот, кто совершает поклон',why:`Мерка «фа‘иль» — кто делает.`},
+   {t:'pick',ru:1,h:'Догадайтесь',hint:`${A('كَسَرَ','mid')} — «сломал». Что значит ${A('مَكْسُورٌ','mid')}?`,opts:['сломанный','тот, кто ломает','место поломки'],right:'сломанный',why:`Мерка «маф‘уль» — то, с чем сделали действие.`}]},
+ dialog:{lines:[['الْبَيْتُ كَبِيرٌ.','🏠','Дом большой.'],['وَالْمَسْجِدُ صَغِيرٌ.','🕌','А мечеть маленькая.'],['الْقَلَمُ مَكْسُورٌ.','✏️','Ручка сломана.'],['وَالْكِتَابُ جَدِيدٌ.','📖','А книга новая.'],['الْمُدَرِّسُ جَالِسٌ.','','Учитель сидит.'],['وَالطَّالِبُ وَاقِفٌ.','','А ученик стоит.'],['الْمَاءُ بَارِدٌ.','💧','Вода холодная.'],['وَاللَّبَنُ حَارٌّ.','🥛','А молоко горячее.']],
+  turns:[{t:'pick',h:'А говорит',pic:'💧',hint:`${A('الْمَاءُ حَارٌّ.','mid')} — но вода холодная. Возразите:`,opts:['لَا، الْمَاءُ بَارِدٌ','نَعَمْ، الْمَاءُ حَارٌّ','الْمَاءُ الْبَارِدُ'],right:'لَا، الْمَاءُ بَارِدٌ',why:`${A('لَا')} + правильное предложение.`,w:'بَارِدٌ'},
+   {t:'pick',h:'А спрашивает о ручке',hint:A('أَهَٰذَا قَلَمٌ جَدِيدٌ؟','mid'),ru:0,opts:['لَا، الْقَلَمُ قَدِيمٌ','نَعَمْ، الْقَلَمُ قَدِيمٌ','لَا، الْقَلَمُ الْقَدِيمُ'],right:'لَا، الْقَلَمُ قَدِيمٌ',why:`«Нет, ручка старая»: ${A('لَا')}, предмет с ${A('الْ')}, признак с танвином.`,w:'قَدِيمٌ'},
+   {t:'pick',h:'Опишите учителя',hint:'Учитель стоит.',opts:['الْمُدَرِّسُ وَاقِفٌ','الْمُدَرِّسُ جَالِسٌ','مُدَرِّسٌ الْوَاقِفُ'],right:'الْمُدَرِّسُ وَاقِفٌ',why:`Стоящий — ${A('وَاقِفٌ')}.`,w:'وَاقِفٌ'}],
+  own:`Пройдитесь по дому и опишите 5 вещей: ${A('الْبَابُ مَفْتُوحٌ','mid')}, ${A('الْمَاءُ بَارِدٌ','mid')}, ${A('الْكِتَابُ جَدِيدٌ','mid')}… Пусть ребёнок отвечает ${A('نَعَمْ')} или ${A('لَا')} и исправляет.`},
+ says:[['الْقَلَمُ مَكْسُورٌ','✏️','Ручка сломана.'],['الْبَابُ مَفْتُوحٌ','🚪','Дверь открыта.'],['الْبَيْتُ كَبِيرٌ','🏠','Дом большой.']],
+ own:[['<div class="pic">💧</div><p class="hint">вода холодная</p>','Скажите по-арабски','الْمَاءُ بَارِدٌ',''],['<div class="pic">📖</div><p class="hint">книга новая</p>','Скажите по-арабски','الْكِتَابُ جَدِيدٌ','']],
+ ayah:{ar:'وَاللَّهُ سَمِيعٌ عَلِيمٌ',wbw:[['وَ','и'],['اللَّهُ','Аллах · мубтада','bm'],['سَمِيعٌ','Слышащий · хабар','bk'],['عَلِيمٌ','Знающий · хабар','bk']],
+  tr:'Аллах — Слышащий, Знающий',ref:'«Аль-Бакара», 2:256 (конец аята)',link:'2:256',note:`Та же схема, что ${A('الْقَلَمُ مَكْسُورٌ')}: сначала известное — ${A('اللَّهُ')} (имя Аллаха и так определённое), потом признаки с танвином. Это аят сразу после Аят аль-Курси.`},
+ ayah2:{ar:'وَاللَّهُ غَفُورٌ رَّحِيمٌ',wbw:[['وَ','а ведь'],['اللَّهُ','Аллах','bm'],['غَفُورٌ','Прощающий','bk'],['رَّحِيمٌ','Милосердный','bk']],
+  tr:'А ведь Аллах — Прощающий, Милосердный',ref:'«Аль-Бакара», 2:218 (конец аята)',link:'2:218',note:`Эти слова — в конце десятков аятов. Теперь вы понимаете их устройство: ${A('اللَّهُ')} + два признака с танвином.`},
+ next:`Урок 3 пройден. Дальше: урок 4 — предлоги ${A('فِي')}, ${A('عَلَى')}, ${A('مِنْ')}, ${A('إِلَى')}.`},
+
+/* ---------- 4.1 предлоги ---------- */
+{id:'4-1',lesson:4,num:'4.1',min:25,title:`Предлоги: <span class="ar">فِي، عَلَى، مِنْ، إِلَى</span>`,sub:'в, на, из, к — и кясра после них',
+ words:[['غُرْفَةٌ','комната',''],['فَصْلٌ','класс',''],['مَطْبَخٌ','кухня',''],['سُوقٌ','рынок',''],['سَمَاءٌ','небо',''],['جَامِعَةٌ','университет',''],['مُدِيرٌ','директор',''],['ذَهَبَ','пошёл',''],['خَرَجَ','вышел','']],
+ sample:{lead:'Где книга? Посмотрите, что происходит с последней огласовкой после предлога.',tr:'«Книга на столе». «Учитель в классе».',
+  html:`<div class="pic">📖</div><div class="big" style="font-size:calc(36px*var(--fs));white-space:nowrap"><span class="ar k">الْمَكْتَبِ</span> <span class="ar m">عَلَى</span> <span class="ar">الْكِتَابُ</span></div><div class="lab"><span class="k">кясра ـِ</span><span class="m">на</span></div><hr class="hr"><p class="c">${A('الْمُدَرِّسُ فِي الْفَصْلِ','mid')}</p>`},
+ rule:`<p class="rl">Четыре предлога: ${A('فِي','m mid')} «в», ${A('عَلَى','m mid')} «на», ${A('مِنْ','m mid')} «из», ${A('إِلَى','m mid')} «к, в (куда)».</p><p class="rl">Слово после предлога получает <b>кясру</b> ${A('ـِ','k mid')}: ${A('الْبَيْتُ','mid')} → ${A('فِي الْبَيْتِ','mid')}</p><p class="rl" style="margin:0">Без ${A('الْ')} — двойная кясра ${A('ـٍ','k mid')}: ${A('فِي بَيْتٍ','mid')} «в каком-то доме».</p>`,
+ mistake:`${A('فِي الْبَيْتُ','x mid')} → ${A('فِي الْبَيْتِ','mid')}<div class="note">После предлога — кясра.</div><div style="margin-top:8px">${A('مِنْ الْمَسْجِدِ','x mid')} → ${A('مِنَ الْمَسْجِدِ','mid')}</div><div class="note">Перед ${A('الْ')} у ${A('مِنْ')} появляется фатха: «мина ль-масджиди».</div>`,
+ pairs:[{a:['الْبَيْتُ كَبِيرٌ','🏠','Дом большой.'],b:['الْأَبُ فِي الْبَيْتِ','🏠','Отец в доме.'],why:`В начале — ${A('الْبَيْتُ')} с даммой. После ${A('فِي')} — ${A('الْبَيْتِ')} с кясрой.`},
+  {a:['ذَهَبَ إِلَى الْمَسْجِدِ','🕌','Он пошёл в мечеть.'],b:['خَرَجَ مِنَ الْمَسْجِدِ','🕌','Он вышел из мечети.'],why:`${A('إِلَى')} — куда, ${A('مِنْ')} — откуда.`},
+  {a:['الْكِتَابُ عَلَى الْمَكْتَبِ','📖','Книга на столе.'],b:['الْكِتَابُ فِي الْمَكْتَبِ','📖','Книга в столе.'],why:`${A('عَلَى')} — на поверхности, ${A('فِي')} — внутри.`}],
+ p1:[{t:'pick',ru:1,h:'Что значит?',hint:A('فِي','mid'),opts:['в','на','из'],right:'в',why:`${A('فِي')} — в, внутри.`},
+  {t:'pick',ru:1,h:'Что значит?',hint:A('عَلَى','mid'),opts:['на','к','в'],right:'на',why:`${A('عَلَى')} — на.`},
+  {t:'pick',h:'Какая огласовка после предлога?',hint:`${A('فِي','mid')} + ${A('الْغُرْفَةُ','mid')}`,opts:['فِي الْغُرْفَةِ','فِي الْغُرْفَةُ','فِي الْغُرْفَةَ'],right:'فِي الْغُرْفَةِ',why:`После предлога — кясра.`,w:'غُرْفَةٌ'},
+  {t:'pick',ru:1,h:'Что значит?',hint:A('الْقَمَرُ فِي السَّمَاءِ','mid'),opts:['Луна на небе.','Солнце на небе.','Луна большая.'],right:'Луна на небе.',why:`${A('السَّمَاءِ')} — небо, с кясрой после ${A('فِي')}.`,w:'سَمَاءٌ'},
+  {t:'pick',h:'Где правильно?',hint:'Какая запись без ошибки?',opts:['مِنَ الْبَيْتِ','مِنْ الْبَيْتِ'],right:'مِنَ الْبَيْتِ',why:`Перед ${A('الْ')} — ${A('مِنَ')} с фатхой.`},
+  {t:'pick',ru:1,h:'Куда или откуда?',hint:A('خَرَجَ مِنَ الْمَطْبَخِ','mid'),opts:['вышел из кухни','пошёл на кухню','сидит на кухне'],right:'вышел из кухни',why:`${A('خَرَجَ')} — вышел, ${A('مِنْ')} — из.`,w:'مَطْبَخٌ'}],
+ p2:[{t:'build',h:'Соберите «Учитель в классе» (одно слово лишнее)',tiles:['الْمُدَرِّسُ','فِي','الْفَصْلِ','الْفَصْلُ'],right:'الْمُدَرِّسُ فِي الْفَصْلِ',why:`После ${A('فِي')} — ${A('الْفَصْلِ')} с кясрой.`,w:'فَصْلٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«Он пошёл на рынок»</b>',opts:['ذَهَبَ إِلَى السُّوقِ','خَرَجَ مِنَ السُّوقِ','ذَهَبَ إِلَى السُّوقُ'],right:'ذَهَبَ إِلَى السُّوقِ',why:`Пошёл — ${A('ذَهَبَ')}, куда — ${A('إِلَى')} + кясра.`,w:'سُوقٌ'},
+  {t:'pick',h:'Переведите сами',hint:'<b>«Директор в университете»</b>',opts:['الْمُدِيرُ فِي الْجَامِعَةِ','الْمُدِيرُ فِي الْجَامِعَةُ','مُدِيرٌ عَلَى الْجَامِعَةِ'],right:'الْمُدِيرُ فِي الْجَامِعَةِ',why:`Где — ${A('فِي')}, университет — ${A('الْجَامِعَةِ')} с кясрой.`,w:'جَامِعَةٌ'},
+  {t:'build',h:'Соберите «Мальчик вышел из дома»',tiles:['خَرَجَ','الْوَلَدُ','مِنَ','الْبَيْتِ'],right:'خَرَجَ الْوَلَدُ مِنَ الْبَيْتِ',why:`По-арабски часто сначала глагол: «вышел мальчик из дома».`,w:'خَرَجَ'},
+  {t:'pick',h:'Опишите картинку',pic:'📖',hint:'Книга на столе.',opts:['الْكِتَابُ عَلَى الْمَكْتَبِ','الْكِتَابُ فِي الْمَكْتَبِ','الْكِتَابُ عَلَى الْمَكْتَبُ'],right:'الْكِتَابُ عَلَى الْمَكْتَبِ',why:`«На» — ${A('عَلَى')}, после него кясра.`,w:'مَكْتَبٌ'},
+  {t:'pick',h:'Без الْ',hint:'<b>«в каком-то доме»</b>',opts:['فِي بَيْتٍ','فِي الْبَيْتِ','فِي بَيْتٌ'],right:'فِي بَيْتٍ',why:`Без ${A('الْ')} — двойная кясра ${A('ـٍ')}: «фи байтин».`,w:'بَيْتٌ'}],
+ family:{intro:`Семья глагола ${A('خَرَجَ')} «вышел». Узнаёте мерки из прошлых уроков?`,
+  groups:[{r:'خ ر ج',m:'общий смысл: «выходить»',w:[['خَرَجَ','он вышел'],['خَارِجٌ','выходящий; снаружи'],['مَخْرَجٌ','выход — место, откуда выходят']]}],
+  note:`${A('خَارِجٌ')} — мерка «фа‘иль» (кто делает), ${A('مَخْرَجٌ')} — ${A('مَـ')} в начале (место). Три мерки, которые вы знаете, работают с любым корнем.`,
+  sci:`${A('مَخْرَجٌ')} — исм макан (место). В таджвиде «махрадж» — место выхода звука. Вот откуда это слово!`,
+  checks:[{t:'pick',ru:1,h:'Догадайтесь',hint:A('مَخْرَجٌ','mid'),opts:['выход','выходящий','он вышел'],right:'выход',why:`${A('مَـ')} — место: место, откуда выходят.`},
+   {t:'pick',h:'Кто из семьи خَرَجَ?',opts:['خَارِجٌ','خُبْزٌ','جَرَسٌ'],right:'خَارِجٌ',why:`Те же буквы ${A('خ ر ج')}.`},
+   {t:'pick',ru:1,h:'Догадайтесь',hint:`${A('ذَهَبَ','mid')} — «пошёл». Кто такой ${A('ذَاهِبٌ','mid')}?`,opts:['идущий','место, куда идут','золото'],right:'идущий',why:`Мерка «фа‘иль»: тот, кто идёт. (А ${A('ذَهَبٌ')} — золото — другое слово!)`}]},
+ dialog:{lines:[['الْأَبُ فِي الْبَيْتِ.','🏠','Отец дома.'],['وَالْأَخُ فِي الْجَامِعَةِ.','','А брат в университете.'],['الْمُدَرِّسُ فِي الْفَصْلِ.','','Учитель в классе.'],['وَالْمُدِيرُ فِي الْغُرْفَةِ.','','А директор в комнате.'],['ذَهَبَ الطَّالِبُ إِلَى الْمَسْجِدِ.','🕌','Ученик пошёл в мечеть.'],['وَخَرَجَ الْوَلَدُ مِنَ الْبَيْتِ.','','А мальчик вышел из дома.'],['الْقَمَرُ فِي السَّمَاءِ.','🌙','Луна на небе.'],['وَالْكِتَابُ عَلَى الْمَكْتَبِ.','📖','А книга на столе.']],
+  turns:[{t:'pick',h:'Расскажите, где мама',hint:'Мама на кухне.',opts:['الْأُمُّ فِي الْمَطْبَخِ','الْأُمُّ فِي الْمَطْبَخُ','الْأُمُّ إِلَى الْمَطْبَخِ'],right:'الْأُمُّ فِي الْمَطْبَخِ',why:`Где — ${A('فِي')}, кухня с кясрой. (${A('الْأُمُّ')} — мама.)`,w:'مَطْبَخٌ'},
+   {t:'pick',h:'Куда пошёл брат?',hint:'Брат пошёл на рынок.',opts:['ذَهَبَ الْأَخُ إِلَى السُّوقِ','خَرَجَ الْأَخُ مِنَ السُّوقِ','ذَهَبَ الْأَخُ فِي السُّوقِ'],right:'ذَهَبَ الْأَخُ إِلَى السُّوقِ',why:`Куда — ${A('إِلَى')}.`,w:'ذَهَبَ'},
+   {t:'pick',h:'Откуда вышел ученик?',hint:'Ученик вышел из класса.',opts:['خَرَجَ الطَّالِبُ مِنَ الْفَصْلِ','خَرَجَ الطَّالِبُ إِلَى الْفَصْلِ','خَرَجَ الطَّالِبُ مِنْ الْفَصْلِ'],right:'خَرَجَ الطَّالِبُ مِنَ الْفَصْلِ',why:`Откуда — ${A('مِنَ')} (с фатхой перед ${A('الْ')}).`,w:'خَرَجَ'}],
+  own:`Расскажите по-арабски, кто где сейчас в вашей семье: ${A('الْأَبُ فِي …','mid')} Если не знаете слова — скажите по-русски, но предлог и кясру — по-арабски.`},
+ says:[['الْكِتَابُ عَلَى الْمَكْتَبِ','📖','Книга на столе.'],['الْمُدَرِّسُ فِي الْفَصْلِ','','Учитель в классе.'],['خَرَجَ الْوَلَدُ مِنَ الْبَيْتِ','','Мальчик вышел из дома.']],
+ own:[['<div class="pic">🌙</div><p class="hint">луна на небе</p>','Скажите по-арабски','الْقَمَرُ فِي السَّمَاءِ',''],['<div class="pic">🕌</div><p class="hint">он пошёл в мечеть</p>','Скажите по-арабски','ذَهَبَ إِلَى الْمَسْجِدِ','']],
+ ayah:{ar:'لِّلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ',wbw:[['لِّلَّهِ','Аллаху'],['مَا','то, что'],['فِي','на','bm'],['السَّمَاوَاتِ','небесах','bk'],['وَمَا','и то, что'],['فِي','на','bm'],['الْأَرْضِ','земле','bk']],
+  tr:'Аллаху принадлежит то, что на небесах, и то, что на земле',ref:'«Аль-Бакара», 2:284 (начало)',link:'2:284',note:`Дважды ${A('فِي')} — и дважды кясра: ${A('السَّمَاوَاتِ')}, ${A('الْأَرْضِ')}. Слово ${A('سَمَاءٌ')} «небо» — из этого урока.`},
+ ayah2:{ar:'مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى',wbw:[['مِّنَ','из','bm'],['الْمَسْجِدِ','мечети','bk'],['الْحَرَامِ','Заповедной'],['إِلَى','в','bm'],['الْمَسْجِدِ','мечеть','bk'],['الْأَقْصَى','аль-Акса']],
+  tr:'…из Заповедной мечети в мечеть аль-Акса…',ref:'«Аль-Исра», 17:1 (фрагмент)',link:'17:1',note:`Ночное путешествие Пророка ﷺ. ${A('مِنَ')} — откуда, ${A('إِلَى')} — куда, и оба раза ${A('الْمَسْجِدِ')} с кясрой. Заметьте ${A('مِنَ')} с фатхой перед ${A('الْ')}.`},
+ next:`Дальше: мини-урок 4.2 — ${A('أَيْنَ')} «где?».`}
+];
+
+for(let k=LESSONS.length-1;k>=0;k--)if(!ONLY.includes(LESSONS[k].id))LESSONS.splice(k,1);
+/* ссылки внутри Telegram открываем через openLink */
+document.addEventListener('click',e=>{const a=e.target.closest('a[target="_blank"]');if(a&&TG&&TG.openLink){e.preventDefault();TG.openLink(a.href)}});
+(async()=>{if(TG){try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#e6dff5');TG.setBackgroundColor&&TG.setBackgroundColor('#fbf7ef')}catch(e){}}
+ await loadCloud();fs=store.get('fs',1);setFs();
+ LESSONS.forEach(l=>l.words.forEach(w=>DICT[w[0]]=w));menu()})();
+
 }
 </script>
 </body>
